@@ -5,6 +5,8 @@
 ## Test platform
 Windows 11; Ryzen 5 2600X (6C/12T); 32 GB RAM; RTX 3070 8 GiB; PCIe 3.0 x16. Hermes Solo 0.23.3, Qwen3.6-35B-A3B UD-Q4_K_XL, 65,536-token configured context. The workload was a Python disk analyzer with JSON and offline interactive HTML reports.
 
+Model weights are stored on an SSD (owner-confirmed). Drive model, interface and measured throughput are not recorded here.
+
 ## Results
 
 | Runtime | Initial prefill tok/s | Weighted prefill tok/s | Weighted decode tok/s | Wall seconds | Output tokens | Verdict |
