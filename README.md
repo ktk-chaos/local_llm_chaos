@@ -108,6 +108,7 @@ No comparative model results are claimed yet.
 ## Planned repository layout
 
 ```text
+examples/       Reviewed configuration examples and fragments
 benchmarks/     Model and inference-engine experiments
 runtime/        Runtime configuration and reproducible setup
 harness/        Harness configuration and patches
@@ -123,7 +124,7 @@ Directories listed above are planned, not a claim that their contents are alread
 
 ## Installation and reproducibility
 
-A complete installation guide is not available yet. Configuration examples, dependency versions, benchmark fixtures and rollback procedures will be added after review of the original project artifacts.
+A complete installation guide is not available yet. The first [configuration examples](examples/README.md) are now available: four PolyStrata router configurations, the llama.cpp reserve configuration and a version-specific Harness compaction fragment with rollback instructions. They are derived from reviewed local artifacts; sanitized examples have not been independently executed. Launcher source, remaining dependency details and benchmark fixtures are pending.
 
 ## Upstream projects
 
