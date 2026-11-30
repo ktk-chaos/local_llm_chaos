@@ -1,0 +1,107 @@
+# Roadmap
+
+Snapshot: 29–30 November 2026. This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
+
+## Status conventions
+
+- **Done:** accepted within the stated scope.
+- **Partial:** some checks passed; remaining limitations are documented.
+- **In progress:** implementation started.
+- **Acceptance:** implementation awaits validation.
+- **Planned / Idea:** not yet implemented.
+- **Deferred / Discontinued:** intentionally postponed or abandoned.
+
+Partial results are not a mandate to resume every infrastructure experiment. Practical workloads take priority.
+
+## Current priorities
+
+| ID | Task | Status | Issue |
+| --- | --- | --- | --- |
+| HAR-07 | Reactive UI | In progress / Partial | [#1](../../issues/1) |
+| HAR-08 | Tiel Coder integration | Planned | [#2](../../issues/2) |
+| HAR-06 | Durable task state and graceful stopping | In progress / Partial | [#3](../../issues/3) |
+| ML-01 | Agentic Benchmark 01 (extends INF-04) | Planned | [#4](../../issues/4) |
+| EVO-12 | Local self-audit | Partial | [#5](../../issues/5) |
+
+Model Lab uses isolated workspaces and real development tasks. Repair and from-scratch tracks are scored separately. No model superiority is claimed before testing.
+
+## HAR — DeepSeek Harness
+
+| ID | Task | Status | Result / next step |
+| --- | --- | --- | --- |
+| HAR-01 | Harness Web 0.2.2-rc.5 | Done | Isolated runtime, local provider and PowerShell smoke verified. |
+| HAR-02 | Models, persona and context | Partial | 128K context; output budget reduced to 16K. Compaction configuration verified, preliminary runtime pass; full threshold and reasoning reliability unverified. |
+| HAR-03 | Tool Governor and Plugin Hub | Partial | Plugin installation and repeat guard work; strict accounting and graceful finalization not established. |
+| HAR-04 | Shared skills | Done (discovery) | Eight shared skills and six built-ins discovered; individual execution not fully tested. |
+| HAR-05 | Launcher v2.6 | Partial | Syntax and UI startup verified; full launcher acceptance incomplete. |
+| HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Validate durable checkpoints, recovery and graceful stopping; avoid duplicate queues. |
+| HAR-07 | Reactive UI | In progress / Partial | Installation, toggle and palette pass; scrolling regression remains; reactive states pending. |
+| HAR-08 | Tiel Coder 35B-A3B MTP | Planned | Verify model file, compatibility, registration and tool calling. Download not confirmed in source snapshot. |
+
+## EVO — Agent quality and evolution
+
+| ID | Task | Status | Result / next step |
+| --- | --- | --- | --- |
+| EVO-01 | Skill evolution with DSPy / GEPA | Partial | Initial experiment completed; practical improvement not fully established. |
+| EVO-02 | Scheduled evolution | Discontinued | Manual execution only; avoid competing with active inference. |
+| EVO-03 | Dreaming and experience memory | Done | Dreaming observed working; automatic improvement of persona not proven. |
+| EVO-04 | Same-model delegation | Done | Sequential delegation with the same Qwen; no separate CPU scout required. |
+| EVO-05 | Coding discipline and skills | Partial | Engineering instructions updated; adherence to be evaluated on real changes. |
+| EVO-06 | Separate CPU scout | Discontinued | Memory and latency costs outweighed benefits on this hardware. |
+| EVO-07 | COBRA-Skills | Deferred | Alternative optimization approach; fully local integration not established. |
+| EVO-08 | Maintenance mechanism boundaries | Acceptance | Validate separation of Dreaming, Curator and evolution responsibilities. |
+| EVO-09 | Evolution Center | Partial | Coordinate existing maintenance mechanisms; full workflow acceptance pending. |
+| EVO-10 | Elephant-Goldfish review | Partial | Manual review and targeted router activation observed; broader reliability not established. |
+| EVO-11 | Ponytail | Partial | Basic regression passed; real-world skill adherence remains to be evaluated. |
+| EVO-12 | SELF-AUDIT | Partial | Local diagnostic prototype installed; evidence-based autonomous diagnosis not fully accepted. |
+| EVO-13 | Grill for Unknowns | Partial | Static router tests and injection verified; practical task execution remains unreliable. |
+
+## UI — Hermes interface
+
+| ID | Task | Status | Result / next step |
+| --- | --- | --- | --- |
+| UI-01 | Motion Blue | Done (local acceptance) | Existing theme accepted locally. |
+| UI-02 | Motion Blue Liquid | Deferred | Preserve both themes; active reactive theme development moved to Harness. |
+| UI-03 | Session skill selection and read-only controls | Done (UI scope) | Manual selection, deduplication and session isolation verified; not proof of all permission enforcement paths. |
+
+## BB — BlackBird mascot
+
+| ID | Task | Status | Result / next step |
+| --- | --- | --- | --- |
+| BB-01 | Split workspace panel | In progress | Layout and activity integration; final acceptance pending. Not current priority. |
+| BB-02 | First live mascot scene | Planned | Use real agent activity rather than simulated status. |
+| BB-03 | Room atmosphere and time of day | Planned | Environment responds to system time and agent state. |
+| BB-04 | Occasional ambient actions | Idea | Subtle idle animation without distracting from work. |
+| BB-05 | Layered rig and multi-frame animation | Planned (future) | Explore layered assets and transitions; no mandatory 3D migration. |
+| BB-06 | Lower panel | Deferred | Preserve an extensible empty container until requirements are agreed. |
+
+## INF — Infrastructure and tooling
+
+| ID | Task | Status | Result / next step |
+| --- | --- | --- | --- |
+| INF-01 | Local Git checkpoint and safety rules | Done | Local checkpoint confirmed; does not establish agent GitHub access. |
+| INF-02 | GitHub integration for local agent | Idea | Least-privilege Git access for the local agent remains unverified. |
+| INF-03 | Projects and session branches | Done | Separate workspaces and session organization; chat branching is not filesystem rollback. |
+| INF-04 | Alternative models and inference | Idea / expanded | PolyStrata selected after initial engine tests without full task acceptance; 128K capacity and cache reuse observed. Model experiments continue under ML-01. |
+| INF-05 | Performance Lab / OpenTelemetry | Partial | Basic telemetry pass; further validation remains. |
+| INF-06 | Duplicate context engine and task queue | Discontinued | Prefer native mechanisms rather than redundant infrastructure. |
+| INF-07 | External skills and Graphify | Partial | Graph construction passed; wider workflow validation remains. |
+| INF-08 | Archify local adapter | Partial | Adapter exists; HTML acceptance not achieved. |
+| INF-09 | Agent system inventory and audit | Partial | Initial inventory and audit performed; remaining limitations retained. |
+| INF-10 | Local UI verification: CDP / Vision | Partial | CDP/DOM usable; vision reliability unresolved. |
+| INF-11 | Hermes skills and documentation sync | Partial | Initial integration work recorded; full validation incomplete. |
+
+## ML — Model Lab
+
+ML-01 is a new tracking ID for the benchmark agreed on 30 November 2026, derived from INF-04 rather than replacing it.
+
+- Tiel Coder: repair track.
+- Qwable v1, NSC-ACE-SABER, Qwopus v1: independent implementations from scratch.
+- REAP-48 v2: separate resource-efficiency experiment.
+- Record exact quantization, runtime, task specification, tool calls, errors, memory and verified outcomes.
+
+## Publication policy
+
+Keep detailed operational records private. Publish reviewed technical explanations, reproducible configurations, test methodology and verified results. Preserve negative results and distinguish owner observations, recorded evidence and untested hypotheses. Review third-party licenses before redistribution.
+
+The repository is currently under development; this roadmap is not a release schedule.
