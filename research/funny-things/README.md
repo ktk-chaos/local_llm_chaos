@@ -6,5 +6,6 @@ Small practical discoveries, unexpected observations and engineering lessons fro
 | --- | --- | --- |
 | [#001 — Memory Was a Markdown File All Along](001-memory-was-a-markdown-file.md) | Durable working state outside the context window | Practical pattern; full recovery acceptance pending |
 | [#002 — The Faster It Thinks, the Less It Does](002-the-faster-it-thinks.md) | High decoding throughput can conceal pathological repetition | Owner-reported session observations; open research |
+| [#003 — Actually, Let Me Reconsider…](003-actually-let-me-reconsider.md) | Exact-match failures and indecision loops | Owner-reported incident; language comparison pending |
 
 See [Task Ledger](../task-ledger/README.md), [Failure Atlas](../../docs/failure-atlas.md) and [Engine Benchmark](../../benchmarks/engines/README.md) for related engineering evidence.
