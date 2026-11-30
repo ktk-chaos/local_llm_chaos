@@ -53,7 +53,7 @@ Model Lab uses isolated workspaces and real development tasks. Repair and from-s
 | EVO-09 | Evolution Center | Partial | Coordinate existing maintenance mechanisms; full workflow acceptance pending. |
 | EVO-10 | Elephant-Goldfish review | Partial | Manual review and targeted router activation observed; broader reliability not established. |
 | EVO-11 | Ponytail | Partial | Basic regression passed; real-world skill adherence remains to be evaluated. |
-| EVO-12 | SELF-AUDIT | Partial | Local diagnostic prototype installed; evidence-based autonomous diagnosis not fully accepted. |
+| EVO-12 | SELF-AUDIT | Partial | v0.1.1 installed; selected integration scenarios passed, final native-tool routing/budget regression failed; autonomous diagnosis not accepted. |
 | EVO-13 | Grill for Unknowns | Partial | Static router tests and injection verified; practical task execution remains unreliable. |
 
 ## UI — Hermes interface
