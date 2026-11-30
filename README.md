@@ -61,7 +61,7 @@ These are recorded local configurations, not universal hardware requirements or 
 
 See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk-chaos/local_llm_chaos/issues) for current priorities, completed work and documented limitations.
 
-## Architecture
+## Architecture documentation
 
 See [Architecture](docs/architecture.md) for the shared design, platform-specific capability map, inference, memory, skills and verification boundaries.
 
@@ -79,8 +79,8 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Model Lab | Compare agentic fine-tunes using identical tasks and isolated workspaces | First benchmark planned |
 | Agent skills | Shared reusable skills, tool discovery and execution | Discovery verified; execution validation incomplete |
 | Context management | Compaction thresholds, reasoning loops and tool budgets | Compaction patch preliminarily validated |
-| Verifier | Deterministic checks of agent-produced artifacts | Existing prototype; repository import pending |
-| Self-Audit | Evidence-based diagnosis of completed agent sessions | Partial pass |
+| Verifier | Deterministic checks of agent-produced artifacts | Historical v0.1.3 tested; source import pending |
+| Self-Audit | Evidence-based diagnosis of completed agent sessions | v0.1.1 installed; partial pass, final routing/budget regression failed |
 | Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; layout regression unresolved at snapshot |
 
 ### Model Lab — Benchmark 01
