@@ -1,0 +1,40 @@
+{
+  "exe": "__POLYSTRATA_TERMINAL__\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "__GGUF_ROOT__\\Tiel-Coder-35B-A3B\\Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+    "--max-context",
+    "131072",
+    "--expert-profile",
+    "__POLYSTRATA_MODEL_ROOT__\\packs\\tiel-ud-q3_k_xl\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--kv",
+    "q8_0"
+  ],
+  "cwd": "__POLYSTRATA_TERMINAL__",
+  "tokenizer": "__POLYSTRATA_MODEL_ROOT__\\packs\\tiel-ud-q3_k_xl\\tokenizer",
+  "model_name": "tiel-coder-35b-a3b-ud-q3_k_xl",
+  "display_name": "Tiel Coder 35B-A3B UD-Q3_K_XL",
+  "log": "__POLYSTRATA_TERMINAL__\\strata-tiel-ud-q3_k_xl.log",
+  "lib_dirs": [
+    "__POLYSTRATA_TERMINAL__\\.venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64"
+  ],
+  "port": 8082,
+  "gpu": 0,
+  "gpus_asked": true,
+  "args_written": [
+    "--model",
+    "__GGUF_ROOT__\\Tiel-Coder-35B-A3B\\Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+    "--max-context",
+    "131072",
+    "--expert-profile",
+    "__POLYSTRATA_MODEL_ROOT__\\packs\\tiel-ud-q3_k_xl\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--kv",
+    "q8_0"
+  ],
+  "switch_on_request": true,
+  "host": "127.0.0.1"
+}
