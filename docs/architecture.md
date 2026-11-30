@@ -145,6 +145,6 @@ Avoid parallel inference, duplicate schedulers, speculative infrastructure and a
 
 ## 11. Documentation boundaries
 
-This document describes shared architecture and the recorded implementation snapshot. The [Hermes platform architecture](platforms/hermes.md) documents native, third-party and custom mechanisms and their observed acceptance. The [DeepSeek Harness architecture](platforms/deepseek-harness.md) covers native extensions, the early compaction workaround and current development. A migration map is planned next. See [Roadmap](../ROADMAP.md) for work IDs and current priorities.
+This document describes shared architecture and the recorded implementation snapshot. The [Hermes platform architecture](platforms/hermes.md) documents native, third-party and custom mechanisms and their observed acceptance. The [DeepSeek Harness architecture](platforms/deepseek-harness.md) covers native extensions, the early compaction workaround and current development. See the [migration map](platforms/migration.md) for capability-level decisions and acceptance boundaries. See [Roadmap](../ROADMAP.md) for work IDs and current priorities.
 
 Source: internal Cross Audit Live checkpoint and Roadmap & Ideas dated 29 November 2026, plus the historical Harness work plan where explicitly identified. Sanitized synthesis, not a new local inspection. No private source links or credentials included.
