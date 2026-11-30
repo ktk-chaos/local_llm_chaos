@@ -1,2 +1,122 @@
-# local_llm_chaos
-Local AI agents on consumer hardware. Experiments, benchmarks, plugins and infrastructure.
+# Local LLM Chaos
+
+**Local AI agents on consumer hardware. Experiments, benchmarks, plugins and infrastructure.**
+
+Real workloads. Limited VRAM. Reproducible experiments. Documented failures.
+
+> **Status:** Active research and development. Not a production-ready agent distribution. This repository is being assembled from an existing local project; documentation and code will be imported incrementally.
+
+## What is this?
+
+Local LLM Chaos explores how far a practical, fully local AI agent can go on an ordinary Windows PC. The goal is not merely to run a language model, but to build an agent capable of working with files, writing code, diagnosing technical problems and completing multi-step tasks using tools.
+
+The project investigates the entire stack: inference engines, models, agent harnesses, skills, context management, verification and user interfaces. Cloud assistants may help with research and review; the target agent's inference remains local.
+
+## Hardware
+
+| Component | Test platform |
+| --- | --- |
+| GPU | NVIDIA RTX 3070 — 8 GB VRAM |
+| CPU | AMD Ryzen 5 2600X — 6 cores / 12 threads |
+| RAM | 32 GB |
+| OS | Windows 11 |
+
+Limited VRAM is a design constraint, not an exception to the benchmark.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> H[DeepSeek Harness]
+    U --> E[Hermes Agent]
+    H --> R[PolyStrata local router]
+    E --> R
+    R --> M[Local GGUF models]
+    H --> S[Agent skills and tools]
+    E --> S
+    S --> W[Local workspace]
+    W --> V[Verification and human acceptance]
+```
+
+Conceptual architecture: the two agent environments remain separate. Model inference is sequential, with one active inference slot; llama.cpp is retained as a reference runtime.
+
+### Current test stack
+
+Snapshot: 29 November 2026.
+
+| Layer | Component |
+| --- | --- |
+| Agent harness | DeepSeek Harness 0.2.2-rc.5 |
+| Separate agent environment | Hermes 0.23.3 |
+| Active inference engine | PolyStrata CUDA 0.2.20-poly.5 |
+| Reference engine | llama.cpp b12535 |
+| Primary model | Qwen3.6-35B-A3B, UD-Q4_K_XL |
+| Additional models | Gemma 4 26B-A4B QAT; Inkling 2 Mini AD |
+| Harness context / output budget | 131072 / 16384 tokens |
+
+These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
+
+## Research tracks
+
+| Track | Scope | Status |
+| --- | --- | --- |
+| Engine Benchmark | Compare inference engines on actual agent workloads | Initial comparative runs documented; further controls needed |
+| Model Lab | Compare agentic fine-tunes using identical tasks and isolated workspaces | First benchmark planned |
+| Agent skills | Shared reusable skills, tool discovery and execution | Discovery verified; execution validation incomplete |
+| Context management | Compaction thresholds, reasoning loops and tool budgets | Compaction patch preliminarily validated |
+| Verifier | Deterministic checks of agent-produced artifacts | Existing prototype; repository import pending |
+| Self-Audit | Evidence-based diagnosis of completed agent sessions | Partial pass |
+| Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; layout regression unresolved at snapshot |
+
+### Model Lab — Benchmark 01
+
+The first model benchmark uses a real plugin development task rather than a synthetic prompt.
+
+- **Tiel Coder:** repair and complete an existing implementation; separate repair track.
+- **Qwable v1, NSC-ACE-SABER, Qwopus v1:** independent implementations from scratch using the same specification and references.
+- **REAP-48 v2:** separate resource-efficiency experiment.
+
+Primary outcome: independently verified task completion without user intervention. Secondary metrics include runtime, tool calls, errors, token consumption, RAM/VRAM usage and visual acceptance.
+
+No comparative model results are claimed yet.
+
+## Research principles
+
+- Measure time to a verified result, not just tokens per second.
+- Record exact model files, quantization, runtime versions and relevant settings.
+- Separate observed results from hypotheses and plans.
+- Preserve failed runs and document limitations.
+- Keep agent workspaces isolated for comparative tests.
+- Require explicit verification before declaring a task complete.
+- Avoid exposing credentials, private logs or machine-specific secrets.
+
+## Planned repository layout
+
+```text
+benchmarks/     Model and inference-engine experiments
+runtime/        Runtime configuration and reproducible setup
+harness/        Harness configuration and patches
+hermes/         Hermes-specific integration
+plugins/        Custom plugins and verification tools
+skills/         Reusable agent skills
+scripts/        Launchers and automation
+docs/           Architecture, guides and roadmap
+research/       Investigations and failure analysis
+```
+
+Directories listed above are planned, not a claim that their contents are already available.
+
+## Installation and reproducibility
+
+A complete installation guide is not available yet. Configuration examples, dependency versions, benchmark fixtures and rollback procedures will be added after review of the original project artifacts.
+
+## Upstream projects
+
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [PolyStrata](https://github.com/simplexai-labs/PolyStrata)
+
+Local LLM Chaos is an independent integration and research project, not an official distribution of its upstream components.
+
+## License
+
+A repository license has not yet been selected. Third-party components retain their respective licenses; redistribution rights will be reviewed before public release.
