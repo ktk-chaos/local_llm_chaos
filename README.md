@@ -139,3 +139,4 @@ A repository license has not yet been selected. Third-party components retain th
 ## Research notes
 
 - [Controlled Evolution](research/controlled-evolution/README.md) — memory maintenance, Skill optimization, rejected candidates and coordination limits.
+- [SELF-AUDIT](research/self-audit/README.md) — parser-first diagnosis, evidence contracts and acceptance failures.
