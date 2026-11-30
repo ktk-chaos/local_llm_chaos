@@ -29,6 +29,14 @@ These layers are complementary, not interchangeable. An inter-step repetition si
 
 All four stages are planned. Thresholds, signal design, cancellation contracts, recovery policy and acceptance criteria remain to be established. In particular, an API proxy's ability to cancel upstream computation must be demonstrated; closing a downstream stream alone is not proof of cancellation.
 
+## Candidate test cases
+
+### Indecision Loop
+
+Repeated decision-making, reconsideration and reversal without advancing to action. Unlike an exact textual repetition, the wording may vary while the decision process remains cyclic.
+
+Source case: [Funny Thing #003](../funny-things/003-actually-let-me-reconsider.md), an owner-reported Tiel Coder Markdown-editing incident. Evaluate whether the Observer can distinguish pathological indecision from legitimate reconsideration prompted by new evidence. No detector, threshold or accepted test result is claimed.
+
 ## References and provenance
 
 - [PolyStrata](https://github.com/simplexai-labs/PolyStrata) — native reasoning_loop_recovery, existing engine reference. Actual recovery behavior needs separate verification.
