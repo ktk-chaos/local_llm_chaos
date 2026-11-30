@@ -113,6 +113,16 @@ Repeat (historical export review): messages 6057–6058, two messages, attachmen
 
 Priorities: shared technical budget/stop and audit-grant Guard policy; deferred-tool routing, attachment grant and compact extraction instead of full 34K injection. Do not rewrite the parser without a demonstrated defect. Hermes-specific integration remains deferred for Harness. No new regression run performed.
 
+## Source import review — 30 November 2026
+
+Four captured source files were reopened and matched against their local SHA-256 manifest: parser, installed Skill, engineering router and plugin manifest. The source distinguishes parser v0.1.0, installed Skill v0.1.1, router manifest 0.7.0 and router implementation changes marked through v0.10. These are historical labels, not a unified release version.
+
+The router registers the pre_llm_call hook and llm_chaos_self_audit native tool. Its source checks session/task identity, the explicit direct-child web JSON attachment path and pinned parser SHA-256, accepts slim/audit/extract only, limits the grant to 600 seconds and six charged calls, and bounds input to 8 MiB / 10,000 messages and serialized output to 32,000 characters. The standalone parser has a separate 64 MiB input limit. EGM/Ponytail/Grill hints are not permission enforcement. Audit output is historical evidence and may include sensitive content; it is not a redaction tool.
+
+A source import package was prepared from the captured files with the attachment root derived from the existing installed-layout assumption, explicit CLI install home, updated parser integrity pin and checkout line-ending protection. The current Skill and plugin manifest were kept byte-identical. The old CLI installer embeds Skill v0.1.0 and is not the deployment procedure for the current native integration.
+
+Offline Python checks on synthetic fixtures passed: syntax, parser selftest, explicit audit matching, wrong identity, rejection of extra path parameters, slim-first, six successful calls then exhaustion, repeated grant does not reset the budget, EGM opt-out and refusal of implicit CLI installation. These checks do not establish Windows reparse-point behavior, atomic file identity between checks and open, concurrent grant correctness, Hermes hook integration or authoritative attachment binding. The previous end-to-end failures remain open. No original session was replayed, no active environment was changed, and source import into the repository remains pending at this checkpoint.
+
 ## Output contract
 
 Return one of: confirmed cause, probable hypothesis, insufficient evidence. State the problem and impact; cite exact message IDs, timestamps and relevant source paths/lines; identify material instruction violations and repeated calls; propose the smallest fix and verification method. Request only the missing artifact if evidence is insufficient. Distinguish model, tool, engine, configuration and guardrail failures. No changes to configuration, source, SOUL, memory or Skills without separate approval.
@@ -129,4 +139,4 @@ Current instructional target: slim plus at most five targeted calls, one diagnos
 
 Parser-first architecture is useful for grounding, but autonomous diagnosis remains unaccepted. Correct counts and a fresh context are necessary aids, not sufficient conditions for reliable causal analysis. Preserve the working parser and improve the narrow failing components.
 
-Source: internal SELF-AUDIT concept and acceptance record and CROSS_AUDIT_LIVE later v0.1.1 checkpoint, reviewed 30 November 2026. Metrics are transcribed historical observations, not newly computed. Raw exports, parser source and installer are not included; no new local tests performed. Private paths and session identifiers omitted; evidence message IDs retained.
+Source: internal SELF-AUDIT concept and acceptance record and CROSS_AUDIT_LIVE later v0.1.1 checkpoint, reviewed 30 November 2026. Metrics are transcribed historical observations, not newly computed. Raw exports are not included. The source import review above adds offline synthetic checks, not a new local Hermes runtime test. Private paths and session identifiers omitted; evidence message IDs retained.
