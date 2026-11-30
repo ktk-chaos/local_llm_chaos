@@ -61,6 +61,10 @@ These are recorded local configurations, not universal hardware requirements or 
 
 See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk-chaos/local_llm_chaos/issues) for current priorities, completed work and documented limitations.
 
+## Architecture
+
+See [Architecture](docs/architecture.md) for the shared design, platform-specific capability map, inference, memory, skills and verification boundaries.
+
 ## Published experiments
 
 - [Inference Engine Benchmark — Round 1](benchmarks/engines/README.md): four runtimes, real agent workload, throughput, memory and failure analysis.
