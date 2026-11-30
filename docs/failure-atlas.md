@@ -1,0 +1,130 @@
+# Failure Atlas — lessons from Local LLM Chaos
+
+Snapshot: 29–30 November 2026. A record of observed failures, attempted fixes and unresolved questions, not a universal troubleshooting guide.
+
+[Architecture](architecture.md) · [Hermes](platforms/hermes.md) · [Harness](platforms/deepseek-harness.md) · [Engine benchmark](../benchmarks/engines/README.md)
+
+## 1. The failure chain
+
+The project evolved from getting large local models to run, through engine comparisons, agent discipline and memory experiments, to platform migration and UI development. Faster inference repeatedly failed to translate into completed tasks. More Skills and reviewers did not automatically improve reliability. The most useful changes often came from inspecting configuration, reducing redundant work and separating deterministic evidence from model interpretation.
+
+Status labels: FIXED (observed defect removed), PARTIAL (specific evidence but incomplete acceptance), OPEN (unresolved), RETIRED (approach abandoned). Historical observations are not controlled experiments unless explicitly stated.
+
+## 2. Inference and resources
+
+### INF-F01 — Storage latency mistaken for model capability [PARTIAL]
+
+Historical Ollama observations: Qwen3.6-35B-A3B at configured 128K on HDD hit a 300-second stream idle timeout; after moving weights to SSD first response was reported at 65–67 seconds. Original logs unavailable. This is first-response latency, not isolated weight loading or a controlled storage benchmark. SSD is now part of the baseline. Inspect disk reads, memory pressure and cache residency before blaming the model.
+
+### INF-F02 — Host memory pressure despite acceptable VRAM [OBSERVED / OPEN]
+
+Strata R1: peak VRAM 7587 MiB, minimum free RAM 180 MB, peak commit 43.27 GiB, PagesInputPersec peak 315353/s; timed out at 900.22 s. Disk-backed faults can include mapped model weights, not just pagefile activity. PolyStrata's different placement and memory behavior were more practical on the test PC, but no engine passed the application task. Do not equate committed memory with resident RAM.
+
+### INF-F03 — Fast decoding does not mean fast task completion [OBSERVED]
+
+R1 PolyStrata decoded 46.91 tokens/s versus llama.cpp 21.91, yet generated 19141 versus 8269 output tokens and took 586.86 versus 589.86 s. Both failed. RustingStrata decoded 52.81 tokens/s but the agent loop aborted. Measure accepted artifacts, total time, tool calls and errors, not only tokens/s.
+
+### INF-F04 — Cache eviction and repeated prefill [PARTIAL]
+
+llama.cpp R1 cache state 2130.607 MiB exceeded the configured 2048 MiB limit; observed re-prefill 29854 tokens / 89.483 s. PolyStrata R1 also had large re-prefills; approval/cache interaction is a hypothesis, not a confirmed cause. Later PolyStrata conversation cache 3072 MiB / two slots showed A→B→A reuse 19801/19802 tokens and 10.97→0.188 s; 48K reuse 38912/48402, 23.84→8.39 s. These later cache observations are not R1 results or guarantees of reuse in all sessions.
+
+## 3. Agent output and verification
+
+### AG-F01 — All four engines failed the same real task [OBSERVED]
+
+Disk Analyzer R1 used a fixed fixture: 703490 bytes, 180 files, 25 directories, six duplicate groups and eleven extensions. llama.cpp produced an incorrect root total and browser filtering; Strata timed out without reports; PolyStrata produced root 69095 instead of 703490 and incomplete keys; RustingStrata produced zero directory totals with Windows-path handling defects. PolyStrata claimed checks passed despite defects. Independent browser/fixture acceptance was incomplete. See the benchmark for exact settings and evidence limits. Use deterministic totals, path normalization, schema checks and browser behavior tests rather than self-reported success.
+
+### AG-F02 — Repetition guards miss diverse unproductive actions [OPEN]
+
+Hermes Hard Stop blocked selected identical repeats, but long searches with varying arguments continued. Evolution Center investigation took 927.82 s, 81 calls (72 terminal), 27 reported failures, 35 empty results and seven loop warnings, without a recorded final response. A later audit exceeded its instructional call budget. Harness Governor also blocked real tasks without a final response. Repetition limits are not total budgets or graceful completion. Proposed remedy: native Steering at safe step boundaries, durable checkpoint, bounded grace steps; not deployed.
+
+### AG-F03 — Reasoning loop inside inference [OPEN]
+
+Qwen High continued repeating a reasoning paragraph around 61 tokens/s at 33% context during a UI task. This is different from repeated tool calls and not evidence of hardware failure. Governor cannot necessarily intervene mid-inference. Backend reasoning_loop_recovery and reasoning_close_retry require separate runtime verification. No confirmed fix.
+
+### AG-F04 — To-dos do not guarantee task completion [PARTIAL]
+
+Early runs created task lists late or marked all items complete together despite a layout failure. AGENTS.md now instructs first-call To-dos for complex tasks, one active item, verification before completion and durable checkpoint. Later Qwen/Inkling followed first-call instruction, but blocked runs still occurred. Restart and compaction recovery remain unverified.
+
+## 4. Context management
+
+### CTX-F01 — Nominal 128K context compacted at 32K [PARTIAL FIX]
+
+Harness 0.2.2-rc.5 compaction-basic default headroom 65536, maxTokens 32768 and thresholdRatio 0.8 gave min(131072*0.8,131072-32768-65536)=32768. First compaction observed around 31.8–34K. Initial UI build: 23 compaction starts, 13 errors, about 29m55s completed compaction within 47m31s. Ambient repair: 11 starts, four errors, 12m18s compaction within 17m34s. Summary drift changed task identity in another session.
+
+Applied YAML-only correction across four Web presets: headroomTokens 8192, thresholdRatio 0.8, retainRatio 0.16; active profile maxTokens 16384 for three models. Calculated threshold ~104858 (80%). Real post-restart task reached ~63.8K without compaction. Full threshold not reached; UI and Governor defects persisted. See [Harness architecture](platforms/deepseek-harness.md#2-critical-finding-hidden-early-compaction-har-02) for exact configuration and rollback. Updates may overwrite presets. Do not infer a quantitative fraction of failures fixed from different sessions.
+
+### CTX-F02 — Tool inspection consumes context [PARTIAL]
+
+A broad SDK slot-tree dump returned roughly 49931 characters (~12491 estimated tokens), was truncated and contributed to context pressure. Prefer exact service/event/subtree queries and known source paths. Do not repeat completed SDK research. Pruning tool results is distinct from compaction.
+
+## 5. Learning, routing and diagnosis
+
+### EVO-F01 — Optimizer improves scores but worsens instructions [RETIRED CANDIDATE]
+
+GEPA Motion Blue experiment improved validation 0.7→0.9 and holdout 0.5→0.7 but retained a known bad selector, changed role/language requirements and introduced unsupported advice. Candidate rejected; original live Skill unchanged. Lexical metrics were vulnerable to reward hacking. Manual optimization, constrained addenda and real-task validation replace automatic promotion. No model weight training.
+
+### EVO-F02 — Multiple maintenance mechanisms are not a lock [OPEN]
+
+Evolution Center exposed Dreaming, Curator and GEPA; selected duplicate-launch and pairwise checks worked, but polling and partial process checks did not establish global atomic exclusion with inference. Dreaming paused, Curator prune-only, GEPA manual. Avoid concurrent maintenance and automatic live Skill replacement.
+
+### EVO-F03 — Skill routing is not intent understanding [PARTIAL]
+
+Prompt-based EGM routing failed; local pre_llm_call Engineering Router improved injection. Separate Hermes Skill Router was disabled after Russian negation errors. PL/manual deduplication passed in v0.10. Ponytail basic case passed; combined Grill/Ponytail produced useful questions but violated a no-tools constraint. Test negative controls and permissions, not just activation.
+
+### EVO-F04 — Skill activation accidentally expands permissions [PARTIAL]
+
+A follow-up requesting Ponytail led the model to write and run files despite prior restrictions. Adapter v1.1 states activation cannot grant permissions; basic regression passed, broader follow-up enforcement unverified. Instructional boundaries are not technical sandboxing. Readonly Guard passed selected checks only.
+
+### EVO-F05 — Fresh-context reviewer repeats model errors [OPEN]
+
+EGM high-risk review loaded the Skill but skipped mandatory Goldfish delegation and made incorrect findings. Earlier manual and automatic review activation worked. Same-model fresh context reduces shared history, not systematic model errors. Require evidence, negative controls and actual delegation before accepting the review mechanism.
+
+### EVO-F06 — Correct parser, incorrect diagnosis [PARTIAL]
+
+SELF-AUDIT parser extracted 139 messages, 81 calls and seven loop warnings from a real session. Audit took 150.58 s and 15 calls; automatic Skill selection and causal diagnosis failed. Model confused message IDs with line numbers and claimed an existing script was absent. Preserve original exports, extract exact evidence, distinguish historical from current state, stop when evidence is insufficient. Parser PASS does not establish diagnosis PASS.
+
+## 6. Integration and UI
+
+### UI-F01 — Theme wrapper breaks scrolling [OPEN]
+
+Harness plugin installed and palette/toggle worked, but active theme broke scroll. Disabling only the plugin restored UI. A custom settings section solved activation visibility, not layout. Native PixelWhale uses display: contents with an absolute non-interactive canvas; proposed repair is unverified. Preserve native flex/scroll geometry and children. Validate long history and composer before adding animations.
+
+### UI-F02 — Successful syntax check is not visual acceptance [OPEN]
+
+Hermes Liquid theme loaded custom CSS but ambient was not visible, composer outline was static and tooltip contrast needed work. Harness similarly displayed small Stress without full ambient. Stacking and opaque layers require actual DOM/computed-style inspection. Liquid deferred; Harness static layout not accepted.
+
+### UI-F03 — Fragile text patch damages JavaScript [RECOVERED]
+
+Initial Harness build introduced literal backslash-n sequences during a PowerShell regex patch; Ambient also had an out-of-scope ctx reference and incorrect sidebar token. Recovery rewrote the damaged client and passed node --check. Syntax recovery did not fix scrolling. Prefer bounded edits, inspect diff, verify syntax and compare installed/source hashes.
+
+### UI-F04 — Vision and browser inspection are separate capabilities [OPEN]
+
+CDP/DOM inspection worked in observed scenarios; vision was unreliable and blocked parts of visual acceptance. Do not change auth/SSRF or rebuild the entire Webapp merely to bypass a vision problem. Use operator screenshots/acceptance or a verified compatible vision model. Exact timeout root cause is not established in this atlas.
+
+### UI-F05 — Plugin compatibility and stale installed copies [RISK]
+
+dsh-devtools version compatibility rejected; no bypass. Skin Lab peer warnings did not justify downgrading Cordis. Local file dependency may be copied, so source edits need not update installed code. Check hashes, version range and actual runtime; disable the individual plugin for rollback.
+
+## 7. Approaches deliberately not pursued
+
+- Separate CPU scout: abandoned due to resource pressure and latency.
+- Parallel large-model agents: incompatible with the current one-slot resource policy.
+- Duplicate context engines, task queues and competing routers: rejected or deferred in favor of native capabilities.
+- Mandatory protected Verifier: historical research, not an accepted active security boundary.
+- Automatic scheduled GEPA and live candidate promotion: not accepted.
+
+These are project-specific decisions, not claims that the approaches cannot work on other hardware.
+
+## 8. Diagnostic order for future incidents
+
+1. Preserve original logs, exports, configuration and artifacts.
+2. Check resource pressure, engine requests and cache behavior.
+3. Check actual context threshold, output budget, compaction and pruning.
+4. Distinguish tool failure, repeated calls, reasoning loop and platform stop.
+5. Inspect exact source/config and reproduce the smallest relevant defect.
+6. Apply one reversible change, verify real output and record remaining uncertainty.
+
+Do not change model, engine, Skills and memory simultaneously. A successful install, fast generation or confident final answer is not acceptance.
+
+Source basis: recorded project checkpoints, platform architecture, Engine R1 and SELF-AUDIT records. Historical raw exports and local files were not re-inspected for this document; early storage logs are missing. No new tests or universal causal claims. This is the initial atlas, not an exhaustive incident archive.
