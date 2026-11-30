@@ -134,7 +134,9 @@ Local LLM Chaos is an independent integration and research project, not an offic
 
 ## License
 
-Original Local LLM Chaos contributions are licensed under [Apache License 2.0](LICENSE). Third-party components retain their respective licenses. See [Third-party provenance and notices](THIRD_PARTY_NOTICES.md) for recorded upstream repositories and pending redistribution review.
+Built by people, for people. Original Local LLM Chaos contributions are licensed under [PolyForm Noncommercial 1.0.0](LICENSE) with an [additional individual-use permission](ADDITIONAL_PERMISSION.md) for independent professional work, including freelance work. Commercial redistribution and organizational use outside the granted permissions require a separate agreement. This is a source-available project, not an OSI open-source license.
+
+Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com/ktk-chaos/local_llm_chaos). Third-party components retain their respective licenses. See [Third-party provenance and notices](THIRD_PARTY_NOTICES.md) for recorded upstream repositories and pending redistribution review.
 
 ## Research notes
 
