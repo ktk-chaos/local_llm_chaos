@@ -1,6 +1,6 @@
 # Failure Atlas — lessons from Local LLM Chaos
 
-Snapshot: 29–30 November 2026. A record of observed failures, attempted fixes and unresolved questions, not a universal troubleshooting guide.
+Snapshot: 29 November–1 December 2026. A record of observed failures, attempted fixes and unresolved questions, not a universal troubleshooting guide.
 
 [Architecture](architecture.md) · [Hermes](platforms/hermes.md) · [Harness](platforms/deepseek-harness.md) · [Engine benchmark](../benchmarks/engines/README.md)
 
@@ -28,6 +28,10 @@ R1 PolyStrata decoded 46.91 tokens/s versus llama.cpp 21.91, yet generated 19141
 
 llama.cpp R1 cache state 2130.607 MiB exceeded the configured 2048 MiB limit; observed re-prefill 29854 tokens / 89.483 s. PolyStrata R1 also had large re-prefills; approval/cache interaction is a hypothesis, not a confirmed cause. Later PolyStrata conversation cache 3072 MiB / two slots showed A→B→A reuse 19801/19802 tokens and 10.97→0.188 s; 48K reuse 38912/48402, 23.84→8.39 s. These later cache observations are not R1 results or guarantees of reuse in all sessions.
 
+### INF-F05 — Pathological repetition inflates decoding throughput [OBSERVED / OPEN]
+
+Owner-reported Tiel session analysis: decoding increased from 48 to 56 tokens/s, Expert Cache from 2303 to 2728 experts. During repeated reasoning, decoding reached 88.3 tokens/s with 99.2% MTP acceptance. The project analysis reported dynamic VRAM redistribution between Attention Cache and Expert Cache, but repeated text also inflated the average throughput. Do not treat these observations as a controlled speedup or causal attribution. See [Funny Thing #002](../research/funny-things/002-the-faster-it-thinks.md). Adaptive Inference Performance remains open.
+
 ## 3. Agent output and verification
 
 ### AG-F01 — All four engines failed the same real task [OBSERVED]
@@ -45,6 +49,12 @@ Qwen High continued repeating a reasoning paragraph around 61 tokens/s at 33% co
 ### AG-F04 — To-dos do not guarantee task completion [PARTIAL]
 
 Early runs created task lists late or marked all items complete together despite a layout failure. AGENTS.md now instructs first-call To-dos for complex tasks, one active item, verification before completion and durable checkpoint. Later Qwen/Inkling followed first-call instruction, but blocked runs still occurred. Restart and compaction recovery remain unverified.
+
+### AG-F05 — Intra-inference reasoning loop + inter-step deterministic repetition [OPEN]
+
+Owner-reported Tiel Coder 35B-A3B case (1 December update): repeated generations of more than 12K tokens, identical reasoning across multiple steps and repeated todo_write calls. The cycle survived compaction. Tool Governor limited tool activity without interrupting pathological generation. The owner stopped the turn.
+
+This combines an intra-inference reasoning failure with inter-step deterministic repetition. Compaction is not a guaranteed recovery mechanism. Distinguish Tool Governor (tool/step control), Soft Stop (step-boundary steering and wrap-up) and [Reasoning Loop Guard — Apple of Eden](../research/reasoning-loop-guard/README.md) (planned stream-level detection, interception and recovery). No accepted fix. Original traces were not inspected for this addition.
 
 ## 4. Context management
 
@@ -106,6 +116,10 @@ CDP/DOM inspection worked in observed scenarios; vision was unreliable and block
 
 dsh-devtools version compatibility rejected; no bypass. Skin Lab peer warnings did not justify downgrading Cordis. Local file dependency may be copied, so source edits need not update installed code. Check hashes, version range and actual runtime; disable the individual plugin for rollback.
 
+### UI-F06 — CSS Modules selector mismatch and stacking context [PARTIAL FIX]
+
+Owner-reported Harness Ambient/Stress case: source .root became wSkVaW_root in the live DOM. The syntactically valid fix did not match. DevTools identified a stacking-context issue; temporary isolation: isolate restored visibility. After correcting the selector, the owner confirmed both visual elements appeared. This is a targeted visibility result, not full theme acceptance. Inspect live selectors and computed styles before applying source patches. The proposed [ui-runtime-debugging Skill](../research/ui-runtime-debugging/README.md) is not implemented.
+
 ## 7. Approaches deliberately not pursued
 
 - Separate CPU scout: abandoned due to resource pressure and latency.
@@ -127,4 +141,4 @@ These are project-specific decisions, not claims that the approaches cannot work
 
 Do not change model, engine, Skills and memory simultaneously. A successful install, fast generation or confident final answer is not acceptance.
 
-Source basis: recorded project checkpoints, platform architecture, Engine R1 and SELF-AUDIT records. Historical raw exports and local files were not re-inspected for this document; early storage logs are missing. No new tests or universal causal claims. This is the initial atlas, not an exhaustive incident archive.
+Source basis: recorded project checkpoints, platform architecture, Engine R1 and SELF-AUDIT records. Historical raw exports and local files were not re-inspected for this document; early storage logs are missing. No new tests or universal causal claims. The 1 December additions are based on owner-supplied project findings, not fresh raw-log or DOM inspection. This atlas remains non-exhaustive.
