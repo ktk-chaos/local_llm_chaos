@@ -100,6 +100,8 @@ Eight shared Skills discovered: dependency-doctor, scope-creep-detector, caveman
 
 ## 4. Task Ledger and execution control (HAR-06)
 
+Owner report, 30 November: unlike Hermes, Guard warnings, visible model reactions and breakdown events are not observable in the Harness reasoning/execution interface. Model-directed delivery, UI delivery and actual enforcement must be tested separately. See [Task Ledger](../../research/task-ledger/README.md) and [Soft Stop](../../research/soft-stop/README.md). No local fix confirmed.
+
 Native todo_write replaces the complete list of {content, status} items; status is pending, in_progress or completed. AGENTS.md instructs the agent to create 3–7 verifiable items first on complex tasks, keep one active, update after verification and preserve position across context changes. Simple tasks skip this workflow. Some later runs used To-dos first, but completion and recovery are not guaranteed.
 
 ```mermaid
