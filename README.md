@@ -65,6 +65,8 @@ See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk
 
 See [Architecture](docs/architecture.md) for the shared design, platform-specific capability map, inference, memory, skills and verification boundaries.
 
+See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evidence, fixes and unresolved limitations.
+
 ## Published experiments
 
 - [Inference Engine Benchmark — Round 1](benchmarks/engines/README.md): four runtimes, real agent workload, throughput, memory and failure analysis.
