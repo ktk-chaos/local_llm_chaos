@@ -1,6 +1,6 @@
 # Third-party provenance and notices
 
-Initial inventory, 30 November 2026. **Not a completed license clearance.** Apache-2.0 applies to original Local LLM Chaos contributions, not automatically to third-party material. Preserve upstream licenses, copyright and NOTICE files, and identify modifications when required. Do not redistribute unreviewed components.
+Initial inventory, 30 November 2026. **Not a completed license clearance.** PolyForm Noncommercial 1.0.0 with the [additional individual-use permission](ADDITIONAL_PERMISSION.md) applies to original Local LLM Chaos contributions, not automatically to third-party material. Preserve upstream licenses, copyright and NOTICE files, and identify modifications when required. Do not redistribute unreviewed components.
 
 ## Known upstream repositories
 
