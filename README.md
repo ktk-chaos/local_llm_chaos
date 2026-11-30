@@ -60,6 +60,10 @@ These are recorded local configurations, not universal hardware requirements or 
 
 See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk-chaos/local_llm_chaos/issues) for current priorities, completed work and documented limitations.
 
+## Published experiments
+
+- [Inference Engine Benchmark — Round 1](benchmarks/engines/README.md): four runtimes, real agent workload, throughput, memory and failure analysis.
+
 ## Research tracks
 
 | Track | Scope | Status |

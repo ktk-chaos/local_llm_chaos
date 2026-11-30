@@ -1,0 +1,5 @@
+runtime,version,verdict,pass_count,run_count,wall_seconds,initial_prefill_tps,weighted_prefill_tps,weighted_decode_tps,main_output_tokens,cache_reuse_pct,mtp_acceptance_pct,peak_vram_mib,min_available_ram_mb,peak_commit_gib,first_tool_seconds
+llama.cpp,b12535,REWORK_FAIL,0,1,589.86,334.21,316.06,21.91,8269,86.19,,7678,7163,38.89,62.284
+Strata,0.2.22_cuda_0.1.69,TIMEOUT_FAIL,0,1,900.22,61.0,66.95,15.12,7563,67.30,85.30,7587,180,43.27,287.231
+PolyStrata,0.2.20-poly.5,REWORK_BUDGET_FAIL,0,1,586.86,1582.2,902.04,46.91,19141,92.35,90.33,7763,5842,21.75,16.672
+RustingStrata,1.4.0,LOOP_FAIL,0,1,342.07,699.6,752.91,52.81,12095,58.28,,7524,5823,20.30,31.328

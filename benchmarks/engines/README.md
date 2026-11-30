@@ -1,0 +1,44 @@
+# Inference Engine Benchmark — Round 1
+
+26–27 November 2026 | Exploratory real-workload comparison
+
+## Test platform
+Windows 11; Ryzen 5 2600X (6C/12T); 32 GB RAM; RTX 3070 8 GiB; PCIe 3.0 x16. Hermes Solo 0.23.3, Qwen3.6-35B-A3B UD-Q4_K_XL, 65,536-token configured context. The workload was a Python disk analyzer with JSON and offline interactive HTML reports.
+
+## Results
+
+| Runtime | Initial prefill tok/s | Weighted prefill tok/s | Weighted decode tok/s | Wall seconds | Output tokens | Verdict |
+|---|---:|---:|---:|---:|---:|---|
+| llama.cpp b12535 | 334.21 | 316.06 | 21.91 | 589.86 | 8269 | REWORK / FAIL |
+| Strata 0.2.22 / CUDA 0.1.69 | 61.0 | 66.95 | 15.12 | 900.22 | TIMEOUT / FAIL |
+| PolyStrata 0.2.20-poly.5 | 1582.2 | 902.04 | 46.91 | 586.86 | REWORK / FAIL; turn limit exceeded |
+| RustingStrata 1.4.0 | 699.6 | 752.91 | 52.81 | 342.07 | LOOP / FAIL |
+
+All four loaded the model and executed tool calls. **Zero of four runs passed.** RustingStrata's shorter time reflects an aborted run, not successful completion.
+
+| Runtime | Peak VRAM MiB | Minimum available RAM MB | Peak commit GB (collector units) |
+|---|---:|---:|---:|
+| llama.cpp | 7678 | 7163 | 38.89 |
+| Strata | 7587 | 180 | 43.27 |
+| PolyStrata | 7763 | 5842 | 21.75 |
+| RustingStrata | 7524 | 5823 | 20.30 |
+
+Commit is not physical RAM usage. Collector GB values use PowerShell's binary 1GB divisor.
+
+## Takeaways
+- PolyStrata led prefill; RustingStrata led decode.
+- PolyStrata decoded about 2.14x faster than llama.cpp but generated about 2.31x as many output tokens, yielding almost identical task wall time.
+- llama.cpp was provisionally preferable on structural correctness and agent completion, not a PASS.
+- Strata experienced severe memory pressure and disk page reads.
+- The project subsequently selected PolyStrata for further investigation; this is not proof of superior autonomous task quality.
+
+One run per engine; different effective sampling, templates, MTP, cache and numerical implementations. Fixture integrity and browser acceptance were not fully verified. These results describe configurations on one PC, not an isolated causal engine comparison.
+
+## Materials
+- [Methodology](methodology.md)
+- [Task specification](task-disk-analyzer.md)
+- [Results CSV](results-r1.csv)
+- [Failure and performance analysis](analysis-r1.md)
+- [Adapted telemetry collector](collect-telemetry.ps1)
+
+Source: internal R1 engineering report, based on session exports, engine logs and telemetry. This is a sanitized transcription of recorded findings, not a fresh rerun or independent reanalysis of raw logs. Original fixture, raw logs and generated artifacts are not included yet.
