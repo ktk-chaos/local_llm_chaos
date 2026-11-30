@@ -134,7 +134,7 @@ Local LLM Chaos is an independent integration and research project, not an offic
 
 ## License
 
-A repository license has not yet been selected. Third-party components retain their respective licenses; redistribution rights will be reviewed before public release.
+Original Local LLM Chaos contributions are licensed under [Apache License 2.0](LICENSE). Third-party components retain their respective licenses. See [Third-party provenance and notices](THIRD_PARTY_NOTICES.md) for recorded upstream repositories and pending redistribution review.
 
 ## Research notes
 
