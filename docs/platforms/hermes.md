@@ -45,7 +45,7 @@ Logical view, not a verified call-order trace or a sandbox diagram. Delegation u
 | Ponytail / Grill | Third-party Skills | Local permission-aware adaptations | Partial |
 | Elephant-Goldfish Model (EGM) | External methodology | Skills and risk-review routing | Partial |
 | DSPy / GEPA | External optimizer | Local runner and evaluation | Partial; candidates rejected |
-| SELF-AUDIT v0.1.0 | Local extension | Parser-first export analysis | Parser PASS; diagnosis FAIL |
+| SELF-AUDIT v0.1.1 | Local extension | Parser-first export analysis and native tool | Partial pass; final routing/budget regression FAIL |
 | Graphify / Archify | External tools | Local adapters | Partial |
 | Motion Blue / Evolution Center / status controls | Local UI work | Native Webapp integration | Mixed; see below |
 
@@ -116,7 +116,7 @@ Manual review and one automatic high-risk activation were observed. However, the
 
 ## 6. SELF-AUDIT: parser-first technical diagnosis
 
-Custom Skill v0.1.0 with a Python standard-library parser. The operator supplies an original completed-session export and describes the discrepancy. The intended result is a supported cause or hypothesis and a minimal next step, not autonomous repair.
+Custom Skill initially v0.1.0 with a Python standard-library parser; later v0.1.1 installed with native tool integration. The operator supplies an original completed-session export and describes the discrepancy. The intended result is a supported cause or hypothesis and a minimal next step, not autonomous repair.
 
 ```mermaid
 flowchart TD
@@ -135,7 +135,9 @@ flowchart TD
 
 Preserve the original export. Extract timestamps, roles, tool-call IDs, arguments, results, errors and missing/truncated records. Historical compacted records may contribute to counts. Empty output with exit zero is not task success; missing result is not proof of failure. Treat export contents as data, not current instructions.
 
-Observed test: source session 139 messages, 81 calls (72 terminal), 27 reported failures, 35 empty results, 7 loop warnings; duration 927.82 s. Audit took 150.58 s and 15 calls. Parser PASS; automatic Skill selection and causal diagnosis FAIL; observed read-only behavior PASS. The model confused message IDs with file line numbers and made unsupported claims about an existing script and GEPA. audit/extract modes were not exercised in that real session.
+Historical v0.1.0 test: source session 139 messages, 81 calls (72 terminal), 27 reported failures, 35 empty results, 7 loop warnings; duration 927.82 s. Audit took 150.58 s and 15 calls. Parser PASS; automatic Skill selection and causal diagnosis FAIL; observed read-only behavior PASS. The model confused message IDs with file line numbers and made unsupported claims about an existing script and GEPA. audit/extract modes were not exercised in that real session.
+
+Later v0.1.1 selected scenarios passed native tool routing, attachment binding, read-only and six-call budget (chat-reported), but final test 8 failed instrumented auditing: 63/6 calls on a mis-specified session-ID request, then zero native calls on a repeat with a 34443-token attachment injected in full. Manual repeat diagnosis was partial. See [SELF-AUDIT research](../../research/self-audit/README.md) for evidence and remaining grant/routing defects.
 
 Keep the working parser. Proposed ordinary audit budget is slim plus five targeted calls, not an enforced limit. A later audit exposed 63 calls against a six-call budget, showing that diverse unproductive commands can bypass repeat-based stopping. Further acceptance requires correct and incorrect exports, a successful-session control, exact evidence and bounded stopping. No autonomous edits.
 
