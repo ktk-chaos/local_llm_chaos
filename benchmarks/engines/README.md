@@ -36,6 +36,10 @@ Commit is not physical RAM usage. Collector GB values use PowerShell's binary 1G
 
 One run per engine; different effective sampling, templates, MTP, cache and numerical implementations. Fixture integrity and browser acceptance were not fully verified. These results describe configurations on one PC, not an isolated causal engine comparison.
 
+## Historical storage observations
+
+Earlier Ollama / DeepSeek Harness observations (17–18 November 2026, Qwen3.6-35B-A3B, 128K configured context): on HDD, the initial request hit a 300-second stream idle timeout; after moving weights to SSD, the first response was reported after approximately 65–67 seconds. These historical figures are from prior project notes; original logs could not be recovered for verification. They describe time to first response, not isolated model loading time, and are not part of R1 or a controlled HDD-versus-SSD comparison.
+
 ## Materials
 - [Methodology](methodology.md)
 - [Task specification](task-disk-analyzer.md)
