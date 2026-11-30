@@ -70,6 +70,8 @@ Reserve time for verification and handoff; account for individual batch calls; d
 
 Owner observed that Guard warnings and breakdown indications are not visible in Harness's reasoning/execution view. This is a reported UI symptom, not proof that warnings are absent from model input or that enforcement failed. Exact Guard event path and active version must be inspected locally.
 
+Hermes is the behavioral reference: the owner reports that warnings, the model's visible response to them, and breakdown events were all observable directly in its execution/reasoning interface. This is an owner observation, not a newly inspected implementation. Harness acceptance should reproduce that end-to-end visibility, including genuine model reactions where exposed by the runtime, without fabricating reasoning or substituting a UI-only notification for model-directed delivery.
+
 Proposed acceptance requirements:
 - Display actual Guard warnings, repeat/failure/budget triggers, blocked actions and termination reasons as clearly attributed system events in the execution timeline, not fabricated model reasoning.
 - Distinguish model-directed warning delivery, UI delivery and actual enforcement. Do not infer one from another.
