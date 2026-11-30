@@ -39,3 +39,7 @@ Owner decision: design an independent mechanism for now, not a KeepRoLLMing fork
 ## Evidence boundary
 
 This direction is based on the owner's project update and previous reference review; original session traces and the exact reviewed upstream revision were not reopened for this entry. No performance guarantee, deployed interception or automatic recovery is claimed. Related: [Soft Stop](../soft-stop/README.md), [Task Ledger](../task-ledger/README.md), [Funny Thing #002](../funny-things/002-the-faster-it-thinks.md).
+
+---
+
+*P.S. — For some reason, I think this is easier than it seems.*
