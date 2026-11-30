@@ -64,6 +64,18 @@ Cordis exact source revision and license; Strata and RustingStrata; exact copied
 
 Model candidates are linked in [Model Lab](research/model-lab/README.md). Record original base model, fine-tune, quantizer, GGUF repository, exact revision and applicable license separately before redistributing any weights or derived artifacts. Listing a model does not grant redistribution rights.
 
+## Research reference — KeepRoLLMing (1 December 2026)
+
+[KeepRoLLMing](https://github.com/danielebruneo/KeepRoLLMing), danielebruneo and upstream contributors, AGPL-3.0 as recorded in the prior project review. Reference for reasoning interception, repetition detection and recovery under [HAR-09](research/reasoning-loop-guard/README.md). The examined RLSFinalizer reportedly decides at finalize(); the exact reviewed revision and license text were not collected in this update. Owner decision: independent mechanism, no fork for now. No upstream code is imported by this documentation change.
+
+## Attribution and reuse policy
+
+- Credit original authors/copyright holders and link the original repository when publishing third-party work.
+- Distinguish copied or modified code, dependency-only use, architectural ideas/research references and independently authored work.
+- Preserve applicable upstream licenses and required notices; document modifications and the source revision where available.
+- Do not present adapted third-party implementations as wholly original. The project license applies only within the rights the project can grant; it does not supersede upstream grants.
+- Keep unreviewed materials out of release artifacts. An attribution entry does not itself establish permission to redistribute.
+
 ## Import checklist
 
 For each component record original repository and author/copyright holder, exact revision/version, upstream license and NOTICE, local files affected, whether copied/adapted/dependency-only/research-only, modifications, and redistribution decision. Include required original notices with distributed files. This inventory does not replace upstream license texts or mandatory NOTICE files.
