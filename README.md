@@ -81,7 +81,10 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Context management | Compaction thresholds, reasoning loops and tool budgets | Compaction patch preliminarily validated |
 | Verifier | Deterministic checks of agent-produced artifacts | Historical v0.1.3 tested; source import pending |
 | Self-Audit | Evidence-based diagnosis of completed agent sessions | v0.1.1 installed; partial pass, final routing/budget regression failed |
-| Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; layout regression unresolved at snapshot |
+| Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; reported Ambient/Stress visibility fix, full acceptance pending |
+| Reasoning Loop Guard (HAR-09) | Stream-level reasoning observation, interruption and recovery | Planned research; architecture undecided |
+| Adaptive Inference Performance | Cache redistribution and useful generation throughput | Open research; owner-reported observations |
+| UI runtime debugging | Evidence-driven DOM and CSS diagnostics | Planned Skill; not implemented |
 
 ### Model Lab — Benchmark 01
 
@@ -104,6 +107,7 @@ No comparative model results are claimed yet.
 - Keep agent workspaces isolated for comparative tests.
 - Require explicit verification before declaring a task complete.
 - Avoid exposing credentials, private logs or machine-specific secrets.
+- Credit upstream authors and distinguish adapted code, architectural references and independently authored work; preserve applicable licenses and document changes.
 
 ## Planned repository layout
 
@@ -148,3 +152,6 @@ Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com
 - [Verifier Core](research/verifier-core/README.md) — deterministic acceptance, historical pilots and trust boundaries.
 - [Context Management](research/context-management/README.md) — hidden compaction threshold, configuration correction and evidence limits.
 - [Model Lab](research/model-lab/README.md) — planned practical agentic benchmark and evaluation protocol.
+- [Funny Things](research/funny-things/README.md) — compact observations and practical engineering discoveries.
+- [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) — HAR-09, planned stream-level reasoning safeguards.
+- [ui-runtime-debugging](research/ui-runtime-debugging/README.md) — planned DOM/computed-style inspection protocol.
