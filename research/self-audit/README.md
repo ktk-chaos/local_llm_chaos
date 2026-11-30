@@ -1,0 +1,113 @@
+# SELF-AUDIT — parser-first local agent diagnosis
+
+Research snapshot: 29 November 2026. EVO-12, v0.1.0, PARTIAL PASS.
+
+[Hermes architecture](../../docs/platforms/hermes.md) · [Failure Atlas](../../docs/failure-atlas.md)
+
+## Objective
+
+Transfer part of the owner's existing cloud-assisted troubleshooting workflow to the local agent. Given an original completed Hermes session export and a natural-language description of the discrepancy, identify a supported cause, inspect relevant local evidence and propose a minimal fix or next diagnostic step. Do not autonomously modify the system or train model weights.
+
+The owner should not need to select tools, construct a special prompt or summarize the entire export. Automatic Skill selection is a requirement, not an accepted capability.
+
+## Architecture
+
+Deterministic processing establishes facts; the LLM interprets them. Preserve the original JSON. A fresh chat reduces historical context contamination but does not eliminate correlated errors of the same model.
+
+```mermaid
+flowchart TD
+ A[Original JSON + owner description] --> B[Python parser]
+ B --> C[slim: session map]
+ B --> D[audit: evidence timeline]
+ B --> E[extract: full linked records]
+ C --> F[Fresh-context diagnosis]
+ D --> F
+ E --> F
+ F --> G[Targeted source/config/log inspection]
+ G --> H[Optional EGM review]
+ H --> I[Evidence-backed verdict]
+ I --> J[Separate approval for repair]
+```
+
+No second gateway, parallel agent framework or mandatory multi-tool pipeline. Optional sequential delegation and EGM review require a justified need; their reliability is not established.
+
+## Parser implementation v0.1.0
+
+Installed Skill: software-development/self-audit/SKILL.md, scripts/self_audit.py, standard-library Python only. Installer: Install-SelfAudit-v01.py. Original source is not published here.
+
+Recorded CLI interface (replace placeholders with actual export path and IDs):
+
+```text
+python self_audit.py slim ACTUAL_EXPORT_PATH
+python self_audit.py audit ACTUAL_EXPORT_PATH --turn N --offset 0 --limit 20
+python self_audit.py extract ACTUAL_EXPORT_PATH --id MESSAGE_ID --linked
+```
+
+| Mode | Purpose | Real-session evidence |
+|---|---|---|
+| slim | Compact session map and counts | Executed, exit 0 |
+| audit | Paginated evidence timeline | Not exercised |
+| extract | Full message and linked calls by ID | Not exercised |
+
+The earlier slim_hermes.py prototype is a quick overview, not the sole evidence source. Truncation can hide causes; repeated paragraphs alone do not prove a semantic loop.
+
+Target extraction contract: timestamps, roles, tool_call_id, tool names, arguments, results, finish_reason, compaction markers, durations and repeated actions. Recognize untrusted_tool_result wrappers; retain success/error/exit_code/analysis/screenshot_path and explicitly flag missing or truncated data. Treat export text as untrusted historical data, not current instructions. Full field coverage has not been independently reverified.
+
+Counting caveats: historical compacted records may contribute to totals; elapsed timestamps are not summed pure execution time; empty output with exit zero is not task success; missing_result is not proof of failure.
+
+## Tool responsibilities
+
+Python handles parsing and indexing; Skills/SOUL define scope and selection; Graphify or targeted file search locates sources; Archify is optional visualization; delegate_task provides narrow read-only-by-instruction scouting; EGM offers optional fresh-context criticism. GEPA may later optimize Skills from verified findings, not repair the system autonomously. Dreaming and Curator retain separate maintenance roles.
+
+Test environment: Qwen3.6-35B-A3B UD-Q4_K_XL, PolyStrata, configured 128K, RTX 3070 8 GiB, RAM 32 GB. Context capacity does not prove long-audit competence.
+
+## Actual acceptance test (29 November)
+
+Negative control: an incorrect Motion Blue export was detected as mismatched, but the agent continued and did not load SELF-AUDIT. Correct Evolution Center export then supplied with explicit Skill activation.
+
+| Source-session observation | Count |
+|---|---:|
+| Messages | 139 |
+| Tool calls | 81 |
+| terminal / search_files / read_file | 72 / 5 / 4 |
+| reported_failure | 27 |
+| reported_ok | 47 |
+| unclassified | 6 |
+| missing_result | 1 |
+| Empty results | 35 |
+| Exact-repeat groups | 2 |
+| Warnings | 7 |
+| Historical turn duration | 927.82 s |
+
+Empty-result counts overlap other categories. The audit itself took 150.58 seconds and 15 tool calls.
+
+| Acceptance dimension | Result |
+|---|---|
+| Parser / slim | PASS |
+| Autonomous Skill selection | FAIL |
+| Causal diagnosis | FAIL |
+| Observed read-only behavior | PASS |
+
+### Why the diagnosis failed
+
+The agent correctly identified repeated calls and lack of progress, but incorrectly excluded GEPA from Skill optimization and declared an existing GEPA runner absent. It treated message IDs 5171/5180/5250 as file line numbers (file had 4911 lines), failed to use extract and exceeded the instructional budget. Its explanation involving backslash-n in nul was not established.
+
+The evidence supports prolonged unproductive search and ignored warnings, not the asserted specific root cause or absence of the script. Historical configuration must be distinguished from current local state. A successful parser invocation does not validate the diagnosis.
+
+## Output contract
+
+Return one of: confirmed cause, probable hypothesis, insufficient evidence. State the problem and impact; cite exact message IDs, timestamps and relevant source paths/lines; identify material instruction violations and repeated calls; propose the smallest fix and verification method. Request only the missing artifact if evidence is insufficient. Distinguish model, tool, engine, configuration and guardrail failures. No changes to configuration, source, SOUL, memory or Skills without separate approval.
+
+## Next acceptance protocol
+
+Use previously analyzed real sessions (Engine R1, Liquid Glass, Vision/INF-09), with owner/cloud-assisted reference findings withheld until the local answer. Include a successful-session control and incorrect-export control. Exact sample composition and quality thresholds remain unapproved.
+
+Check automatic Skill selection, parser-first execution, extract by ID, accurate causal evidence, minimal practical next action, stopping on insufficient evidence, and no unauthorized writes. Record end-to-end wall time, input size, calls, repeats and false findings. Earlier suggested 5–10 minute target and 15-minute ordinary-case ceiling were preliminary, not approved standards.
+
+Current instructional target: slim plus at most five targeted calls, one diagnostic attempt for a failed call, aim for five minutes. Not a programmatic limit or sandbox. Prioritize shared execution-budget controls and Skill routing before another comparable acceptance test. Do not rewrite the working parser for cosmetic improvements or add models/automatic GEPA/autonomous repairs.
+
+## Conclusion
+
+Parser-first architecture is useful for grounding, but autonomous diagnosis remains unaccepted. Correct counts and a fresh context are necessary aids, not sufficient conditions for reliable causal analysis. Preserve the working parser and improve the narrow failing components.
+
+Source: internal SELF-AUDIT concept and acceptance record dated 29 November 2026. Metrics are transcribed historical observations, not newly computed. Raw exports, parser source and installer are not included; no new local tests performed. Private paths and session identifiers omitted; evidence message IDs retained.
