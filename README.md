@@ -56,6 +56,10 @@ Snapshot: 29 November 2026.
 
 These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
 
+## Roadmap and development
+
+See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk-chaos/local_llm_chaos/issues) for current priorities, completed work and documented limitations.
+
 ## Research tracks
 
 | Track | Scope | Status |
