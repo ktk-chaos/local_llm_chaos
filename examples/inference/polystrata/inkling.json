@@ -1,0 +1,38 @@
+{
+  "exe": "__POLYSTRATA_TERMINAL__\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "__GGUF_ROOT__\\Inkling-2-Mini\\Inkling-2-Mini-AD-IQ3_S.gguf",
+    "--max-context",
+    "131072",
+    "--expert-profile",
+    "__POLYSTRATA_MODEL_ROOT__\\packs\\inkling-inkling-2-mini-ad-iq3_s\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto"
+  ],
+  "cwd": "__POLYSTRATA_TERMINAL__",
+  "tokenizer": "__POLYSTRATA_MODEL_ROOT__\\packs\\inkling-inkling-2-mini-ad-iq3_s\\tokenizer",
+  "model_name": "inkling-2-mini-ad-iq3_s",
+  "display_name": "Inkling-2-Mini-AD-IQ3_S",
+  "log": "__POLYSTRATA_TERMINAL__\\strata-inkling-inkling-2-mini-ad-iq3_s.log",
+  "lib_dirs": [
+    "__POLYSTRATA_TERMINAL__\\.venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64"
+  ],
+  "port": 8082,
+  "gpu": 0,
+  "gpus_asked": true,
+  "args_written": [
+    "--model",
+    "__GGUF_ROOT__\\Inkling-2-Mini\\Inkling-2-Mini-AD-IQ3_S.gguf",
+    "--max-context",
+    "131072",
+    "--expert-profile",
+    "__POLYSTRATA_MODEL_ROOT__\\packs\\inkling-inkling-2-mini-ad-iq3_s\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto"
+  ],
+  "switch_on_request": true,
+  "host": "127.0.0.1",
+  "small_card": "off",
+  "mtp": false
+}
