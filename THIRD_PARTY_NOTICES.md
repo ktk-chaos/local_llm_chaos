@@ -20,9 +20,45 @@ Links below are recorded in existing project documentation. Exact imported revis
 | Hermes Self Improvement | https://github.com/ryonakae/hermes-self-improvement | Alternative research reference |
 | Turn Budget Guard | https://github.com/argszero/cordis-plugin-turn-budget-guard | Reviewed candidate, not installed |
 
+## Local artifact evidence — 30 November 2026
+
+The private snapshot report records local Git HEAD and origin candidates; the accompanying 116-file review archive was checked against its SHA-256 manifest. The following entries are based on local license texts, package manifests, catalog records or Git metadata, not on independent verification of remote commit objects. A local checkout or package version does not prove that every active file is unmodified. Keep these records separate from a redistribution decision.
+
+| Component | Origin recorded locally | Local revision / version | License evidence |
+|---|---|---|---|
+| Hermes Agent | https://github.com/NousResearch/hermes-agent | `8dcdda84eeb0f1164df6e71a9393fbba4f85b49f` | MIT, Nous Research |
+| Advanced Delegation | https://github.com/NousResearch/hermes-official-plugins | catalog SHA `13b2c1c9c8204bf333df240b2aacf98c3e6250b7` | MIT, Nous Research |
+| Readonly Guard | https://github.com/mciocchi/hermes-readonly-guard | `1f2d12e215fe95c7b2ecf743ef06e12f07a0ff68` | MIT, Matt Ciocchi |
+| Skill Router | https://github.com/xXLODXx/hermes-skill-router | `7b27e37958617d6dfd682fd5d44202e74e4d0d76` | MIT, Skill Router contributors |
+| Loaded Skills Indicator | https://github.com/yugasurfer/loaded-skills-indicator | `1c501473b192a45cbb36d08d1bc8c51f940ea416` | MIT, yugasurfer |
+| Hermes OTel | https://github.com/briancaffey/hermes-otel | catalog SHA `32554cf76c8dbeb8d382eaff9007112abf3f7b2c` | Apache-2.0 |
+| DeepSeek Harness / Web App / Compaction Basic | https://github.com/deepseek-ai/deepseek-harness | 0.2.2-rc.5 (Web App and Compaction Basic manifests) | MIT, DeepSeek; original license texts collected |
+| Plugin Hub | https://github.com/dshplugin/dsh-plugin-hub | dsh-plugin 2.4.4 | MIT declared in manifest; full notice pending |
+| Skin Lab | https://github.com/soarGuo/dsh-skin-lab | 1.0.4 | MIT declared in manifest; full notice pending |
+| Tool Governor | https://github.com/George-Java/dsh-tool-governor | 1.1.0 | MIT declared in manifest; full notice pending |
+| Dafeiyu | https://github.com/QCYTSN/dsh-dafeiyu | 0.1.23 | Manifest points to ASSET_LICENSE.md; not collected, no redistribution clearance |
+| PolyStrata | https://github.com/simplexai-labs/PolyStrata (project record) | directory suffix d62dfac; no .git | MIT, Niko1221 / Strata contributors and VecSzn / PolyStrata contributors |
+| Graphify | https://github.com/Graphify-Labs/graphify | local clone `02c27dc246cd7bc359d0f4acaf53a3fce595bc1e`, manifest 0.9.120 | Apache-2.0 and historical MIT notice; installed runtime version not established by this clone |
+| Caveman | https://github.com/JuliusBrussee/caveman | `47c61be2d10a354f0c5cbe2b90959d24c06b16c6` | Apache-2.0 from 3.0.0, historical MIT notice; determine exact copied Skill revision |
+| Dependency Doctor / Scope Creep Detector | https://github.com/Shubhamsaboo/awesome-llm-apps | local clone `14c5f8ff0094659f321801385d2b52ccc65fea3b` | Apache-2.0 declared in both Skill headers; source repository license collected |
+| UI/UX Pro Max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `bde080f4c6d546fea1313bff76960c99045b2ae7` | MIT, Next Level Builder |
+| Unslop | https://github.com/heydamir/unslop | `620163eedb3529d9cd23a3994ed8d287d06f760d` | CC BY 4.0; local clone only, active use not established |
+| Ponytail | https://github.com/DietrichGebert/ponytail (project record) | exact source revision pending | MIT, DietrichGebert |
+| Grill for Unknowns | exact repository pending | adapted Skill declares 0.1.4 | MIT, Matt Pocock and Nico Bailon |
+| Archify | upstream URL pending; original lineage https://github.com/Cocoon-AI/architecture-diagram-generator | exact local source revision pending | Apache-2.0 and NOTICE collected; separately versioned Harness adapter MIT; bundled Skill follows its pinned source license |
+
+### Release constraints found in local artifacts
+
+- Caveman and Graphify retain historical MIT grants alongside current Apache-2.0 licensing. Preserve applicable historical notices and identify the revision of the copied material.
+- Archify's NOTICE distinguishes its Apache-2.0 runtime, MIT Harness adapter and bundled Skill license. Do not assign one blanket license to all three.
+- Dafeiyu's asset license was not collected. Do not redistribute its assets.
+- The Reactive UI snapshot includes original-project SVG approximations described as inspired by Darkest Dungeon. Their provenance statement is not a legal clearance; keep the symbols and visual references out of a public release until reviewed.
+- Local adapter code, modified upstream files and original contributions must be classified per file. Do not apply the project PolyForm terms to upstream code in a way that removes upstream grants.
+- The snapshot excluded live configurations, credential-field candidates and the private theme specification. No raw snapshot contents have been committed through this provenance update.
+
 ## Provenance pending local inspection
 
-DeepSeek Harness and Cordis packages; Strata and RustingStrata; Graphify and Archify; Skin Lab and Plugin Hub; dependency-doctor, scope-creep-detector, caveman, ui-ux-pro-max, grill-for-unknowns; other installed plugins, Skills, dependencies, fonts and visual assets. Recover exact original repository/package URLs and revisions from local manifests, Git remotes and original archives. Do not guess missing origins.
+Cordis exact source revision and license; Strata and RustingStrata; exact copied Skill revisions, Archify and Grill for Unknowns upstream URLs; Dafeiyu asset license; full notices for manifest-only packages; other installed plugins, Skills, dependencies, fonts and visual assets. Recover exact original repository/package URLs and revisions from local manifests, Git remotes and original archives. Do not guess missing origins.
 
 ## Model artifacts
 
