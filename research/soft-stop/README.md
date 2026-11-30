@@ -71,7 +71,7 @@ Integrate with the existing Task Ledger checkpoint only within authorized write 
 
 ## Separate failure class: intra-inference reasoning loops
 
-Steering at a step boundary cannot rescue an inference that never reaches that boundary. Investigate PolyStrata reasoning_loop_recovery=recover and reasoning_close_retry=true separately. Qwen reasoning loops were observed; effective recovery has not been demonstrated. Do not claim that a tool budget or Soft Stop resolves this failure class.
+Steering at a step boundary cannot rescue an inference that never reaches that boundary. Investigate PolyStrata reasoning_loop_recovery=recover and reasoning_close_retry=true separately. Qwen reasoning loops were observed; effective recovery has not been demonstrated. Do not claim that a tool budget or Soft Stop resolves this failure class. The later owner-reported Tiel case motivates separate [HAR-09 — Reasoning Loop Guard (Apple of Eden)](../reasoning-loop-guard/README.md): real-time inference observation, interruption and recovery. It remains planned and does not replace Soft Stop or Tool Governor.
 
 ## Proposed acceptance tests
 
