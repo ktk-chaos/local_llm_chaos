@@ -143,3 +143,4 @@ A repository license has not yet been selected. Third-party components retain th
 - [Task Ledger](research/task-ledger/README.md) — durable checkpoints, native To-dos and Guard observability.
 - [Soft Stop](research/soft-stop/README.md) — graceful termination, steering and emergency cancellation boundaries.
 - [Verifier Core](research/verifier-core/README.md) — deterministic acceptance, historical pilots and trust boundaries.
+- [Context Management](research/context-management/README.md) — hidden compaction threshold, configuration correction and evidence limits.
