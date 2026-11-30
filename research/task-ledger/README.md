@@ -27,6 +27,10 @@ flowchart TD
  H --> C
 ```
 
+## Durable Markdown working memory
+
+See [Funny Thing #001 — Memory Was a Markdown File All Along](../funny-things/001-memory-was-a-markdown-file.md) for the separation of AGENTS.md, SPEC.md, PROGRESS.md and DECISIONS.md. This external working-state pattern does not establish full recovery acceptance or require a new memory database.
+
 ## Portable protocol v0.1 (proposed)
 
 INIT: read requirements, access boundaries, acceptance criteria and existing checkpoint.
