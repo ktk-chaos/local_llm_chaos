@@ -31,6 +31,12 @@ flowchart TD
 
 See [Funny Thing #001 — Memory Was a Markdown File All Along](../funny-things/001-memory-was-a-markdown-file.md) for the separation of AGENTS.md, SPEC.md, PROGRESS.md and DECISIONS.md. This external working-state pattern does not establish full recovery acceptance or require a new memory database.
 
+## English Internal / Russian External — adopted 1 December 2026
+
+The owner translated the three Russian UI-Tiel service Markdown files and updated the active global Harness AGENTS.md. New internal docs/checkpoints and code comments use English; user-facing prompts and replies remain Russian, with English reasoning preferred where supported. Preserve UI localization, user data and source quotations; do not translate existing files without permission. The instruction update was reported on disk; automatic reload in an existing session is unverified.
+
+After two failed exact-match edits, change the authorized editing method rather than retrying the same strategy. Extract actual text programmatically or use verified boundaries; never reconstruct an entire file from memory to remove a minor typo. Never bypass blocked tools. Proportional effort: if a small documentation defect cannot be safely repaired, report it and finish rather than spending the remaining budget. See [Funny Thing #003](../funny-things/003-actually-let-me-reconsider.md). Token savings remain a hypothesis, not a measured threefold improvement.
+
 ## Portable protocol v0.1 (proposed)
 
 INIT: read requirements, access boundaries, acceptance criteria and existing checkpoint.

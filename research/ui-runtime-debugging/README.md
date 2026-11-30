@@ -20,6 +20,10 @@ Observe the live DOM and computed styles before changing code. Form a specific h
 
 This is an owner-reported practical observation and a targeted visibility fix, not acceptance of the entire Reactive UI plugin, its scrolling behavior or all reactive states.
 
+## Second practical case — syntax PASS, runtime FAIL
+
+The manual reactive state store declared REACTORS as const, but its cleanup reassigned it using filter(). The JavaScript passed node --check; enabling the theme caused the settings button to disappear. The owner's DevTools screenshot showed TypeError: Assignment to constant variable at client.js:45 and a crash in sidebar.settings. Tiel changed const to let and reported syntax PASS; the owner subsequently demonstrated all four manual states. Verify mount/unmount and theme toggling in the real UI, not just syntax. The large reported diff for a one-line change may reflect line-ending normalization; not established without a file comparison. Full regression remains pending.
+
 ## Planned read-only inspection tool
 
 inspect-element.js is proposed as a reusable diagnostic script for the live DOM, selectors, computed styles, element dimensions, overflow and stacking contexts. The script is not implemented. Read-only inspection is distinct from a temporary DevTools experiment that changes styles; permanent edits require appropriate authorization.

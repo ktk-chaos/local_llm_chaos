@@ -1,6 +1,6 @@
 # Model Lab — Agentic Benchmark 01
 
-Protocol snapshot: 30 November 2026. ML-01 / HAR-07. Planned; no benchmark results yet.
+Protocol snapshot: 30 November 2026. ML-01 / HAR-07. Repair track in progress; no comparative scores yet.
 
 ## Objective
 
@@ -10,8 +10,8 @@ Evaluate practical local-model agency on a real DeepSeek Harness plugin developm
 
 | Candidate | Track | Research question | Status |
 |---|---|---|---|
-| [Tiel Coder](https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP) | Repair / continuation | Complete existing implementation | Pending |
-| [Qwable v1](https://huggingface.co/lordx64/Qwable-v1-GGUF) | From scratch | Opus/Fable distillation and agent trajectories | Pending |
+| [Tiel Coder](https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP) | Repair / continuation | Complete existing implementation | In progress / assisted partial |
+| [Qwable v1](https://huggingface.co/lordx64/Qwable-v1-GGUF) | From scratch | Opus/Fable distillation and agent trajectories | Registered; not loaded/tested |
 | [NSC-ACE-SABER](https://huggingface.co/GestaltLabs/Qwen3.6-35B-A3B-NSC-ACE-SABER-GGUF) | From scratch | Tool calling and agent discipline | Pending |
 | [Qwopus v1](https://huggingface.co/Jackrong/Qwopus3.6-35B-A3B-v1-GGUF) | From scratch | Reasoning and instruction following | Pending |
 | Qwen3.6-35B-A3B | Proposed baseline | Original model comparison | Control run not approved |
@@ -70,7 +70,16 @@ If blocked or incomplete, preserve original state and result. Any continuation w
 
 ## Results
 
-No comparative runs confirmed as of this protocol snapshot. No scores, rankings or performance claims. Earlier UI debugging sessions are historical context, not scored benchmark runs.
+No comparative scratch runs confirmed; no scores or formal ranking. Tiel is a provisional practical repair-track candidate, not a proven benchmark winner.
+
+### Repair-track checkpoint — 1 December 2026
+
+- Tiel UD-Q3_K_XL loaded; raw API TIEL_OK, MTP drafts 11/15 accepted; real tool calling at Medium. First corrected compaction observed near 105118 tokens. Turn 3 analysis reported 34 calls / 35 steps against configured 30 / 25; cause unresolved (steering, pruning and compaction accounting require controlled tests).
+- Scroll restored; active-chat visibility required a supplied stacking-context hypothesis and live DOM experiment; settings runtime crash later required supplied const-to-let fix. Manual four-state switching demonstrated. SVG v0.3 approved independently by owner, not yet integrated. These are assisted repair outcomes, not autonomous success.
+- Turn 4 stopped by owner after repeated reasoning and todo_write; repeated 12K+ generations inflate TPS. Later Russian checkpoint edit also looped. See Failure Atlas and Funny Things #002/#003. At turn 9 the UI showed ~9.2M cumulative tokens, 93% cache hits and ~54 tok/s; this is not context length, expert hit rate or useful throughput. No controlled causal speedup claim.
+- Qwable Q4_K_M downloaded and registered in router/profile; deliberately not loaded or smoke-tested during Tiel run. Freeze the updated English instructions and exact scratch task/spec before starting scratch comparisons. Do not retroactively compare assisted Tiel with scratch runs.
+
+Metrics above are recorded session-analysis/owner observations, not a new inspection of raw logs. Preserve intervention and waiting time separately; missing metrics remain N/A.
 
 ## Evidence and publication
 

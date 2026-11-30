@@ -31,14 +31,14 @@ Model Lab uses isolated workspaces and real development tasks. Repair and from-s
 | ID | Task | Status | Result / next step |
 | --- | --- | --- | --- |
 | HAR-01 | Harness Web 0.2.2-rc.5 | Done | Isolated runtime, local provider and PowerShell smoke verified. |
-| HAR-02 | Models, persona and context | Partial | 128K context; output budget reduced to 16K. Compaction configuration verified, preliminary runtime pass; full threshold and reasoning reliability unverified. |
+| HAR-02 | Models, persona and context | Partial | 128K context; output budget reduced to 16K. Compaction configuration verified; first observed trigger at ~105.1K (target ~104.9K). Recovery and reasoning reliability remain partial. |
 | HAR-03 | Tool Governor and Plugin Hub | Partial | Plugin installation and repeat guard work; strict accounting and graceful finalization not established. |
 | HAR-04 | Shared skills | Done (discovery) | Eight shared skills and six built-ins discovered; individual execution not fully tested. |
 | HAR-05 | Launcher v2.6 | Partial | Syntax and UI startup verified; full launcher acceptance incomplete. |
-| HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Validate durable checkpoints, recovery and graceful stopping; avoid duplicate queues. |
-| HAR-07 | Reactive UI | In progress / Partial | Installation, toggle and palette pass; owner confirmed Ambient/Stress visibility after selector and stacking-context correction. Full scrolling regression and reactive-state acceptance remain pending. |
-| HAR-08 | Tiel Coder 35B-A3B MTP | Partial / acceptance pending | Owner reports a prolonged local run with tool calls and MTP telemetry, interrupted due to reasoning loops. Complete integration and benchmark acceptance remain pending. |
-| HAR-09 | [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. API proxy is a candidate, not an approved architecture. |
+| HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Native To-dos and English internal Markdown policy in place; bounded editing recovery and proportional effort added to global instructions. Validate recovery and graceful stopping; avoid duplicate queues. |
+| HAR-07 | Reactive UI | In progress / Partial | Scroll repair and Ambient/Stress visibility reported PASS; manual Idle/Working/Error/Virtue switching PASS. Ambient SVG v0.3 design approved, integration pending. Next: integrate SVG, animate, bind actual events, then Liquid Glass; full regressions pending. |
+| HAR-08 | Tiel Coder 35B-A3B MTP | Partial / acceptance pending | Registered and loaded UD-Q3_K_XL; API generation, MTP and real Harness tool calls observed. Assisted UI repair partial; autonomous completion, model switch-back, full launcher and benchmark acceptance pending. |
+| HAR-09 | [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. Independent design first; native recovery and KeepRoLLMing are references. API proxy is a candidate, not an approved architecture. |
 
 ## EVO — Agent quality and evolution
 
@@ -97,8 +97,8 @@ Model Lab uses isolated workspaces and real development tasks. Repair and from-s
 
 ML-01 is a new tracking ID for the benchmark agreed on 30 November 2026, derived from INF-04 rather than replacing it.
 
-- Tiel Coder: repair track.
-- Qwable v1, NSC-ACE-SABER, Qwopus v1: independent implementations from scratch.
+- Tiel Coder: repair track in progress; assisted results kept separate from scratch ranking.
+- Qwable v1 Q4_K_M registered in router and profile; no load or generation test yet. NSC-ACE-SABER and Qwopus v1 remain planned scratch participants.
 - REAP-48 v2: separate resource-efficiency experiment.
 - Record exact quantization, runtime, task specification, tool calls, errors, memory and verified outcomes.
 

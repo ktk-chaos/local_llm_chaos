@@ -28,6 +28,8 @@ After repeated exact-match replacement failures, change the editing method rathe
 
 An English-language `PROGRESS.md` may prove to be a more reliable working-memory format for local models. Comparative testing is required.
 
+Follow-up, 1 December: the model recognized its own reconstruction typos, including mixed Chinese/Cyrillic text, but continued reconsidering. The owner adopted English internal Markdown and Russian user-facing responses, translated the service documents and updated global AGENTS.md with bounded editing recovery and proportional effort. Tiel reported the orphan word was gone after reading the translated checkpoint. This is a practical intervention, not proof of a tokenizer or encoding defect or a quantified token saving.
+
 ## RLG Test Case — Indecision Loop
 
 Repeatedly making, reconsidering and reversing a decision without progressing to action.

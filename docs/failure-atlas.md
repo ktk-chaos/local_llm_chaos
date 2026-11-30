@@ -96,9 +96,9 @@ Historical SELF-AUDIT v0.1.0 parser extracted 139 messages, 81 calls and seven l
 
 ## 6. Integration and UI
 
-### UI-F01 — Theme wrapper breaks scrolling [OPEN]
+### UI-F01 — Theme wrapper breaks scrolling [TARGETED FIX]
 
-Harness plugin installed and palette/toggle worked, but active theme broke scroll. Disabling only the plugin restored UI. A custom settings section solved activation visibility, not layout. Native PixelWhale uses display: contents with an absolute non-interactive canvas; proposed repair is unverified. Preserve native flex/scroll geometry and children. Validate long history and composer before adding animations.
+Harness plugin installed and palette/toggle worked, but active theme broke scroll. Disabling only the plugin restored UI. A custom settings section solved activation visibility, not layout. Native PixelWhale uses display: contents with an absolute non-interactive canvas; repair using display: contents subsequently restored scrolling in owner testing. Full regression remains pending. Preserve native flex/scroll geometry and children. Validate long history and composer before adding animations.
 
 ### UI-F02 — Successful syntax check is not visual acceptance [OPEN]
 
@@ -119,6 +119,14 @@ dsh-devtools version compatibility rejected; no bypass. Skin Lab peer warnings d
 ### UI-F06 — CSS Modules selector mismatch and stacking context [PARTIAL FIX]
 
 Owner-reported Harness Ambient/Stress case: source .root became wSkVaW_root in the live DOM. The syntactically valid fix did not match. DevTools identified a stacking-context issue; temporary isolation: isolate restored visibility. After correcting the selector, the owner confirmed both visual elements appeared. This is a targeted visibility result, not full theme acceptance. Inspect live selectors and computed styles before applying source patches. The proposed [ui-runtime-debugging Skill](../research/ui-runtime-debugging/README.md) is not implemented.
+
+### UI-F07 — Const reassignment in component cleanup [TARGETED FIX]
+
+Owner's DevTools showed TypeError: Assignment to constant variable at client.js:45, crashing sidebar.settings and hiding settings after activation. REACTORS was const but cleanup reassigned the array using filter(). Tiel changed it to let; syntax PASS and manual four-state switching subsequently demonstrated. Runtime lifecycle testing is necessary; syntax PASS alone is insufficient. Verify repeated theme toggles, mounting/unmounting and console. Full regression remains pending.
+
+### AG-F06 — Indecision loop during exact-match editing [OPEN]
+
+During Russian PROGRESS.md updates, Tiel repeatedly reconsidered the same text replacement, even proposing an already successful operation. Manual reconstruction introduced typos including mixed scripts; the model recognized these but remained stuck. The owner translated internal docs and added bounded authorized editing recovery to global instructions. Language-related token savings and loop mitigation not controlled-tested; encoding fault not established. See [Funny Thing #003](../research/funny-things/003-actually-let-me-reconsider.md). Candidate RLG replay case.
 
 ## 7. Approaches deliberately not pursued
 

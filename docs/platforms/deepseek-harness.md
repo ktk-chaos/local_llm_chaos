@@ -90,7 +90,7 @@ This is a version-specific configuration workaround, not a universal recommended
 
 ### Acceptance and remaining limits
 
-After restart, a real task reached approximately 63.8K (~49%) without compaction. This is preliminary evidence that the earlier trigger was removed; the full 80% threshold and recovery behavior are not tested. Do not claim all agent errors fixed. Governor still blocked execution, Gemma had pruning without compaction, Qwen exhibited an inference-internal reasoning loop, and the UI scroll regression remains unresolved.
+After restart, a real task reached approximately 63.8K (~49%) without compaction. Later Tiel session analysis recorded first compaction at 105118 tokens versus the calculated 104858 threshold, reducing context to 37437 (about 64%). Threshold runtime PASS for this observed run; recovery correctness and summary fidelity remain partial. Do not claim all agent errors fixed. Governor still blocked execution, Gemma had pruning without compaction, Qwen exhibited an inference-internal reasoning loop, and the historical UI scroll regression was subsequently repaired (see HAR-07).
 
 ## 3. Native extension strategy (HAR-03–04)
 
@@ -102,7 +102,7 @@ Eight shared Skills discovered: dependency-doctor, scope-creep-detector, caveman
 
 Owner report, 30 November: unlike Hermes, Guard warnings, visible model reactions and breakdown events are not observable in the Harness reasoning/execution interface. Model-directed delivery, UI delivery and actual enforcement must be tested separately. See [Task Ledger](../../research/task-ledger/README.md) and [Soft Stop](../../research/soft-stop/README.md). No local fix confirmed.
 
-Native todo_write replaces the complete list of {content, status} items; status is pending, in_progress or completed. AGENTS.md instructs the agent to create 3–7 verifiable items first on complex tasks, keep one active, update after verification and preserve position across context changes. Simple tasks skip this workflow. Some later runs used To-dos first, but completion and recovery are not guaranteed.
+Native todo_write replaces the complete list of {content, status} items; status is pending, in_progress or completed. AGENTS.md instructs the agent to create 3–7 verifiable items first on complex tasks, keep one active, update after verification and preserve position across context changes. Simple tasks skip this workflow. Some later runs used To-dos first, but completion and recovery are not guaranteed. On 1 December the owner updated the global Harness AGENTS.md to English internal documentation and Russian user-facing answers; preserve localization and quoted source text. After two failed exact-match edits, change to another authorized method, extract actual text rather than reconstructing it, and keep effort proportional. Protection denials cannot be bypassed. Existing-session instruction reload and causal token savings are unverified.
 
 ```mermaid
 flowchart LR
@@ -124,33 +124,35 @@ Existing Turn Budget Guard v0.1.3 ([upstream](https://github.com/argszero/cordis
 
 Custom removable dsh-llm-chaos v0.1.0 plugin, not a Skin Lab preset or core UI patch. Package includes manifest, host entry, Cordis patch, client module, icon and progress document.
 
-Native SDK approach: ctx.theme.register / setTheme, settings.section, ctx.slots.inject / register, client module using existing React, scoped disposal. conversation.hero.frame wraps scroll content; preserve children and layout. Native PixelWhale uses display: contents and an absolute pointer-events:none canvas. This is the proposed repair reference, not a completed fix. Negative stacking order needs validation in normal chat.
+Native SDK approach: ctx.theme.register / setTheme, settings.section, ctx.slots.inject / register, client module using existing React, scoped disposal. conversation.hero.frame wraps scroll content; preserve children and layout. Native PixelWhale uses display: contents and an absolute pointer-events:none canvas. The repair using display: contents restored scrolling in owner testing. Active-chat decoration was separately restored after live CSS Modules selector/stacking-context diagnosis. A broad active-phase selector still needs regression checks.
 
-Visual contract: dark cold glass, broad bottom ambient light fading near mid-height, Stress silhouette and Virtue sunrise. Idle blue; Working crimson on actual activity; Error single pulse on real error; Virtue gold only on delivered successful terminal response (not task correctness). No replay/reconnect/cancellation effects. Use actual session binding snapshots and events, not simulated DOM polling. Client event contract for terminal delivery still needs verification.
+Visual contract: dark cold glass, broad bottom ambient light fading near mid-height, Stress silhouette and Virtue sunrise. Latest accepted design direction supersedes the earlier crimson Working proposal: Idle subtle blue, Working brighter blue with gentle pulsing, Error red pulse/fade and red symbol rim glow, Virtue gold flash/fade only on delivered successful terminal response (not task correctness). No replay/reconnect/cancellation effects. Use actual session binding snapshots and events, not simulated DOM polling. Client event contract for terminal delivery still needs verification.
 
-Static installation, custom toggle and palette PASS. Active-theme scroll FAIL, ambient and Stress PARTIAL, reactive states PENDING. Disable restores UI. Verify installed/source hashes because file dependencies may be copied. Local offline installation uses native plugin --profile web add file:<package> --offline. No blind live-reload assumption.
+Static installation, custom toggle, palette, scrolling and Ambient/Stress visibility reported PASS. Manual state switching PASS after fixing a sidebar.settings runtime crash caused by reassigning const REACTORS during cleanup. Syntax checks alone missed it. Full runtime regression and automatic state binding remain pending.
+
+1 December: Ambient SVG v0.3 (Dark Fractured Stress) accepted in standalone preview, not integrated. Independent Base and Reactive ambient, brighter layered bloom/waves/rays, permanent fractured near-black opaque symbol above rays, soft state-colored edge falloff. Owner downloaded assets; GPT owns approved geometry/design, Tiel owns integration and animation, owner verifies visuals. Next: integrate without redesign, verify manual switching; animate rays/light primarily with opacity/transform, then bind real session events; Liquid Glass later. Check resize, scroll, popovers, reduced motion, cleanup and GPU cost. Do not publish unreviewed assets. Disable restores UI. Verify installed/source hashes because file dependencies may be copied. Local offline installation uses native plugin --profile web add file:<package> --offline. No blind live-reload assumption.
 
 Acceptance order: syntax and manifest, install/restart, long-history scroll, composer/clicks/session switching, console and visual review; only then ambient and reactive events, cleanup, reduced motion and GPU/contrast checks. Keep sidebar branding and normal layout. If unsafe to hide welcome branding, leave it. Original visual assets are not published; review rights before public distribution.
 
 ## 6. Model Lab (HAR-08 / ML-01)
 
-Tiel Coder 35B-A3B MTP UD-Q3_K_XL is the planned fourth model; download completion and installed backend compatibility unconfirmed. Verify exact GGUF, hash, family, template, MTP and tool calls before integration. No assumed vision support.
+Tiel Coder 35B-A3B MTP UD-Q3_K_XL is registered and loaded on the existing PolyStrata build; reported GGUF size 17234935648 bytes, model ID tiel-coder-35b-a3b-ud-q3_k_xl. Raw API generation and accepted drafts observed, followed by real Harness tool calling at Medium. SHA-256, full launcher/switch-back acceptance and vision are not established. Qwable v1 Q4_K_M (21166758816 bytes, ID qwable-v1-q4_k_m) was registered in the router and profile without loading it, deliberately preserving Tiel's session. Runtime profile visibility, generation and MTP are untested.
 
-Planned agentic benchmark uses the real Reactive UI task. Tiel repairs an isolated copy; Qwable v1, NSC-ACE-SABER and Qwopus v1 implement from scratch in separate workspaces. REAP-48 v2 is a separate resource experiment. Same specification, runtime, Skills, context, Governor and Medium effort where supported. Record intervention, time, tool calls, errors, compaction, memory and artifact acceptance. No results yet; proposed scoring weights not approved. Repair and scratch runs are not directly ranked together.
+Planned agentic benchmark uses the real Reactive UI task. Tiel repairs an isolated copy; Qwable v1, NSC-ACE-SABER and Qwopus v1 implement from scratch in separate workspaces. REAP-48 v2 is a separate resource experiment. Same specification, runtime, Skills, context, Governor and Medium effort where supported. Record intervention, time, tool calls, errors, compaction, memory and artifact acceptance. Repair-track observations are available, not an autonomous completion or comparable score; scratch runs not started. Proposed scoring weights not approved. Repair and scratch runs are not directly ranked together.
 
 ## 7. Status and migration boundaries
 
 | Area | Acceptance |
 |---|---|
 | HAR-01 isolated Web runtime | Operational |
-| HAR-02 models/context | Partial; early compaction correction preliminary PASS |
+| HAR-02 models/context | Partial; observed corrected threshold PASS |
 | HAR-03 Governor/Plugin Hub | Partial |
 | HAR-04 shared Skills | Discovery PASS |
 | HAR-05 launcher | Partial |
 | HAR-06 Task Ledger / Soft Stop | Native groundwork; proposed extensions |
-| HAR-07 Reactive UI | Static partial; layout FAIL |
-| HAR-08 Tiel | Planned integration |
+| HAR-07 Reactive UI | Manual states and visibility PASS; SVG design PASS, integration pending |
+| HAR-08 Tiel | Generation/MTP/tool calls PASS; full acceptance partial |
 
 Prefer native equivalents rather than copying Hermes-specific implementations. SELF-AUDIT, EGM, GEPA, Dreaming, Curator, Readonly Guard and Hard Stop are not accepted Harness migrations. No protected Verifier gate or multi-agent concurrency is claimed.
 
-Source basis: latest Cross Audit Live checkpoint of 29 November, updated Theme contract, Roadmap and Model Lab of 30 November. Historical session metrics are recorded observations, not newly inspected raw exports. Configuration changes were reported by the operator. Private paths, credentials and session IDs omitted. No new local tests performed.
+Source basis: Cross Audit Live checkpoint of 29 November, Theme contract, Roadmap and Model Lab of 30 November, and subsequent owner-reported session/DevTools observations and 1 December SVG design approval. Historical session metrics are recorded observations, not newly inspected raw exports. Configuration changes were reported by the operator. Private paths, credentials and session IDs omitted. No new local tests performed.
