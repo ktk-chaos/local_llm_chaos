@@ -82,7 +82,7 @@ EGM high-risk review loaded the Skill but skipped mandatory Goldfish delegation 
 
 ### EVO-F06 — Correct parser, incorrect diagnosis [PARTIAL]
 
-SELF-AUDIT parser extracted 139 messages, 81 calls and seven loop warnings from a real session. Audit took 150.58 s and 15 calls; automatic Skill selection and causal diagnosis failed. Model confused message IDs with line numbers and claimed an existing script was absent. Preserve original exports, extract exact evidence, distinguish historical from current state, stop when evidence is insufficient. Parser PASS does not establish diagnosis PASS.
+Historical SELF-AUDIT v0.1.0 parser extracted 139 messages, 81 calls and seven loop warnings from a real session. Audit took 150.58 s and 15 calls; automatic Skill selection and causal diagnosis failed. Model confused message IDs with line numbers and claimed an existing script was absent. Preserve original exports, extract exact evidence, distinguish historical from current state, stop when evidence is insufficient. Parser PASS does not establish diagnosis PASS. Later installed v0.1.1 passed selected integration scenarios but final regression failed required tool use (63/6 calls, then zero native calls with full 34443-token attachment injection). See [SELF-AUDIT research](../research/self-audit/README.md).
 
 ## 6. Integration and UI
 
