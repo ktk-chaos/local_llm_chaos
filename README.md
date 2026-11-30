@@ -135,3 +135,7 @@ Local LLM Chaos is an independent integration and research project, not an offic
 ## License
 
 A repository license has not yet been selected. Third-party components retain their respective licenses; redistribution rights will be reviewed before public release.
+
+## Research notes
+
+- [Controlled Evolution](research/controlled-evolution/README.md) — memory maintenance, Skill optimization, rejected candidates and coordination limits.
