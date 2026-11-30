@@ -1,6 +1,6 @@
 # Roadmap
 
-Snapshot: 29–30 November 2026. This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
+Snapshot: 29 November–1 December 2026. This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
 
 ## Status conventions
 
@@ -18,7 +18,8 @@ Partial results are not a mandate to resume every infrastructure experiment. Pra
 | ID | Task | Status | Issue |
 | --- | --- | --- | --- |
 | HAR-07 | Reactive UI | In progress / Partial | [#1](../../issues/1) |
-| HAR-08 | Tiel Coder integration | Planned | [#2](../../issues/2) |
+| HAR-08 | Tiel Coder integration | Partial / acceptance pending | [#2](../../issues/2) |
+| HAR-09 | [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) | Planned / research | — |
 | HAR-06 | Durable task state and graceful stopping | In progress / Partial | [#3](../../issues/3) |
 | ML-01 | Agentic Benchmark 01 (extends INF-04) | Planned | [#4](../../issues/4) |
 | EVO-12 | Local self-audit | Partial | [#5](../../issues/5) |
@@ -35,8 +36,9 @@ Model Lab uses isolated workspaces and real development tasks. Repair and from-s
 | HAR-04 | Shared skills | Done (discovery) | Eight shared skills and six built-ins discovered; individual execution not fully tested. |
 | HAR-05 | Launcher v2.6 | Partial | Syntax and UI startup verified; full launcher acceptance incomplete. |
 | HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Validate durable checkpoints, recovery and graceful stopping; avoid duplicate queues. |
-| HAR-07 | Reactive UI | In progress / Partial | Installation, toggle and palette pass; scrolling regression remains; reactive states pending. |
-| HAR-08 | Tiel Coder 35B-A3B MTP | Planned | Verify model file, compatibility, registration and tool calling. Download not confirmed in source snapshot. |
+| HAR-07 | Reactive UI | In progress / Partial | Installation, toggle and palette pass; owner confirmed Ambient/Stress visibility after selector and stacking-context correction. Full scrolling regression and reactive-state acceptance remain pending. |
+| HAR-08 | Tiel Coder 35B-A3B MTP | Partial / acceptance pending | Owner reports a prolonged local run with tool calls and MTP telemetry, interrupted due to reasoning loops. Complete integration and benchmark acceptance remain pending. |
+| HAR-09 | [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. API proxy is a candidate, not an approved architecture. |
 
 ## EVO — Agent quality and evolution
 
@@ -100,8 +102,14 @@ ML-01 is a new tracking ID for the benchmark agreed on 30 November 2026, derived
 - REAP-48 v2: separate resource-efficiency experiment.
 - Record exact quantization, runtime, task specification, tool calls, errors, memory and verified outcomes.
 
+## Additional open research
+
+- [Adaptive Inference Performance](research/funny-things/002-the-faster-it-thinks.md) — distinguish dynamic expert/attention cache allocation from inflated throughput during repeated reasoning. Open; standalone publication deferred until sufficient evidence accumulates.
+- [ui-runtime-debugging](research/ui-runtime-debugging/README.md) — planned Skill and read-only inspect-element.js; grounded in the reported Ambient/Stress visibility case. Not implemented.
+- [Funny Things](research/funny-things/README.md) — short engineering observations, separate from accepted implementations and controlled benchmarks.
+
 ## Publication policy
 
-Keep detailed operational records private. Publish reviewed technical explanations, reproducible configurations, test methodology and verified results. Preserve negative results and distinguish owner observations, recorded evidence and untested hypotheses. Review third-party licenses before redistribution.
+Keep detailed operational records private. Publish reviewed technical explanations, reproducible configurations, test methodology and verified results. Preserve negative results and distinguish owner observations, recorded evidence and untested hypotheses. Review third-party licenses before redistribution. Credit original authors and repositories, distinguish borrowed code from architectural references and original development, and document modifications. See [Third-party provenance](THIRD_PARTY_NOTICES.md).
 
 The repository is currently under development; this roadmap is not a release schedule.
