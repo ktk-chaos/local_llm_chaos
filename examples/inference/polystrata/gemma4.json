@@ -1,0 +1,49 @@
+{
+  "exe": "__POLYSTRATA_TERMINAL__\\engine-poly\\strata-poly.exe",
+  "args": [
+    "--model",
+    "__GGUF_ROOT__\\Gemma4-26B-QAT\\gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "--max-context",
+    "131072",
+    "--expert-profile",
+    "__POLYSTRATA_MODEL_ROOT__\\packs\\gemma4-qat-ud-q4_k_xl\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--kv",
+    "int8"
+  ],
+  "cwd": "__POLYSTRATA_TERMINAL__",
+  "tokenizer": "__POLYSTRATA_MODEL_ROOT__\\packs\\gemma4-qat-ud-q4_k_xl\\tokenizer",
+  "model_name": "gemma-4-26b-a4b-qat-ud-q4_k_xl",
+  "display_name": "Gemma 4 26B-A4B QAT-UD-Q4_K_XL",
+  "log": "__POLYSTRATA_TERMINAL__\\strata-gemma4-qat-ud-q4_k_xl.log",
+  "lib_dirs": [
+    "__POLYSTRATA_TERMINAL__\\.venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64"
+  ],
+  "port": 8082,
+  "gpu": 0,
+  "gpus_asked": true,
+  "args_written": [
+    "--model",
+    "__GGUF_ROOT__\\Gemma4-26B-QAT\\gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "--max-context",
+    "131072",
+    "--expert-profile",
+    "__POLYSTRATA_MODEL_ROOT__\\packs\\gemma4-qat-ud-q4_k_xl\\expert-profile.txt",
+    "--conversation-cache-mib",
+    "auto",
+    "--kv",
+    "int8"
+  ],
+  "switch_on_request": true,
+  "host": "127.0.0.1",
+  "mtp": false,
+  "vision": {
+    "exe": "__POLYSTRATA_TERMINAL__\\engine-poly\\strata-vision.exe",
+    "mmproj": "__POLYSTRATA_MODEL_ROOT__\\models\\gemma4-QAT-UD-Q4_K_XL\\mmproj-F16.gguf",
+    "model": "__GGUF_ROOT__\\Gemma4-26B-QAT\\gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 6
+  }
+}
