@@ -1,6 +1,6 @@
 # SELF-AUDIT — parser-first local agent diagnosis
 
-Research snapshot: 29 November 2026. EVO-12, v0.1.0, PARTIAL PASS.
+Research snapshot: 30 November 2026. EVO-12, installed v0.1.1, PARTIAL PASS. v0.1.0 results below are historical.
 
 [Hermes architecture](../../docs/platforms/hermes.md) · [Failure Atlas](../../docs/failure-atlas.md)
 
@@ -8,7 +8,7 @@ Research snapshot: 29 November 2026. EVO-12, v0.1.0, PARTIAL PASS.
 
 Transfer part of the owner's existing cloud-assisted troubleshooting workflow to the local agent. Given an original completed Hermes session export and a natural-language description of the discrepancy, identify a supported cause, inspect relevant local evidence and propose a minimal fix or next diagnostic step. Do not autonomously modify the system or train model weights.
 
-The owner should not need to select tools, construct a special prompt or summarize the entire export. Automatic Skill selection is a requirement, not an accepted capability.
+The owner should not need to select tools, construct a special prompt or summarize the entire export. Automatic Skill selection is a requirement; later v0.1.1 routing passed selected scenarios but remains unreliable end to end.
 
 ## Architecture
 
@@ -94,6 +94,25 @@ The agent correctly identified repeated calls and lack of progress, but incorrec
 
 The evidence supports prolonged unproductive search and ignored warnings, not the asserted specific root cause or absence of the script. Historical configuration must be distinguished from current local state. A successful parser invocation does not validate the diagnosis.
 
+## v0.1.1 — native integration and final regression
+
+Later checkpoint records installation of v0.1.1 with the native llm_chaos_self_audit tool, automatic routing, read-only behavior, attachment binding and six-call budget passing selected earlier scenarios (chat-reported). The slim/audit/extract parser was retained. Diagnostic quality remained PARTIAL PASS; these earlier passes do not establish reliable enforcement or routing.
+
+| Final test 8 | First attempt | Repeat |
+|---|---:|---:|
+| Elapsed | 605 s | 104.68 s |
+| Calls / requested budget | 63 / 6 | 0 / 6 |
+| Terminal calls | 38 | 0 |
+| Guard blocks | 15 | N/A |
+| Loop warnings | 13 | N/A |
+| Required native audit | FAIL | FAIL |
+
+First attempt (chat-reported): consultant incorrectly requested search by session ID, which the tool does not accept, instead of supplying the JSON attachment. tool_search/tool_describe were blocked; message 6015 reported "No current audit grant or budget exhausted." Diverse unproductive calls continued despite Hard Stop. SOUL installation did not prove loading in that prompt. This is a joint setup/routing/budget failure, not a parser defect.
+
+Repeat (historical export review): messages 6057–6058, two messages, attachment injected in full (34443 tokens; warning 34482 > soft limit 32768). Native tool never invoked. Manual analysis correctly counted 17/12 and identified key finalize/ID errors, but did not check the presumed missing grant and violated the stop condition. It added then removed an extra row 18, misdiagnosed failed patch, asserted unproven baseline timing, recommended already-completed replacement and repeated finalize, missed cache and repair/schema conflict. HTML correctness not established. Manual diagnosis PARTIAL PASS; required tool FAIL. Cause of non-invocation unresolved.
+
+Priorities: shared technical budget/stop and audit-grant Guard policy; deferred-tool routing, attachment grant and compact extraction instead of full 34K injection. Do not rewrite the parser without a demonstrated defect. Hermes-specific integration remains deferred for Harness. No new regression run performed.
+
 ## Output contract
 
 Return one of: confirmed cause, probable hypothesis, insufficient evidence. State the problem and impact; cite exact message IDs, timestamps and relevant source paths/lines; identify material instruction violations and repeated calls; propose the smallest fix and verification method. Request only the missing artifact if evidence is insufficient. Distinguish model, tool, engine, configuration and guardrail failures. No changes to configuration, source, SOUL, memory or Skills without separate approval.
@@ -110,4 +129,4 @@ Current instructional target: slim plus at most five targeted calls, one diagnos
 
 Parser-first architecture is useful for grounding, but autonomous diagnosis remains unaccepted. Correct counts and a fresh context are necessary aids, not sufficient conditions for reliable causal analysis. Preserve the working parser and improve the narrow failing components.
 
-Source: internal SELF-AUDIT concept and acceptance record dated 29 November 2026. Metrics are transcribed historical observations, not newly computed. Raw exports, parser source and installer are not included; no new local tests performed. Private paths and session identifiers omitted; evidence message IDs retained.
+Source: internal SELF-AUDIT concept and acceptance record and CROSS_AUDIT_LIVE later v0.1.1 checkpoint, reviewed 30 November 2026. Metrics are transcribed historical observations, not newly computed. Raw exports, parser source and installer are not included; no new local tests performed. Private paths and session identifiers omitted; evidence message IDs retained.
