@@ -24,6 +24,9 @@ PASS requires exact JSON contract against independent manifest, working offline 
 
 Fixture plan: deterministic seed 42, nested and empty directories, duplicates, zero-byte files, Cyrillic and spaces, dotfiles, varied extensions. Observed report totals: 703490 bytes, 180 files, 25 directories, 6 duplicate groups. These are recorded observations, not a published independent manifest. Do not expose expected answers to agents.
 
+## Storage considerations
+Model weights reside on an SSD (owner-confirmed). Storage performance can affect cold loading and disk-backed memory-mapped expert access when pages are not resident in RAM. The drive model, interface, throughput and isolated SSD-versus-HDD effect were not measured in R1. Disk page reads must not be interpreted as exclusively pagefile traffic.
+
 ## Metrics
 Weighted prefill = sum fresh/recomputed prompt tokens / sum prefill seconds. Weighted decode = sum output tokens / sum decode seconds. Main-only aggregates exclude warm-up, post-run and identifiable auxiliary approval requests; include interrupted generation. Exact TTFT unavailable. Cache reuse denominator is total prompt tokens across requests; llama.cpp reuse reconstructed from logs. Wall minus engine time includes orchestration and other overhead, not just tools.
 
