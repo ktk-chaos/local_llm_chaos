@@ -142,3 +142,4 @@ A repository license has not yet been selected. Third-party components retain th
 - [SELF-AUDIT](research/self-audit/README.md) — parser-first diagnosis, evidence contracts and acceptance failures.
 - [Task Ledger](research/task-ledger/README.md) — durable checkpoints, native To-dos and Guard observability.
 - [Soft Stop](research/soft-stop/README.md) — graceful termination, steering and emergency cancellation boundaries.
+- [Verifier Core](research/verifier-core/README.md) — deterministic acceptance, historical pilots and trust boundaries.
