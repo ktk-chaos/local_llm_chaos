@@ -20,6 +20,7 @@ The project investigates the entire stack: inference engines, models, agent harn
 | CPU | AMD Ryzen 5 2600X — 6 cores / 12 threads |
 | RAM | 32 GB |
 | OS | Windows 11 |
+| Model storage | SSD |
 
 Limited VRAM is a design constraint, not an exception to the benchmark.
 
