@@ -15,9 +15,9 @@ Harness discovered all eight entries below through the shared Skills root, in ad
 | caveman | Concise communication | Installed | Discovered | [Caveman](https://github.com/JuliusBrussee/caveman); original copied Skill |
 | ui-ux-pro-max | UI/UX guidance | Installed | Discovered | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill); original copied Skill |
 | ponytail | Minimal changes and reuse | Selected tests partial | Discovered | [Ponytail](https://github.com/DietrichGebert/ponytail); local adapter v1.1 |
-| grill-for-unknowns | Clarify material ambiguity | Selected tests partial | Discovered | Matt Pocock / Nico Bailon; local v0.1.4; exact upstream URL pending |
+| grill-for-unknowns | Clarify material ambiguity | Selected tests partial | Discovered | [Grill for Unknowns](https://github.com/nicobailon/grill-for-unknowns); Nico Bailon / Matt Pocock; local v0.1.4 |
 | graphify | Code graph and navigation | Partial | Discovered; selected integration checks | [Graphify](https://github.com/Graphify-Labs/graphify); local model-binding wrapper |
-| archify | Architecture visualization | Partial | Discovered; local runtime dependencies | [Original lineage](https://github.com/Cocoon-AI/architecture-diagram-generator); local workflow adapter; exact Archify upstream URL pending |
+| archify | Architecture visualization | Partial | Discovered; local runtime dependencies | [Original lineage](https://github.com/Cocoon-AI/architecture-diagram-generator); [Archify](https://github.com/tt-a1i/archify); local integration |
 
 Graphify and Archify are external tools exposed through Skills and local adapters. Graphify has a fixed local model binding. Archify depends on existing local Hermes installation files, but does not require Hermes to be running. Archify HTML and repair acceptance remain incomplete.
 
@@ -28,10 +28,10 @@ Historical installation records include the following. Current activation and pr
 | Skill | Purpose | Source |
 | --- | --- | --- |
 | unslop | Writing cleanup | [Unslop](https://github.com/heydamir/unslop) |
-| caveman-commit | Concise commit messages | Exact copied source pending |
-| commit-archaeologist | Git history analysis | Exact copied source pending |
-| project-graveyard | Project history / abandoned work analysis | Exact copied source pending |
-| thinking-out-loud | Reasoning communication guidance | Exact copied source pending |
+| caveman-commit | Concise commit messages | [Upstream reference](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-commit); exact local origin/revision unverified |
+| commit-archaeologist | Git history analysis | [Upstream reference](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/commit-archaeologist); exact local origin/revision unverified |
+| project-graveyard | Project history / abandoned work analysis | [Upstream reference](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard); exact local origin/revision unverified |
+| thinking-out-loud | Reasoning communication guidance | [Upstream reference](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/thinking-out-loud); exact local origin/revision unverified |
 | Elephant-Goldfish Skills | Fresh-context engineering review | [EGM](https://github.com/google/elephant-goldfish-model); eight upstream Skills plus local risk-review route |
 
 EGM remains Hermes-specific in the recorded configuration; no accepted Harness migration.
