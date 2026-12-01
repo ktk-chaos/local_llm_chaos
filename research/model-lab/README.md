@@ -17,7 +17,7 @@ Evaluate practical local-model agency on a real DeepSeek Harness plugin developm
 | Qwen3.6-35B-A3B | Proposed baseline | Original model comparison | Control run not approved |
 | [REAP-48 v2](https://huggingface.co/crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF) | Separate resource experiment | Memory and speed | Pending |
 
-Candidate links and research hypotheses are from the internal plan, not independently verified model-card claims. Tiel runs first with a copy of existing work and is excluded from the scratch ranking. REAP is outside the primary comparison. Base Qwen remains the working reference model.
+Candidate links and research hypotheses are from the internal plan, not independently verified model-card claims. Tiel runs first with a copy of existing work and is excluded from the scratch ranking. REAP is outside the primary comparison. Base Qwen remains the reference model for comparison. On 1 December 2026 the project owner selected Tiel Coder 35B-A3B as the primary working model. The selection does not change benchmark tracks, establish autonomous completion, or imply comparative superiority.
 
 ## Controlled conditions
 
