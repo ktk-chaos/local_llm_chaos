@@ -1,6 +1,6 @@
 # Context Management — the hidden 32K threshold in a 128K Harness
 
-Research snapshot: 30 November 2026. Configuration correction applied; preliminary runtime PASS, full threshold unverified.
+Research snapshot: 30 November 2026. Configuration correction applied; runtime trigger observed on 1 December; recovery remains partial.
 
 [Harness architecture](../../docs/platforms/deepseek-harness.md) · [Task Ledger](../task-ledger/README.md) · [Failure Atlas](../../docs/failure-atlas.md)
 
@@ -65,7 +65,7 @@ This is a version-specific documented correction, not a universal install script
 | Gemma Medium | 9m15s | 0 | 6 pruning events, 25 steps/calls; blocked, no code changes |
 | Inkling Low, after correction | 7m23s | 0 | max request ~63.8K (~49%); blocked, no code changes |
 
-Historical sessions are not matched before/after trials. Different tasks, effort, history and tool use prevent causal performance comparison. After restart the 63.8K request exceeded the old threshold without compaction: preliminary evidence that premature compaction was corrected. The calculated 80% boundary was not reached. UI repair and agent completion remained unaccepted.
+Historical sessions are not matched before/after trials. Different tasks, effort, history and tool use prevent causal performance comparison. After restart the 63.8K request exceeded the old threshold without compaction: preliminary evidence that premature compaction was corrected. The calculated 80% boundary was not reached in that earlier session. A later Tiel repair-track session recorded the first corrected trigger near 105118 tokens (see [Model Lab](../model-lab/README.md)); summary fidelity and recovery remain unverified. UI repair and agent completion remained unaccepted.
 
 Qwen High separately exhibited repeated reasoning inside a single inference (~61 tokens/s, screenshot context 33%, cache 87%). This is not evidence of compaction or hardware failure. Tool Governor and step-boundary steering do not guarantee recovery inside inference.
 
@@ -75,6 +75,6 @@ Use targeted SDK queries instead of dumping full service/slot trees; large tool 
 
 Track configured/effective context, actual request tokens, compaction starts/errors, pruning, summary size, elapsed time, tool calls, output quality and engine memory/cache separately. Record changes in model, quantization, template, reasoning effort and generation allowance. Do not compare agency results across different infrastructure configurations as if controlled.
 
-Current policy: observe the corrected threshold during real work rather than synthetic tests solely to reach 80%. Verify full boundary and recovery when naturally exercised. Keep generation headroom and physical memory constraints under review; lowering maxTokens can truncate long outputs, and 8192 headroom is not a universal safe value.
+Current policy: observe the corrected threshold during real work rather than synthetic tests solely to reach 80%. Continue observing boundary behavior and verify recovery when naturally exercised. Keep generation headroom and physical memory constraints under review; lowering maxTokens can truncate long outputs, and 8192 headroom is not a universal safe value.
 
 Source: internal CROSS_AUDIT_LIVE 29 November checkpoint, owner-reported installed-source inspection and patch output, historical session records. Original local YAML/JS and raw exports not re-inspected; no new tests or configuration changes performed. Private absolute paths omitted.
