@@ -104,6 +104,13 @@ Primary outcome: independently verified task completion without user interventio
 
 No comparative model results are claimed yet.
 
+## Apple of Eden (AOE)
+
+Apple of Eden is a cross-track classification for moonshot research into fundamental limitations of agent systems for which no known universal solution or reliable general guarantee exists. It is not a subsystem, a release status, or a replacement for existing research tracks and task IDs. Bounded practical solutions may be achievable even when the general problem remains open.
+
+- **[AOE-01 — Reasoning Loop Guard](research/reasoning-loop-guard/README.md)** (HAR-09): distinguish pathological reasoning from productive iteration and recover useful execution.
+- **[AOE-02 — Recursive Self-Improvement (RSI)](research/controlled-evolution/README.md#recursive-self-improvement--open-research)** (related to EVO): determine when further self-improvement ceases to be beneficial and detect cumulative degradation. Theoretical research only.
+
 ## Research principles
 
 - Measure time to a verified result, not just tokens per second.
@@ -159,7 +166,7 @@ Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com
 - [Context Management](research/context-management/README.md) — hidden compaction threshold, configuration correction and evidence limits.
 - [Model Lab](research/model-lab/README.md) — planned practical agentic benchmark and evaluation protocol.
 - [Funny Things](research/funny-things/README.md) — compact observations and practical engineering discoveries.
-- [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) — HAR-09, planned stream-level reasoning safeguards.
+- [Reasoning Loop Guard — AOE-01](research/reasoning-loop-guard/README.md) — HAR-09, planned stream-level reasoning safeguards.
 - [Agent Guardrails](research/agent-guardrails/README.md) — execution limits, permission boundaries and observed failure modes.
 - [Chaos Crew](research/chaos-crew/README.md) — historical multi-agent experiment and the decision to return to a single primary agent.
 - [Performance Lab](research/performance-lab/README.md) — baseline local telemetry and future agent effectiveness research.
