@@ -154,5 +154,6 @@ Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com
 - [Model Lab](research/model-lab/README.md) — planned practical agentic benchmark and evaluation protocol.
 - [Funny Things](research/funny-things/README.md) — compact observations and practical engineering discoveries.
 - [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) — HAR-09, planned stream-level reasoning safeguards.
+- [Engineering Router](research/engineering-router/README.md) — pre-inference engineering Skill selection, deduplication and observed limitations.
 - [Reactive UI](research/reactive-ui/README.md) — native Harness extension architecture, layout preservation and manual state acceptance.
 - [ui-runtime-debugging](research/ui-runtime-debugging/README.md) — planned DOM/computed-style inspection protocol.
