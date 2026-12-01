@@ -57,6 +57,7 @@ Model Lab uses isolated workspaces and real development tasks. Repair and from-s
 | EVO-11 | Ponytail | Partial | Basic regression passed; real-world skill adherence remains to be evaluated. |
 | EVO-12 | SELF-AUDIT | Partial | v0.1.1 installed; selected integration scenarios passed, final native-tool routing/budget regression failed; autonomous diagnosis not accepted. |
 | EVO-13 | Grill for Unknowns | Partial | Static router tests and injection verified; practical task execution remains unreliable. |
+| EVO-14 | [Engineering Router — Community Release](research/engineering-router/README.md) | Deferred / community interest | Consider a standalone installable Hermes plugin if community feedback demonstrates demand. Audit original source and redistribution rights; isolate environment-specific dependencies, configurable Skill mapping, PL indicator, tests, compatibility and installation/rollback documentation. Packaging and license choice require separate approval. |
 
 ## UI — Hermes interface
 
