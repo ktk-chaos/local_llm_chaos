@@ -36,4 +36,4 @@ The four original post-change preset files were collected and their SHA-256 valu
 | ptc.patch.yml | `a72fda8bebdc8e4733b185fa8e1472d03114e4b5046a728124ff891a17e2397d` |
 | standard.patch.yml | `6da22fde272e7d2184dd77f1a80e2c99eedf3dff50b167e33438ef7e9429ea2d` |
 
-The previous local session reached approximately 63.8K tokens without compaction. The full revised threshold has not been validated; no matched speedup or universal compatibility is claimed. The original pre-change backup files were not in this export, so this is not a byte-for-byte before/after diff. The published fragment has not been installed or executed independently.
+The previous local session reached approximately 63.8K tokens without compaction. A later recorded Tiel session triggered compaction near 105118 tokens, consistent with the calculated threshold. Summary fidelity and recovery remain unverified; no matched speedup or universal compatibility is claimed. The original pre-change backup files were not in this export, so this is not a byte-for-byte before/after diff. The published fragment has not been installed or executed independently.
