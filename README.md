@@ -2,11 +2,15 @@
 
 **Local AI agents on consumer hardware. Experiments, benchmarks, plugins and infrastructure.**
 
-Real workloads. Limited VRAM. Reproducible experiments. Documented failures.
+Real workloads. Limited VRAM. Documented experiments and failures.
 
 > **Status:** Active research and development. Not a production-ready agent distribution. This repository is being assembled from an existing local project; documentation and code will be imported incrementally.
 
 ## What is this?
+
+This is primarily a personal research log, not a product. If documenting my chaos helps someone else avoid the same chaos, this repository has served its purpose.
+
+**Start here:** [Failure Atlas](docs/failure-atlas.md) · [Engine benchmark](benchmarks/engines/README.md) · [Configuration examples](examples/README.md) · [Discussions](https://github.com/ktk-chaos/local_llm_chaos/discussions) · [Contributing](CONTRIBUTING.md)
 
 Local LLM Chaos explores how far a practical, fully local AI agent can go on an ordinary Windows PC. The goal is not merely to run a language model, but to build an agent capable of working with files, writing code, diagnosing technical problems and completing multi-step tasks using tools.
 
@@ -43,7 +47,7 @@ Conceptual architecture: the two agent environments remain separate. Model infer
 
 ### Current test stack
 
-Snapshot: 29 November 2026.
+Snapshot: 1 December 2026.
 
 | Layer | Component |
 | --- | --- |
@@ -52,7 +56,7 @@ Snapshot: 29 November 2026.
 | Active inference engine | PolyStrata CUDA 0.2.20-poly.5 |
 | Reference engine | llama.cpp b12535 |
 | Primary model | Qwen3.6-35B-A3B, UD-Q4_K_XL |
-| Additional models | Gemma 4 26B-A4B QAT; Inkling 2 Mini AD |
+| Additional models | Gemma 4 26B-A4B QAT; Inkling 2 Mini AD; Tiel Coder (repair track) |
 | Harness context / output budget | 131072 / 16384 tokens |
 
 These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
@@ -80,10 +84,10 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Engine Benchmark | Compare inference engines on actual agent workloads | Initial comparative runs documented; further controls needed |
 | Model Lab | Compare agentic fine-tunes using identical tasks and isolated workspaces | First benchmark planned |
 | Agent skills | Shared reusable skills, tool discovery and execution | Discovery verified; execution validation incomplete |
-| Context management | Compaction thresholds, reasoning loops and tool budgets | Compaction patch preliminarily validated |
+| Context management | Compaction thresholds, reasoning loops and tool budgets | Corrected threshold observed; recovery remains partial |
 | Verifier | Deterministic checks of agent-produced artifacts | Deferred; historical v0.1.3 prototype tested |
 | Self-Audit | Evidence-based diagnosis of completed agent sessions | v0.1.1 installed; partial pass, final routing/budget regression failed |
-| Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; reported Ambient/Stress visibility fix, full acceptance pending |
+| Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; scrolling and manual state switching reported PASS; automatic binding pending |
 | Reasoning Loop Guard (HAR-09) | Stream-level reasoning observation, interruption and recovery | Planned research; architecture undecided |
 | Adaptive Inference Performance | Cache redistribution and useful generation throughput | Open research; owner-reported observations |
 | UI runtime debugging | Evidence-driven DOM and CSS diagnostics | Planned Skill; not implemented |
