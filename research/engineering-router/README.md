@@ -40,7 +40,7 @@ The local extension was historically implemented in the egm-risk-router plugin u
 | Ponytail | Inspect existing implementation, reuse native mechanisms, avoid unnecessary complexity | Does not authorize edits or execution |
 | Grill for Unknowns | Resolve material ambiguity before implementation | Ask focused questions; do not expand task scope |
 
-EGM is an external methodology adapted locally; eight upstream Skills were preserved and a local egm-risk-review route was added. Review uses the same model sequentially through delegate_task, not a separate independent model or parallel inference slot. Ponytail is a third-party Skill (upstream 5.3.3, ebd8654c; local adapter v1.1); the standalone Skill was selected rather than the global plugin. Grill for Unknowns is a third-party Skill (upstream v0.1.3, d8d5f4b4; local v0.1.4); Brainstorming was not installed. These Skills and methodologies are not claimed as original project inventions. The shared routing integration and local adaptations are project work.
+EGM is an external methodology adapted locally; eight upstream Skills were preserved and a local egm-risk-review route was added. Review uses the same model sequentially through delegate_task, not a separate independent model or parallel inference slot. Ponytail is a third-party Skill (upstream 5.3.3, ebd8654c; local adapter v1.1); the standalone Skill was selected rather than the global plugin. [Grill for Unknowns](https://github.com/nicobailon/grill-for-unknowns) is a third-party Skill (upstream v0.1.3, d8d5f4b4; local v0.1.4); Brainstorming was not installed. These Skills and methodologies are not claimed as original project inventions. The shared routing integration and local adaptations are project work.
 
 ## Automatic and manual activation
 
