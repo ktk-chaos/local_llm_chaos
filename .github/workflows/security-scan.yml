@@ -1,0 +1,27 @@
+name: Security scan (Gitleaks)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned Gitleaks CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOBIN="$RUNNER_TEMP/gitleaks-bin" go install github.com/zricethezav/gitleaks/v8@v8.24.3
+      - name: Scan reachable Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gitleaks-bin/gitleaks" version
+          git rev-list --all --count
+          "$RUNNER_TEMP/gitleaks-bin/gitleaks" git --redact=100 --no-banner --log-opts="--all --full-history" .
