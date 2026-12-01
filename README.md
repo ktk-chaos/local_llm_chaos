@@ -64,6 +64,7 @@ See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk
 ## Architecture documentation
 
 See [Architecture](docs/architecture.md) for the shared design, platform-specific capability map, inference, memory, skills and verification boundaries.
+- [Skills catalog](docs/skills.md) — shared and platform-specific Skills, upstream sources and local adaptations.
 
 See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evidence, fixes and unresolved limitations.
 
