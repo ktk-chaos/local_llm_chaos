@@ -110,6 +110,7 @@ Apple of Eden is a cross-track classification for moonshot research into fundame
 
 - **[AOE-01 — Reasoning Loop Guard](research/reasoning-loop-guard/README.md)** (HAR-09): distinguish pathological reasoning from productive iteration and recover useful execution.
 - **[AOE-02 — Recursive Self-Improvement (RSI)](research/controlled-evolution/README.md#recursive-self-improvement--open-research)** (related to EVO): determine when further self-improvement ceases to be beneficial and detect cumulative degradation. Theoretical research only.
+- **[Project Adam](research/project-adam/README.md)** — *Something… chaotic.*
 
 ## Research principles
 
