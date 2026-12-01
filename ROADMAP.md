@@ -86,7 +86,7 @@ Model Lab uses isolated workspaces and real development tasks. Repair and from-s
 | INF-02 | GitHub integration for local agent | Idea | Least-privilege Git access for the local agent remains unverified. |
 | INF-03 | Projects and session branches | Done | Separate workspaces and session organization; chat branching is not filesystem rollback. |
 | INF-04 | Alternative models and inference | Idea / expanded | PolyStrata selected after initial engine tests without full task acceptance; 128K capacity and cache reuse observed. Model experiments continue under ML-01. |
-| INF-05 | Performance Lab / OpenTelemetry | Partial | Basic telemetry pass; further validation remains. |
+| INF-05 | [Performance Lab / OpenTelemetry](research/performance-lab/README.md) | Partial | Basic Hermes OTel telemetry PASS; comparative methodology and further development remain potential future work, not an active implementation commitment. |
 | INF-06 | Duplicate context engine and task queue | Discontinued | Prefer native mechanisms rather than redundant infrastructure. |
 | INF-07 | External skills and Graphify | Partial | Graph construction passed; wider workflow validation remains. |
 | INF-08 | Archify local adapter | Partial | Adapter exists; HTML acceptance not achieved. |
