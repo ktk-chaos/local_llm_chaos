@@ -1,6 +1,6 @@
 # Verifier Core — deterministic acceptance outside the agent
 
-Historical research: 20–21 November 2026. Core v0.1.3: tested and merged in the historical repository. Mandatory multi-agent integration: deferred. Current project does not require the five-agent Verifier workflow.
+Historical research: 20–21 November 2026. **Status: Deferred — architecture research and prototype testing.** Core v0.1.3 was tested and merged in the historical repository; it is not a released or production-ready tool. Mandatory multi-agent integration is deferred.
 
 ## Motivation and trust boundary
 
@@ -75,3 +75,25 @@ The owner deferred the complex isolation/execution architecture in favor of expl
 Use explicit contracts and independent mechanical checks when task artifacts warrant them; separate semantic review, deployment tests and owner acceptance. A failed gate must remain failed until new verified evidence; never manufacture a PASS. Revisit OS isolation before claiming a trusted adversarial boundary.
 
 Source: internal CROSS_AUDIT_LIVE historical Verifier/PILOT-02 and Phase 4 records, latest continuation decision. This document transcribes recorded reviews and tests; original source, raw receipts, exports and historical repository were not re-inspected or rerun. No code migrated, no new test performed. Private paths omitted.
+
+## Margin notes — 1 December 2026
+
+The project remains deferred at the design and architectural-testing stage. The existing prototype is evidence of experimentation, not a commitment to deployment or further development.
+
+A static review of the original source at commit `75c296b311650d535e2a571295787a60b4092305` confirmed the standard-library implementation, 42 test methods, bounded JSONPath checks, snapshot hashing and receipt sequencing. The execution layer remains a stub. The historical Hermes adapter contains fixed PILOT-01 task IDs.
+
+| Observation | Deferred consideration |
+| --- | --- |
+| Receipts are not authenticated against a writer with access to the trusted root | Define and enforce the trust boundary before adversarial use |
+| Best-effort file identity checks leave TOCTOU windows | Revisit filesystem isolation and atomicity |
+| JSON parsing accepts duplicate keys and nonstandard numeric constants | Strict parsing and schema validation |
+| Malformed receipt or round containers can raise unhandled exceptions | Controlled failure and regression tests |
+| Empty wildcard selections stop traversal | Clarify negative assertion semantics |
+| File sizes and snapshot storage lack overall budgets | Resource limits and retention policy |
+| Output directory trust is assumed; source snapshots contain complete files | Protect trusted storage and confidential evidence |
+| Round numbering can race; test_38 simulates a receipt collision rather than concurrent execution | Actual concurrency regression tests |
+| Some preflight failures occur before receipt creation | Clarify attempted-run receipt guarantees |
+
+These are static review observations and architectural risks, not dynamically reproduced exploits or a completed security certification. The same-user trust limitation was already explicitly documented. No new runtime tests, byte-for-byte checksum verification or adversarial acceptance were performed. Historical test results above remain unchanged.
+
+No source import, new release, remediation work or mandatory integration is scheduled. If research resumes, review provenance and licensing, verify original checksums, and repeat isolated Linux and Windows tests before deciding on a release. The original source remains in the historical repository.
