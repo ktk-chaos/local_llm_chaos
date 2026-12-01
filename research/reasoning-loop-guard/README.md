@@ -1,6 +1,8 @@
-# Reasoning Loop Guard — Apple of Eden
+# Reasoning Loop Guard — Apple of Eden (AOE-01)
 
 HAR-09 · Open research / planned. Recorded 1 December 2026. No implementation or accepted runtime integration is claimed.
+
+**Classification:** [Apple of Eden (AOE-01)](../../README.md#apple-of-eden-aoe), a cross-track moonshot research category. HAR-09 and RLG stage IDs remain unchanged. The fundamental challenge is distinguishing unproductive loops from useful reasoning without a universal correctness guarantee; bounded interruption mechanisms may be practical.
 
 ## Objective
 
