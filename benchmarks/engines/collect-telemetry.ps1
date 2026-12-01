@@ -1,5 +1,9 @@
 # Adapted from the R1 collector. Not rerun or validated after adaptation.
 # Requires PowerShell 7, NVIDIA SMI and Windows CIM.
+# Operational limits: runs until Ctrl+C; CSV growth is not bounded.
+# Monitor free disk space and use a private, dedicated output directory.
+# Existing-file check and creation are not atomic; do not run concurrent
+# collectors with the same RunId or use an untrusted output directory.
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$RunId,
     [string]$OutputDirectory = ".\telemetry"
