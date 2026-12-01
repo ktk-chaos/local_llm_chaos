@@ -10,6 +10,12 @@ Can a local agent accumulate useful experience and improve reusable instructions
 
 The experiment uses Hermes v0.23.3, Qwen3.6-35B-A3B UD-Q4_K_XL, PolyStrata and a single inference slot on RTX 3070 8 GiB / 32 GB RAM. This is instruction-level adaptation, not demonstrated recursive self-improvement.
 
+## Recursive Self-Improvement — open research
+
+**Classification:** [Apple of Eden (AOE-02)](../../README.md#apple-of-eden-aoe), related to EVO. The classification applies to the open RSI challenge, not to all controlled-evolution maintenance or Skill optimization.
+
+The theoretical question is how to determine when further recursive improvement becomes harmful, including cumulative degradation despite apparently improving evaluation scores. Bounded stopping criteria and regression checks are possible research approaches, not a universal solution. No RSI implementation, accepted recursive improvement or convergence guarantee is claimed. Existing manual maintenance and candidate-promotion policies remain unchanged.
+
 ## Separation of responsibilities
 
 | Mechanism | Responsibility | Allowed changes under project policy | Current state |
