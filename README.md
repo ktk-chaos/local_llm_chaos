@@ -65,6 +65,7 @@ See the [project roadmap](ROADMAP.md) and [active issues](https://github.com/ktk
 
 See [Architecture](docs/architecture.md) for the shared design, platform-specific capability map, inference, memory, skills and verification boundaries.
 - [Skills catalog](docs/skills.md) — shared and platform-specific Skills, upstream sources and local adaptations.
+- [PowerShell launcher guide](docs/guides/powershell-launcher.md) — adaptable Windows startup, readiness and process ownership patterns.
 
 See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evidence, fixes and unresolved limitations.
 
