@@ -55,11 +55,11 @@ Snapshot: 1 December 2026.
 | Separate agent environment | Hermes 0.23.3 |
 | Active inference engine | PolyStrata CUDA 0.2.20-poly.5 |
 | Reference engine | llama.cpp b12535 |
-| Primary model | Qwen3.6-35B-A3B, UD-Q4_K_XL |
-| Additional models | Gemma 4 26B-A4B QAT; Inkling 2 Mini AD; Tiel Coder (repair track) |
+| Primary model | [Tiel Coder 35B-A3B](https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP) (MTP; last recorded quantization: UD-Q3_K_XL) |
+| Additional / reference models | Qwen3.6-35B-A3B UD-Q4_K_XL; Gemma 4 26B-A4B QAT; Inkling 2 Mini AD |
 | Harness context / output budget | 131072 / 16384 tokens |
 
-These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
+Tiel Coder became the primary model on 1 December 2026 (owner-confirmed selection). This does not imply completed integration acceptance or benchmark superiority. These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
 
 ## Roadmap and development
 
