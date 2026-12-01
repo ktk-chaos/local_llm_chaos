@@ -44,8 +44,8 @@ The private snapshot report records local Git HEAD and origin candidates; the ac
 | UI/UX Pro Max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `bde080f4c6d546fea1313bff76960c99045b2ae7` | MIT, Next Level Builder |
 | Unslop | https://github.com/heydamir/unslop | `620163eedb3529d9cd23a3994ed8d287d06f760d` | CC BY 4.0; local clone only, active use not established |
 | Ponytail | https://github.com/DietrichGebert/ponytail (project record) | exact source revision pending | MIT, DietrichGebert |
-| Grill for Unknowns | exact repository pending | adapted Skill declares 0.1.4 | MIT, Matt Pocock and Nico Bailon |
-| Archify | upstream URL pending; original lineage https://github.com/Cocoon-AI/architecture-diagram-generator | exact local source revision pending | Apache-2.0 and NOTICE collected; separately versioned Harness adapter MIT; bundled Skill follows its pinned source license |
+| Grill for Unknowns | https://github.com/nicobailon/grill-for-unknowns | adapted Skill declares 0.1.4 | MIT, Matt Pocock and Nico Bailon |
+| Archify | https://github.com/tt-a1i/archify; original lineage https://github.com/Cocoon-AI/architecture-diagram-generator | exact local source revision pending | Apache-2.0 and NOTICE collected; separately versioned Harness adapter MIT; bundled Skill follows its pinned source license |
 
 ### Release constraints found in local artifacts
 
@@ -58,7 +58,19 @@ The private snapshot report records local Git HEAD and origin candidates; the ac
 
 ## Provenance pending local inspection
 
-Cordis exact source revision and license; Strata and RustingStrata; exact copied Skill revisions, Archify and Grill for Unknowns upstream URLs; Dafeiyu asset license; full notices for manifest-only packages; other installed plugins, Skills, dependencies, fonts and visual assets. Recover exact original repository/package URLs and revisions from local manifests, Git remotes and original archives. Do not guess missing origins.
+Cordis exact source revision and license; Strata and RustingStrata; exact copied Skill revisions; Dafeiyu asset license; full notices for manifest-only packages; other installed plugins, Skills, dependencies, fonts and visual assets. Recover exact original repository/package URLs and revisions from local manifests, Git remotes and original archives. Do not guess missing origins.
+
+## Additional upstream references — 1 December 2026
+
+These are dependency-only or documentation references; no source is redistributed. Version-specific upstream LICENSE files were inspected for the three optimization libraries.
+
+| Component | Upstream | Recorded version / license |
+|---|---|---|
+| DSPy | https://github.com/stanfordnlp/dspy | 3.3.0; MIT, Stanford Future Data Systems |
+| GEPA | https://github.com/gepa-ai/gepa | 0.1.1; MIT, Lakshya A Agrawal |
+| LiteLLM | https://github.com/BerriAI/litellm | 1.111.0; MIT outside separately licensed enterprise directory; Berri AI |
+| caveman-commit | https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-commit | Upstream reference; exact local origin/revision pending |
+| commit-archaeologist / project-graveyard / thinking-out-loud | https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills | Upstream references; exact local origins/revisions pending |
 
 ## Model artifacts
 
