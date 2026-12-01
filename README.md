@@ -81,7 +81,7 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Model Lab | Compare agentic fine-tunes using identical tasks and isolated workspaces | First benchmark planned |
 | Agent skills | Shared reusable skills, tool discovery and execution | Discovery verified; execution validation incomplete |
 | Context management | Compaction thresholds, reasoning loops and tool budgets | Compaction patch preliminarily validated |
-| Verifier | Deterministic checks of agent-produced artifacts | Historical v0.1.3 tested; source import pending |
+| Verifier | Deterministic checks of agent-produced artifacts | Deferred; historical v0.1.3 prototype tested |
 | Self-Audit | Evidence-based diagnosis of completed agent sessions | v0.1.1 installed; partial pass, final routing/budget regression failed |
 | Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; reported Ambient/Stress visibility fix, full acceptance pending |
 | Reasoning Loop Guard (HAR-09) | Stream-level reasoning observation, interruption and recovery | Planned research; architecture undecided |
@@ -151,7 +151,7 @@ Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com
 - [SELF-AUDIT](research/self-audit/README.md) — parser-first diagnosis, evidence contracts and acceptance failures.
 - [Task Ledger](research/task-ledger/README.md) — durable checkpoints, native To-dos and Guard observability.
 - [Soft Stop](research/soft-stop/README.md) — graceful termination, steering and emergency cancellation boundaries.
-- [Verifier Core](research/verifier-core/README.md) — deterministic acceptance, historical pilots and trust boundaries.
+- [Verifier Core](research/verifier-core/README.md) — deferred architecture research, historical pilots, trust boundaries and static audit notes.
 - [Context Management](research/context-management/README.md) — hidden compaction threshold, configuration correction and evidence limits.
 - [Model Lab](research/model-lab/README.md) — planned practical agentic benchmark and evaluation protocol.
 - [Funny Things](research/funny-things/README.md) — compact observations and practical engineering discoveries.
