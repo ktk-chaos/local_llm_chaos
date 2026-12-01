@@ -157,6 +157,7 @@ Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com
 - [Funny Things](research/funny-things/README.md) — compact observations and practical engineering discoveries.
 - [Reasoning Loop Guard — Apple of Eden](research/reasoning-loop-guard/README.md) — HAR-09, planned stream-level reasoning safeguards.
 - [Agent Guardrails](research/agent-guardrails/README.md) — execution limits, permission boundaries and observed failure modes.
+- [Chaos Crew](research/chaos-crew/README.md) — historical multi-agent experiment and the decision to return to a single primary agent.
 - [Performance Lab](research/performance-lab/README.md) — baseline local telemetry and future agent effectiveness research.
 - [Engineering Router](research/engineering-router/README.md) — pre-inference engineering Skill selection, deduplication and observed limitations.
 - [Reactive UI](research/reactive-ui/README.md) — native Harness extension architecture, layout preservation and manual state acceptance.
