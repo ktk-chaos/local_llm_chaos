@@ -47,7 +47,7 @@ Cross-track moonshot classification; existing task IDs and implementation status
 | HAR-05 | Launcher v2.6 | Partial | Syntax and UI startup verified; full launcher acceptance incomplete. |
 | HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Native To-dos and English internal Markdown policy in place; bounded editing recovery and proportional effort added to global instructions. Validate recovery and graceful stopping; avoid duplicate queues. |
 | HAR-07 | Reactive UI | In progress / Partial | Scroll repair and Ambient/Stress visibility reported PASS; manual Idle/Working/Error/Virtue switching PASS. Standalone decoration preview accepted, integration pending. Next: integrate decoration, animate and bind actual events; full regressions pending. |
-| HAR-08 | Tiel Coder 35B-A3B MTP | Partial / acceptance pending | Registered and loaded UD-Q3_K_XL; API generation, MTP and real Harness tool calls observed. Assisted UI repair partial; autonomous completion, model switch-back, full launcher and benchmark acceptance pending. |
+| HAR-08 | Tiel Coder 35B-A3B MTP | Partial / acceptance pending | Selected as the primary model on 1 December 2026 (owner-confirmed). Registered and loaded UD-Q3_K_XL; API generation, MTP and real Harness tool calls observed. Assisted UI repair partial; autonomous completion, model switch-back, full launcher and benchmark acceptance pending. |
 | HAR-09 | [Reasoning Loop Guard — AOE-01](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. Independent design first; native recovery and KeepRoLLMing are references. API proxy is a candidate, not an approved architecture. |
 
 ## EVO — Agent quality and evolution
