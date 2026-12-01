@@ -34,6 +34,7 @@ Cross-track moonshot classification; existing task IDs and implementation status
 | --- | --- | --- | --- |
 | AOE-01 | [Reasoning Loop Guard](research/reasoning-loop-guard/README.md) | HAR-09 | Planned research |
 | AOE-02 | [Recursive Self-Improvement](research/controlled-evolution/README.md#recursive-self-improvement--open-research) | EVO | Theoretical / open research |
+| — | [Project Adam](research/project-adam/README.md) | — | — |
 
 ## HAR — DeepSeek Harness
 
