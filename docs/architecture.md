@@ -1,6 +1,6 @@
 # Architecture — Local LLM Chaos
 
-Snapshot: 29 November 2026. Research architecture, not a production deployment guide.
+Snapshot: 29 November 2026; primary model selection updated 1 December 2026. Research architecture, not a production deployment guide.
 
 ## 1. Purpose
 
@@ -40,15 +40,16 @@ This diagram represents logical dependencies, not simultaneous inference or an e
 
 See [Engine Benchmark R1](../benchmarks/engines/README.md) for measured trade-offs and limitations.
 
-### Model registry (confirmed Harness snapshot)
+### Model registry and current primary selection
 
 | Model | Role / modality | KV |
 |---|---|---|
-| Qwen3.6-35B-A3B UD-Q4_K_XL | Primary general executor; vision configured | Q8_0 |
+| Tiel Coder 35B-A3B MTP (last recorded UD-Q3_K_XL) | Primary model, owner-confirmed 1 December; integration acceptance incomplete | Not confirmed in this update |
+| Qwen3.6-35B-A3B UD-Q4_K_XL | Previous primary; reference model, vision configured | Q8_0 |
 | Gemma 4 26B-A4B QAT UD-Q4_K_XL | Alternative; CPU vision projector | int8 |
 | Inkling 2 Mini AD IQ3_S | Text-only alternative | FP16 |
 
-Configured context 131072 and Harness maxTokens 16384 for these three models. Configured context is not measured usable context. Tiel Coder and other Model Lab candidates are not counted as integrated in this snapshot. MTP and vision support are model/backend-specific.
+The 29 November registry snapshot recorded context 131072 and Harness maxTokens 16384 for Qwen, Gemma and Inkling. Configured context is not measured usable context. Tiel Coder was subsequently registered and loaded, with API generation, MTP and real Harness tool calls observed; full integration acceptance remains pending (HAR-08). The current primary selection does not independently confirm Tiel-specific cache or context settings. MTP and vision support are model/backend-specific.
 
 ## 4. Capability architecture: native first
 
