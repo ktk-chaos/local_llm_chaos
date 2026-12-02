@@ -22,4 +22,12 @@ This is a historical research log, not a software release history. Dates refer t
 - Model Lab protocol and separate repair track documented.
 - Research documentation, configuration examples, attribution inventory and initial repository security review prepared for public sharing.
 
+## 2 December 2026 — Agent Reliability & Recovery
+
+- Expanded AOE-01 / HAR-09 to include Strategy Guard and bounded strategy recovery; Observer-first research, no implementation.
+- Documented Poison Level, illustrative risk aggregation and manual Emergency Checkpoint with independent raw and semantic preservation.
+- Recorded the target Generalist/Coder architecture; final model selection remains open.
+- Added the Epistemic Awareness benchmark outline, including solvable controls and information-seeking behavior; no results.
+- Recorded planned HAR-03A Tool Governor warning, budget accounting and finalization behavior; code and settings unchanged.
+
 See the [Roadmap](ROADMAP.md), [Failure Atlas](docs/failure-atlas.md) and individual research pages for evidence and limitations.
