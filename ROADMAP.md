@@ -1,6 +1,6 @@
 # Roadmap
 
-Snapshot: 29 November–1 December 2026. This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
+Snapshot: 29 November–2 December 2026. This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
 
 ## Status conventions
 
@@ -19,7 +19,7 @@ Partial results are not a mandate to resume every infrastructure experiment. Pra
 | --- | --- | --- | --- |
 | HAR-07 | Reactive UI | In progress / Partial | [#1](https://github.com/ktk-chaos/local_llm_chaos/issues/1) |
 | HAR-08 | Tiel Coder integration | Partial / acceptance pending | [#2](https://github.com/ktk-chaos/local_llm_chaos/issues/2) |
-| HAR-09 | [Reasoning Loop Guard — AOE-01](research/reasoning-loop-guard/README.md) | Planned / research | — |
+| HAR-09 | [Reasoning Loop Guard / Strategy Recovery — AOE-01](research/reasoning-loop-guard/README.md) | Planned / research | — |
 | HAR-06 | Durable task state and graceful stopping | In progress / Partial | [#3](https://github.com/ktk-chaos/local_llm_chaos/issues/3) |
 | ML-01 | Agentic Benchmark 01 (extends INF-04) | Planned | [#4](https://github.com/ktk-chaos/local_llm_chaos/issues/4) |
 | EVO-12 | Local self-audit | Partial | [#5](https://github.com/ktk-chaos/local_llm_chaos/issues/5) |
@@ -32,7 +32,7 @@ Cross-track moonshot classification; existing task IDs and implementation status
 
 | ID | Research challenge | Related track | Status |
 | --- | --- | --- | --- |
-| AOE-01 | [Reasoning Loop Guard](research/reasoning-loop-guard/README.md) | HAR-09 | Planned research |
+| AOE-01 | [Reasoning Loop Guard / Strategy Recovery](research/reasoning-loop-guard/README.md) | HAR-09 | Planned research; [Poison Level](research/poison-level/README.md) and Emergency Checkpoint concepts |
 | AOE-02 | [Recursive Self-Improvement](research/controlled-evolution/README.md#recursive-self-improvement--open-research) | EVO | Theoretical / open research |
 | — | [Project Adam](research/project-adam/README.md) | — | — |
 
@@ -43,12 +43,13 @@ Cross-track moonshot classification; existing task IDs and implementation status
 | HAR-01 | Harness Web 0.2.2-rc.5 | Done | Isolated runtime, local provider and PowerShell smoke verified. |
 | HAR-02 | Models, persona and context | Partial | 128K context; output budget reduced to 16K. Compaction configuration verified; first observed trigger at ~105.1K (target ~104.9K). Recovery and reasoning reliability remain partial. |
 | HAR-03 | Tool Governor and Plugin Hub | Partial | Plugin installation and repeat guard work; strict accounting and graceful finalization not established. |
+| HAR-03A | [Tool Governor budget UX](research/agent-guardrails/README.md#har-03a--tool-governor-budget-ux) | Planned | One warning at 27/30; hard stop at 30/30 and attributed finalization request. Dynamic budget accounting and native control contract require validation. |
 | HAR-04 | Shared skills | Done (discovery) | Eight shared skills and six built-ins discovered; individual execution not fully tested. |
 | HAR-05 | Launcher v2.6 | Partial | Syntax and UI startup verified; full launcher acceptance incomplete. |
 | HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Native To-dos and English internal Markdown policy in place; bounded editing recovery and proportional effort added to global instructions. Validate recovery and graceful stopping; avoid duplicate queues. |
 | HAR-07 | Reactive UI | In progress / Partial | Scroll repair and Ambient/Stress visibility reported PASS; manual Idle/Working/Error/Virtue switching PASS. Standalone decoration preview accepted, integration pending. Next: integrate decoration, animate and bind actual events; full regressions pending. |
 | HAR-08 | Tiel Coder 35B-A3B MTP | Partial / acceptance pending | Selected as the primary model on 1 December 2026 (owner-confirmed). Registered and loaded UD-Q3_K_XL; API generation, MTP and real Harness tool calls observed. Assisted UI repair partial; autonomous completion, model switch-back, full launcher and benchmark acceptance pending. |
-| HAR-09 | [Reasoning Loop Guard — AOE-01](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. Independent design first; native recovery and KeepRoLLMing are references. API proxy is a candidate, not an approved architecture. |
+| HAR-09 | [Reasoning Loop Guard / Strategy Recovery — AOE-01](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. Add Strategy Guard for measurable stagnation and bounded Recovery Engine; [Poison Level and Emergency Checkpoint](research/poison-level/README.md) are related concepts. Independent design first; native recovery and KeepRoLLMing are references. Architecture and cancellation contract undecided. |
 
 ## EVO — Agent quality and evolution
 
@@ -112,6 +113,12 @@ ML-01 is a new tracking ID for the benchmark agreed on 30 November 2026, derived
 - Qwable v1 Q4_K_M registered in router and profile; no load or generation test yet. NSC-ACE-SABER and Qwopus v1 remain planned scratch participants.
 - REAP-48 v2: separate resource-efficiency experiment.
 - Record exact quantization, runtime, task specification, tool calls, errors, memory and verified outcomes.
+
+### Model Lab extension — 2 December 2026
+
+- Target: Generalist for dialogue, analysis, research and planning; Coder for implementation, design and diagnostics. Shared agent infrastructure, sequential model use, one inference slot.
+- Final model selection remains undecided. Historical Benchmark 01 tracks remain separate; no comparative superiority is claimed.
+- [Epistemic Awareness Benchmark](benchmarks/epistemic-awareness/README.md): common evaluation of uncertainty, evidence seeking, tool choice, false refusals and blocker recognition. Protocol only; no runs or scores.
 
 ## Additional open research
 
