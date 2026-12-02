@@ -30,6 +30,22 @@ The owner reported that warnings, model reactions and breakdown events were visi
 
 Status: PARTIAL PASS.
 
+## HAR-03A — Tool Governor budget UX
+
+Planned change approved 2 December 2026; existing code and settings have not been changed.
+
+For the current 30-call budget, issue a single attributed soft warning at 27 calls, preserving three calls for wrap-up; at 30 calls stop additional tool execution and request finalization. Derive counts from the actual configured budget, not hardcoded values.
+
+Model-facing messages in English, independent of UI locale:
+
+> Tool Governor: Tool budget 27/30. Finish collecting information and prepare your final response.
+
+> Tool Governor: Tool budget 30/30. Tools are no longer available for this turn. Provide your final response to the user using the information already collected.
+
+Investigate the supported SDK mechanism for delivering a control signal and transitioning to finalization without tools, rather than repeatedly returning ordinary tool errors and triggering retries. Preserve other Governor limits. This is a proposed behavior, not a guarantee of final output.
+
+Acceptance: exactly one warning, correct accounting including batch/parallel calls, no further executed calls after the limit, final response or explicit blocker, no repeated error-loop, and budget reset in the next turn. Coordinate with [Task Ledger](../task-ledger/README.md) and [AOE-01](../reasoning-loop-guard/README.md); current implementation priority remains Reactive UI.
+
 ## Hermes: native Hard Stop and Readonly Guard
 
 | Mechanism | Recorded result | Boundary |
