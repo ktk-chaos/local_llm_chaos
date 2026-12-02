@@ -47,7 +47,7 @@ Conceptual architecture: the two agent environments remain separate. Model infer
 
 ### Current test stack
 
-Snapshot: 1 December 2026.
+Snapshot: 2 December 2026 (primary model selection recorded 1 December).
 
 | Layer | Component |
 | --- | --- |
@@ -60,6 +60,12 @@ Snapshot: 1 December 2026.
 | Harness context / output budget | 131072 / 16384 tokens |
 
 Tiel Coder became the primary model on 1 December 2026 (owner-confirmed selection). This does not imply completed integration acceptance or benchmark superiority. These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
+
+### Target direction — Generalist and Coder
+
+The project aims to select two complementary local models for general reasoning/research and coding/diagnostics, sharing the same agent infrastructure and one sequential inference slot. Final model selection remains open. See [Model Lab](research/model-lab/README.md).
+
+Agent reliability research now extends beyond repeated reasoning to strategy stagnation, evidence-seeking behavior and bounded recovery. [AOE-01](research/reasoning-loop-guard/README.md), [Poison Level](research/poison-level/README.md) and [Epistemic Awareness](benchmarks/epistemic-awareness/README.md) are planned research, not deployed capabilities.
 
 ## Roadmap and development
 
@@ -88,7 +94,9 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Verifier | Deterministic checks of agent-produced artifacts | Deferred; historical v0.1.3 prototype tested |
 | Self-Audit | Evidence-based diagnosis of completed agent sessions | v0.1.1 installed; partial pass, final routing/budget regression failed |
 | Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; scrolling and manual state switching reported PASS; automatic binding pending |
-| Reasoning Loop Guard (HAR-09) | Stream-level reasoning observation, interruption and recovery | Planned research; architecture undecided |
+| Reasoning Loop Guard (HAR-09) | Reasoning and strategy stagnation detection, interruption and recovery | Planned research; architecture undecided |
+| Poison Level | Deterministic degradation telemetry and manual Emergency Checkpoint | Concept; not implemented |
+| Epistemic Awareness | Evaluate behavior under missing evidence, capabilities and knowledge | Planned benchmark; no scores |
 | Adaptive Inference Performance | Cache redistribution and useful generation throughput | Open research; owner-reported observations |
 | UI runtime debugging | Evidence-driven DOM and CSS diagnostics | Planned Skill; not implemented |
 
@@ -108,7 +116,7 @@ No comparative model results are claimed yet.
 
 Apple of Eden is a cross-track classification for moonshot research into fundamental limitations of agent systems for which no known universal solution or reliable general guarantee exists. It is not a subsystem, a release status, or a replacement for existing research tracks and task IDs. Bounded practical solutions may be achievable even when the general problem remains open.
 
-- **[AOE-01 — Reasoning Loop Guard](research/reasoning-loop-guard/README.md)** (HAR-09): distinguish pathological reasoning from productive iteration and recover useful execution.
+- **[AOE-01 — Reasoning Loop Guard / Strategy Recovery](research/reasoning-loop-guard/README.md)** (HAR-09): distinguish pathological reasoning and unproductive strategies from productive iteration; investigate bounded recovery. Related: [Poison Level and Emergency Checkpoint](research/poison-level/README.md).
 - **[AOE-02 — Recursive Self-Improvement (RSI)](research/controlled-evolution/README.md#recursive-self-improvement--open-research)** (related to EVO): determine when further self-improvement ceases to be beneficial and detect cumulative degradation. Theoretical research only.
 - **[Project Adam](research/project-adam/README.md)** — *Something… chaotic.*
 
@@ -165,7 +173,9 @@ Required Notice: Copyright 2026 Local LLM Chaos contributors (https://github.com
 - [Soft Stop](research/soft-stop/README.md) — graceful termination, steering and emergency cancellation boundaries.
 - [Verifier Core](research/verifier-core/README.md) — deferred architecture research, historical pilots, trust boundaries and static audit notes.
 - [Context Management](research/context-management/README.md) — hidden compaction threshold, configuration correction and evidence limits.
-- [Model Lab](research/model-lab/README.md) — planned practical agentic benchmark and evaluation protocol.
+- [Model Lab](research/model-lab/README.md) — Generalist/Coder target direction and historical agentic benchmark protocol; final model selection open.
+- [Epistemic Awareness Benchmark](benchmarks/epistemic-awareness/README.md) — planned evaluation of uncertainty, information seeking and blocker recognition.
+- [Poison Level](research/poison-level/README.md) — proposed deterministic degradation index and manual emergency checkpoint.
 - [Funny Things](research/funny-things/README.md) — compact observations and practical engineering discoveries.
 - [Reasoning Loop Guard — AOE-01](research/reasoning-loop-guard/README.md) — HAR-09, planned stream-level reasoning safeguards.
 - [Agent Guardrails](research/agent-guardrails/README.md) — execution limits, permission boundaries and observed failure modes.
