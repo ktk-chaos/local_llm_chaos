@@ -1,6 +1,6 @@
 # Reasoning Loop Guard — Apple of Eden (AOE-01)
 
-HAR-09 · Open research / planned. Recorded 1 December 2026. No implementation or accepted runtime integration is claimed.
+HAR-09 · Open research / planned. Recorded 1 December 2026; concept extended 2 December 2026. No implementation or accepted runtime integration is claimed.
 
 **Classification:** [Apple of Eden (AOE-01)](../../README.md#apple-of-eden-aoe), a cross-track moonshot research category. HAR-09 and RLG stage IDs remain unchanged. The fundamental challenge is distinguishing unproductive loops from useful reasoning without a universal correctness guarantee; bounded interruption mechanisms may be practical.
 
@@ -30,6 +30,36 @@ These layers are complementary, not interchangeable. An inter-step repetition si
 | RLG-04 | Adaptive Guard | Evaluate adaptation to observed behavior and false positives |
 
 All four stages are planned. Thresholds, signal design, cancellation contracts, recovery policy and acceptance criteria remain to be established. In particular, an API proxy's ability to cancel upstream computation must be demonstrated; closing a downstream stream alone is not proof of cancellation.
+
+## Strategy Recovery — concept extension, 2 December 2026
+
+The approved research scope now includes unproductive strategies as well as repetitive reasoning. The fundamental challenge remains AOE-01; no new implementation is implied.
+
+```mermaid
+flowchart TD
+    O[Observer: reasoning, tools, task state] --> L[Loop Guard]
+    O --> S[Strategy Guard]
+    L --> R[Recovery Engine]
+    S --> R
+    O --> P[Poison Level: diagnostic index]
+    L --> P
+    S --> P
+    U[Manual Emergency Checkpoint] --> R
+    R --> H[Bounded recovery or explicit handoff]
+```
+
+Conceptual information flow only. Poison Level is not an intervention trigger.
+
+- Observer collects accessible reasoning, tool calls, results and task-state changes.
+- Loop Guard detects exact and structural repetition within and between inference steps.
+- Strategy Guard investigates measurable lack of progress even when actions differ: repeated errors, unchanged test outcomes, repeated reads without new information, and unsuccessful fixes of the same cause. Repetition and reasoning length alone are insufficient evidence.
+- Recovery Engine uses confirmed signals to preserve verified state and reconsider the strategy. Seek missing evidence through authorized documentation, tools or search, request essential clarification, or report a concrete blocker. Do not replay completed side effects, expand permissions or allow unlimited recovery attempts.
+
+Begin with deterministic signals and offline replay. Only after Observer acceptance investigate cancellation and recovery under the existing RLG-02/03 constraints, including confirmed upstream cancellation and one inference slot. Task Ledger may supply progress evidence; Tool Governor remains an independent control.
+
+Measure detection of loops and stagnation, false positives, latency, overhead, saved tokens, strategy changes, verified progress and quality of blocked-task handoffs. Exiting a loop is not equivalent to recovering productive execution. Thresholds, signal availability, placement and recovery delivery remain undecided.
+
+Related concept: [Poison Level and Emergency Checkpoint](../poison-level/README.md) — deterministic diagnostics and manual state preservation. No implementation or accepted runtime integration.
 
 ## Candidate test cases
 
