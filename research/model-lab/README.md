@@ -1,12 +1,29 @@
 # Model Lab — Agentic Benchmark 01
 
-Protocol snapshot: 30 November 2026. ML-01 / HAR-07. Repair track in progress; no comparative scores yet.
+Protocol snapshot: 30 November 2026; research scope extended 2 December 2026. ML-01 / HAR-07. Repair track in progress; no comparative scores yet.
 
 ## Objective
 
 Evaluate practical local-model agency on a real DeepSeek Harness plugin development task. Primary outcome: verified task completion without user intervention. Generation throughput is secondary to successful delivery. This is not a general model leaderboard.
 
-## Participants and tracks
+## Target architecture — Generalist and Coder
+
+Owner-approved direction, 2 December 2026. Select two complementary primary models over time, sharing agent infrastructure and running sequentially in one inference slot. Neither final selection is settled. The candidate shortlist remains private.
+
+| Role | Intended capability | Preliminary resource target |
+|---|---|---|
+| Generalist | Natural dialogue (including Russian), analysis, research, planning and evidence seeking | MoE 20–35B total / 3–4B active; 32–64K context subject to memory validation; native non-thinking or verified hybrid mode preferred |
+| Coder | Implementation, architectural design, diagnostics, tool use, testing and error recovery | MoE 30–35B total / 3–4B active; 128K context subject to resource validation |
+
+Both roles require appropriate tool selection, information seeking, calibrated uncertainty, proportional reasoning, error recovery, evidence grounding and collaboration with the operator. Generalist is not merely a chatbot, and Coder is not merely a code generator. Automatic model-to-model handoff is not required.
+
+Generalist evaluation should distinguish API and Harness behavior, test Off/Low where supported, and compare time to first token, time to answer, reasoning/output tokens, task completion, instruction compliance and memory. Heretic or instruct-merge variants are possible research directions, not requirements or accepted advantages.
+
+Shared Skills/SOP, documentation retrieval, search, memory/context, Task Ledger, Tool Governor, prospective Reasoning Loop Guard and permission boundaries form the target infrastructure; this is not a claim that every component is already deployed.
+
+See [Epistemic Awareness Benchmark](../../benchmarks/epistemic-awareness/README.md) for the proposed common uncertainty and information-seeking tests. Final model selection and comparative results remain open.
+
+## Participants and tracks — historical Benchmark 01
 
 | Candidate | Track | Research question | Status |
 |---|---|---|---|
