@@ -2,6 +2,10 @@
 
 26–27 November 2026 | Exploratory real-workload comparison
 
+## Additional experiments
+
+- [Engine Lab — Qwen4 on 8 GiB VRAM](qwen4-polystrata-poly10.md) — 5 December 2026; direct API comparison of PolyStrata poly.10 and llama.cpp b12973, conventional KV vs BasinKV, near-full 128K retrieval, tool calling and CPU vision. Separate synthetic experiment; not a Round 1 rerun.
+
 ## Test platform
 Windows 11; Ryzen 5 2600X (6C/12T); 32 GB RAM; RTX 3070 8 GiB; PCIe 3.0 x16. Hermes Solo 0.23.3, Qwen3.6-35B-A3B UD-Q4_K_XL, 65,536-token configured context. The workload was a Python disk analyzer with JSON and offline interactive HTML reports.
 
