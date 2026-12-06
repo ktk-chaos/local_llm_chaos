@@ -1,12 +1,12 @@
 # Architecture — Local LLM Chaos
 
-Snapshot: 29 November 2026; primary model selection updated 1 December 2026. Research architecture, not a production deployment guide.
+Snapshot: 6 December 2026; historical platform observations are retained where indicated. Research architecture, not a production deployment guide.
 
 ## 1. Purpose
 
 Build a useful local personal agent for file organization, software development, PC maintenance and automation on consumer hardware. The local model is the executor; the operator owns scope, permissions and acceptance. External AI consultants can help with difficult blockers but are not a required inference dependency or automatic fallback.
 
-Hermes and DeepSeek Harness are separate implementations of this concept. Hermes retains its own working environment and research history; Harness is the current development focus. Neither requires the other to run. Migration is selective, not a wholesale replacement or a claim of feature parity.
+Hermes and DeepSeek Harness are separate implementations of this concept. Hermes retains its own working environment and research history; both platforms remain in use, with the current local inference-profile integration accepted on Hermes only. Neither requires the other to run. Migration is selective, not a wholesale replacement or a claim of feature parity.
 
 ## 2. Logical architecture
 
@@ -14,8 +14,8 @@ Hermes and DeepSeek Harness are separate implementations of this concept. Hermes
 flowchart TD
     U[Operator] --> H[Hermes]
     U --> D[DeepSeek Harness]
-    H --> A[Local inference API]
-    D --> A
+    H --> A[Local inference API / profile proxy]
+    D -. proxy integration pending .-> A
     A --> P[PolyStrata native router]
     A -. manually selected reserve .-> L[llama.cpp router]
     P --> M[Selected GGUF model]
@@ -34,13 +34,13 @@ This diagram represents logical dependencies, not simultaneous inference or an e
 ## 3. Compute and inference
 
 - Windows 11, Ryzen 5 2600X, 32 GB RAM, RTX 3070 8 GiB VRAM; GGUF weights on SSD.
-- PolyStrata CUDA 0.2.20-poly.5 (d62dfac) is the active native router; llama.cpp b12535 is retained as a reserve and benchmark control.
+- PolyStrata CUDA 0.2.20-poly.10 is the active native router; llama.cpp b12973 is retained as a reserve and benchmark control. Round 1 used earlier versions.
 - Local OpenAI-compatible API separates the agent loop from model execution. Model switching is request-driven; one inference slot, no concurrent model inference or automatic cloud fallback.
 - Quantization, expert placement, KV cache, prompt reuse and disk-backed weight access matter on this hardware. Do not equate total model size with VRAM requirement or token throughput with task success.
 
 See [Engine Benchmark R1](../benchmarks/engines/README.md) for measured trade-offs and limitations.
 
-### Model registry and current primary selection
+### Historical model registry and primary selection (29 November–1 December)
 
 | Model | Role / modality | KV |
 |---|---|---|
@@ -49,7 +49,17 @@ See [Engine Benchmark R1](../benchmarks/engines/README.md) for measured trade-of
 | Gemma 4 26B-A4B QAT UD-Q4_K_XL | Alternative; CPU vision projector | int8 |
 | Inkling 2 Mini AD IQ3_S | Text-only alternative | FP16 |
 
-The 29 November registry snapshot recorded context 131072 and Harness maxTokens 16384 for Qwen, Gemma and Inkling. Configured context is not measured usable context. Tiel Coder was subsequently registered and loaded, with API generation, MTP and real Harness tool calls observed; full integration acceptance remains pending (HAR-08). The current primary selection does not independently confirm Tiel-specific cache or context settings. MTP and vision support are model/backend-specific.
+The 29 November registry snapshot recorded context 131072 and Harness maxTokens 16384 for Qwen, Gemma and Inkling. Configured context is not measured usable context. Tiel Coder was subsequently registered and loaded, with API generation, MTP and real Harness tool calls observed; full integration acceptance remains pending (HAR-08). That historical primary selection does not independently confirm Tiel-specific cache or context settings. MTP and vision support are model/backend-specific.
+
+### 6 December update: profile-aware inference defaults
+
+The v2.9 launcher introduces a local intermediary API between Hermes and the inference engine. The model catalog contains seven registered entries. The reference engine is selected separately; the proxy does not introduce parallel inference. The current model choice is request-driven.
+
+Two global modes select sampling defaults for subsequent requests: Performance (greedy temperature default) and Quality (model-specific defaults). An explicit request temperature takes precedence; thinking is a separate setting. A Quality label does not guarantee better answers, and temperature zero does not establish a universal MTP behavior. Profile changes are guarded against active proxy requests. This is not a per-session control or a global scheduler.
+
+Hermes uses a local runtime plugin, Chaos Inference v0.1.0, to expose the selector. The control route is mediated by the backend rather than permitting arbitrary browser-origin requests to the proxy; existing authentication and origin restrictions should remain intact. API streaming, basic generation, and observed Hermes integration passed in recorded local scenarios. Harness through the proxy, standalone portability and complete rollback acceptance remain pending. Source redistribution is not part of this update.
+
+The current candidate configurations include Ornith, Occamy, KAT-Coder, MeroMero and Qwen4; see [near-full context observations](../benchmarks/engines/near-full-context-dec06.md). The historical registry above is not a current catalog export. Final Generalist/Coder selection is open.
 
 ## 4. Capability architecture: native first
 
@@ -93,7 +103,7 @@ Harness todo_write and instruction changes are confirmed; persistence across com
 
 Separate transient inference context, platform session history, persistent knowledge, reusable Skills and verified project checkpoints. A summary is not a new authorization or a substitute for evidence.
 
-Hermes memory maintenance has separate responsibilities: Dreaming consolidates memory and proposes changes, Curator manages lifecycle, GEPA proposes skill improvements. Dreaming is paused at the snapshot, Curator is prune-only, GEPA manual only; automatic live Skill replacement is prohibited. Maintenance coordination is partial, not a global atomic lock.
+Hermes memory maintenance has separate responsibilities: Dreaming consolidates memory and proposes changes, Curator manages lifecycle, GEPA proposes skill improvements. Dreaming is paused at the snapshot, Curator is prune-only, GEPA manual only; automatic live Skill replacement is prohibited. Maintenance coordination is partial, not a global atomic lock. The 6 December restart-recovery repair distinguishes historical outcome from verified process liveness, restoring controls when known maintenance processes are absent; see [Failure Atlas](failure-atlas.md#evo-f07--historical-action-outcome-mistaken-for-process-liveness-fixed--targeted). This does not establish exclusion across scheduled jobs and inference.
 
 Harness uses native compaction. A local YAML preset adjustment reduced headroom from 65536 to 8192 tokens, with thresholdRatio 0.8 and retainRatio 0.16; maxTokens reduced to 16384. Calculated threshold moved from about 25% to 80% of 128K. Preliminary observation reached about 63.8K without compaction; full threshold and recovery not verified. Updates may overwrite the preset changes. No core JS modification.
 
@@ -133,12 +143,13 @@ Separate current and legacy installations, preserve backups, avoid simultaneous 
 
 | Area | Status |
 |---|---|
-| Local router and three configured Harness models | Operational in observed scenarios |
+| Local router and seven registered catalog entries | Operational in observed scenarios; individual full acceptance varies |
+| v2.9 local profile proxy / Hermes selector | Observed integration PASS; Harness route pending |
 | Separate Hermes and Harness Web environments | Operational |
 | Shared Skills | Discovery PASS; execution incomplete |
 | Context preset adjustment | Configuration PASS; preliminary runtime evidence |
 | Governor / launcher / Hermes maintenance | Partial PASS |
-| Reactive UI | Installed, toggle and palette observed; scroll FAIL, reactive states pending |
+| Reactive UI | Targeted scroll and manual state repairs reported; full reactive integration pending |
 | Task Ledger / Soft Stop | Proposed / partial native groundwork |
 | Protected verifier / automatic skill evolution | Not active accepted capabilities |
 
@@ -148,4 +159,4 @@ Avoid parallel inference, duplicate schedulers, speculative infrastructure and a
 
 This document describes shared architecture and the recorded implementation snapshot. The [Hermes platform architecture](platforms/hermes.md) documents native, third-party and custom mechanisms and their observed acceptance. The [DeepSeek Harness architecture](platforms/deepseek-harness.md) covers native extensions, the early compaction workaround and current development. See the [migration map](platforms/migration.md) for capability-level decisions and acceptance boundaries. See [Roadmap](../ROADMAP.md) for work IDs and current priorities.
 
-Source: internal Cross Audit Live checkpoint and Roadmap & Ideas dated 29 November 2026, plus the historical Harness work plan where explicitly identified. Sanitized synthesis, not a new local inspection. No private source links or credentials included.
+Source: internal Cross Audit Live checkpoint and Roadmap & Ideas dated 29 November 2026, plus the historical Harness work plan where explicitly identified. Sanitized synthesis, including the 6 December recorded launcher, inference and UI recovery checkpoints; not a new local inspection. No private source links or credentials included.
