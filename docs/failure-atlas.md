@@ -1,6 +1,6 @@
 # Failure Atlas — lessons from Local LLM Chaos
 
-Snapshot: 29 November–1 December 2026. A record of observed failures, attempted fixes and unresolved questions, not a universal troubleshooting guide.
+Snapshot: 29 November–6 December 2026. A record of observed failures, attempted fixes and unresolved questions, not a universal troubleshooting guide.
 
 [Architecture](architecture.md) · [Hermes](platforms/hermes.md) · [Harness](platforms/deepseek-harness.md) · [Engine benchmark](../benchmarks/engines/README.md)
 
@@ -32,6 +32,14 @@ llama.cpp R1 cache state 2130.607 MiB exceeded the configured 2048 MiB limit; ob
 
 Owner-reported Tiel session analysis: decoding increased from 48 to 56 tokens/s, Expert Cache from 2303 to 2728 experts. During repeated reasoning, decoding reached 88.3 tokens/s with 99.2% MTP acceptance. The project analysis reported dynamic VRAM redistribution between Attention Cache and Expert Cache, but repeated text also inflated the average throughput. Do not treat these observations as a controlled speedup or causal attribution. See [Funny Thing #002](../research/funny-things/002-the-faster-it-thinks.md). Adaptive Inference Performance remains open.
 
+### INF-F06 — Correct configuration, wrong runtime home [RECOVERED]
+
+On 6 December, Hermes continued using an earlier inference endpoint after the local profile proxy had been introduced. The running environment resolved an older Hermes home. Setting the intended HERMES_HOME for the launcher and restarting restored requests through the proxy; actual responses and profile telemetry were subsequently observed. The exact contribution of each correction was not isolated. Inspect the running process's effective environment, selected provider and actual request destination, not just the configuration file on disk. Do not expose keys or dump the complete environment.
+
+### INF-F07 — Successful long-context retrieval is not complete generation [OBSERVED]
+
+In the December synthetic comparison, a configuration could recover all four planted values from a near-full 128K prompt at over 20 tokens/s yet exhaust a 512-token generation budget on separate summary tasks without a final answer. This is not a controlled comparison of model intelligence, nor proof that long context caused the missing answer. Record finish reason, final-answer presence, task acceptance and decode separately. Raising the budget may help but does not establish a reliable recovery mechanism. See [near-full context observations](../benchmarks/engines/near-full-context-dec06.md).
+
 ## 3. Agent output and verification
 
 ### AG-F01 — All four engines failed the same real task [OBSERVED]
@@ -56,6 +64,10 @@ Owner-reported Tiel Coder 35B-A3B case (1 December update): repeated generations
 
 This combines an intra-inference reasoning failure with inter-step deterministic repetition. Compaction is not a guaranteed recovery mechanism. Distinguish Tool Governor (tool/step control), Soft Stop (step-boundary steering and wrap-up) and [Reasoning Loop Guard — Apple of Eden](../research/reasoning-loop-guard/README.md) (planned stream-level detection, interception and recovery). No accepted fix. Original traces were not inspected for this addition.
 
+### AG-F07 — Error recognition without autonomous completion [OBSERVED]
+
+A December local-agent evaluation exposed a stale file reference. An agent recognized the error and found an alternative directory, but requested permission to read the replacement file even though the task already authorized that read. Other runs recovered the requested evidence with additional tool activity. This is an observed distinction between error recognition, strategy change and authorized task completion, not a standardized capability score. Evaluate all three, and distinguish unnecessary confirmation from appropriate permission checks. No general fix has been accepted.
+
 ## 4. Context management
 
 ### CTX-F01 — Nominal 128K context compacted at 32K [PARTIAL FIX]
@@ -76,7 +88,7 @@ GEPA Motion Blue experiment improved validation 0.7→0.9 and holdout 0.5→0.7 
 
 ### EVO-F02 — Multiple maintenance mechanisms are not a lock [OPEN]
 
-Evolution Center exposed Dreaming, Curator and GEPA; selected duplicate-launch and pairwise checks worked, but polling and partial process checks did not establish global atomic exclusion with inference. Dreaming paused, Curator prune-only, GEPA manual. Avoid concurrent maintenance and automatic live Skill replacement.
+Evolution Center exposed Dreaming, Curator and GEPA; selected duplicate-launch and pairwise checks worked, but polling and partial process checks did not establish global atomic exclusion with inference. Dreaming paused, Curator prune-only, GEPA manual. Avoid concurrent maintenance and automatic live Skill replacement. A subsequent restart-recovery fix (EVO-F07) restored UI availability; it did not establish global mutual exclusion.
 
 ### EVO-F03 — Skill routing is not intent understanding [PARTIAL]
 
@@ -93,6 +105,12 @@ EGM high-risk review loaded the Skill but skipped mandatory Goldfish delegation 
 ### EVO-F06 — Correct parser, incorrect diagnosis [PARTIAL]
 
 Historical SELF-AUDIT v0.1.0 parser extracted 139 messages, 81 calls and seven loop warnings from a real session. Audit took 150.58 s and 15 calls; automatic Skill selection and causal diagnosis failed. Model confused message IDs with line numbers and claimed an existing script was absent. Preserve original exports, extract exact evidence, distinguish historical from current state, stop when evidence is insufficient. Parser PASS does not establish diagnosis PASS. Later installed v0.1.1 passed selected integration scenarios but final regression failed required tool use (63/6 calls, then zero native calls with full 34443-token attachment injection). See [SELF-AUDIT research](../research/self-audit/README.md).
+
+### EVO-F07 — Historical action outcome mistaken for process liveness [FIXED / TARGETED]
+
+After a Hermes backend restart, a completed-or-interrupted background action lost its in-memory process handle and exit status while its log remained. The interface interpreted that historical log as an uncertain active action and indefinitely disabled Dreaming, Curator and GEPA controls. The absence of a process handle alone was not evidence that the detached process had stopped.
+
+The local repair separates liveness from outcome, checks known maintenance processes and keeps admission blocked when liveness cannot be determined. Historical logs remain intact and an unknown exit code is not converted into success. Read-only preflight confirmed no matching processes; the patch and Webapp build passed, and the owner confirmed recovered UI states after restart on 6 December. Full TypeScript typecheck was not completed; actual concurrent maintenance and global inference exclusion remain unverified. See EVO-F02. This describes the observed defect and targeted recovery, not a portable process-supervision implementation.
 
 ## 6. Integration and UI
 
@@ -149,4 +167,4 @@ These are project-specific decisions, not claims that the approaches cannot work
 
 Do not change model, engine, Skills and memory simultaneously. A successful install, fast generation or confident final answer is not acceptance.
 
-Source basis: recorded project checkpoints, platform architecture, Engine R1 and SELF-AUDIT records. Historical raw exports and local files were not re-inspected for this document; early storage logs are missing. No new tests or universal causal claims. The 1 December additions are based on owner-supplied project findings, not fresh raw-log or DOM inspection. This atlas remains non-exhaustive.
+Source basis: recorded project checkpoints, platform architecture, Engine R1 and SELF-AUDIT records. Historical raw exports and local files were not re-inspected for this document; early storage logs are missing. No new tests or universal causal claims. The 1 December additions are based on owner-supplied project findings, not fresh raw-log or DOM inspection. The 6 December additions use recorded local results, owner-supplied diagnostic output and targeted source inspection; no fresh controlled model comparison or concurrency stress test was performed. This atlas remains non-exhaustive.
