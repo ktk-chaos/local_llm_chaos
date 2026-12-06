@@ -34,8 +34,9 @@ Limited VRAM is a design constraint, not an exception to the benchmark.
 flowchart TD
     U[User] --> H[DeepSeek Harness]
     U --> E[Hermes Agent]
-    H --> R[PolyStrata local router]
-    E --> R
+    H -. proxy integration pending .-> A[Local profile proxy]
+    E --> A
+    A --> R[PolyStrata local router]
     R --> M[Local GGUF models]
     H --> S[Agent skills and tools]
     E --> S
@@ -43,27 +44,28 @@ flowchart TD
     W --> V[Verification and human acceptance]
 ```
 
-Conceptual architecture: the two agent environments remain separate. Model inference is sequential, with one active inference slot; llama.cpp is retained as a reference runtime.
+Conceptual architecture: the two agent environments remain separate. Model inference is sequential, with one active inference slot; llama.cpp is retained as a reference runtime. Hermes is verified through the local profile proxy; the Harness route through that proxy still awaits runtime acceptance.
 
 ### Current test stack
 
-Snapshot: 2 December 2026 (primary model selection recorded 1 December).
+Snapshot: 6 December 2026.
 
 | Layer | Component |
 | --- | --- |
 | Agent harness | DeepSeek Harness 0.2.2-rc.5 |
 | Separate agent environment | Hermes 0.23.3 |
-| Active inference engine | PolyStrata CUDA 0.2.20-poly.5 |
-| Reference engine | llama.cpp b12535 |
-| Primary model | [Tiel Coder 35B-A3B](https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP) (MTP; last recorded quantization: UD-Q3_K_XL) |
-| Additional / reference models | Qwen3.6-35B-A3B UD-Q4_K_XL; Gemma 4 26B-A4B QAT; Inkling 2 Mini AD |
+| Active inference engine | PolyStrata CUDA 0.2.20-poly.10 |
+| Reference engine | llama.cpp b12973 |
+| Launcher / inference control | Launcher v2.9; local Profile Proxy; Chaos Inference v0.1.0 (Hermes) |
+| Model selection | Generalist and Coder candidates under daily use; final selection open |
+| Recent evaluated configurations | Ornith 1.5 35B-A3B, Occamy 1.0, KAT-Coder V2.5 Dev, MeroMero 26B-A4B Heretic2, Qwen4 35B-A3B |
 | Harness context / output budget | 131072 / 16384 tokens |
 
-Tiel Coder became the primary model on 1 December 2026 (owner-confirmed selection). This does not imply completed integration acceptance or benchmark superiority. These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
+Tiel Coder was selected on 1 December in the historical coding track; it was not fully accepted as an autonomous coder. Seven models are now registered in the local catalog. Hermes generation through the v2.9 proxy was observed with Occamy and Ornith. The Performance/Quality control is a global sampling-default selector, not a model change or per-chat setting. These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
 
 ### Target direction — Generalist and Coder
 
-The project aims to select two complementary local models for general reasoning/research and coding/diagnostics, sharing the same agent infrastructure and one sequential inference slot. Final model selection remains open. See [Model Lab](research/model-lab/README.md).
+The project aims to select two complementary local models for general reasoning/research and coding/diagnostics, sharing the same agent infrastructure and one sequential inference slot. Final model selection remains open. Synthetic screening has been stopped in favor of daily workloads and recording actual blockers. See [Model Lab](research/model-lab/README.md).
 
 Agent reliability research now extends beyond repeated reasoning to strategy stagnation, evidence-seeking behavior and bounded recovery. [AOE-01](research/reasoning-loop-guard/README.md), [Poison Level](research/poison-level/README.md) and [Epistemic Awareness](benchmarks/epistemic-awareness/README.md) are planned research, not deployed capabilities.
 
@@ -82,13 +84,15 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 ## Published experiments
 
 - [Inference Engine Benchmark — Round 1](benchmarks/engines/README.md): four runtimes, real agent workload, throughput, memory and failure analysis.
+- [Qwen4 engine report](benchmarks/engines/qwen4-polystrata-poly10.md): separate direct-API experiment.
+- [Near-full 128K on 8 GiB VRAM](benchmarks/engines/near-full-context-dec06.md): cold retrieval and decode observations; not a controlled model ranking.
 
 ## Research tracks
 
 | Track | Scope | Status |
 | --- | --- | --- |
 | Engine Benchmark | Compare inference engines on actual agent workloads | Initial comparative runs documented; further controls needed |
-| Model Lab | Compare agentic fine-tunes using identical tasks and isolated workspaces | First benchmark planned |
+| Model Lab | Generalist / Coder selection and real tasks | Screening complete for selected configurations; final selection open |
 | Agent skills | Shared reusable skills, tool discovery and execution | Discovery verified; execution validation incomplete |
 | Context management | Compaction thresholds, reasoning loops and tool budgets | Corrected threshold observed; recovery remains partial |
 | Verifier | Deterministic checks of agent-produced artifacts | Deferred; historical v0.1.3 prototype tested |
@@ -100,7 +104,7 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Adaptive Inference Performance | Cache redistribution and useful generation throughput | Open research; owner-reported observations |
 | UI runtime debugging | Evidence-driven DOM and CSS diagnostics | Planned Skill; not implemented |
 
-### Model Lab — Benchmark 01
+### Model Lab — Benchmark 01 (historical planned protocol)
 
 The first model benchmark uses a real plugin development task rather than a synthetic prompt.
 
@@ -110,7 +114,7 @@ The first model benchmark uses a real plugin development task rather than a synt
 
 Primary outcome: independently verified task completion without user intervention. Secondary metrics include runtime, tool calls, errors, token consumption, RAM/VRAM usage and visual acceptance.
 
-No comparative model results are claimed yet.
+No comparative autonomous coding benchmark results are claimed for this protocol. The separate near-full-context report is a configuration-level retrieval experiment.
 
 ## Apple of Eden (AOE)
 
