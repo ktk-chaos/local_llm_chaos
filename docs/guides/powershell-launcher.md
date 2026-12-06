@@ -43,7 +43,7 @@ if (-not (Test-Path -LiteralPath $Config.EngineExe -PathType Leaf)) {
 
 Replace the example paths and ports. Use separate configuration entries for each backend and frontend; the example does not implement the selection dispatch. Keep model IDs, model files, working directories and profile locations configurable. Never embed API keys in committed scripts or pass secrets through logged command lines.
 
-**Project note:** the recorded v2.6 launcher retained Frontend hermes/harness/api, Engine polystrata/llama and SkipWarmup options. PolyStrata is the active backend; llama.cpp is a reserve, not a concurrent inference service.
+**Project note (historical v2.6):** the recorded launcher retained Frontend hermes/harness/api, Engine polystrata/llama and SkipWarmup options. PolyStrata is the active backend; llama.cpp is a reserve, not a concurrent inference service.
 
 ## 3. Inspect ports before starting anything
 
@@ -157,6 +157,8 @@ LOCAL_AI_API_BASE is an illustrative variable, not a supported Hermes or Harness
 
 **Project note:** Harness v2.6 startup uses an isolated Node/runtime/home, web CLI and port 3082. Hermes remains a separate environment. Shared Skills and workspace access do not imply shared session state.
 
+**6 December update:** a correct provider configuration did not initially guarantee the running Hermes process used the intended home. Resolve and set the intended HERMES_HOME in the child launch environment, then inspect actual provider selection and request telemetry. Do not copy complete environment dumps to logs or change global machine settings unnecessarily. See [Failure Atlas](../failure-atlas.md#inf-f06--correct-configuration-wrong-runtime-home-recovered).
+
 ## 8. Track ownership and shut down safely
 
 Retain the process object returned by Start-Process and distinguish newly started processes from reused services. Prefer each application's documented graceful shutdown mechanism. For a directly owned native process, an explicit emergency fallback can be:
@@ -191,8 +193,18 @@ This forwards arguments and the exit code. Ensure PowerShell 7 is installed and 
 - Verify shutdown leaves reused services untouched and owned resources released.
 - Test rollback to the previous configuration without deleting user data.
 
+## 11. Optional sampling-profile intermediary
+
+The recorded v2.9 setup adds a local API intermediary to apply global sampling defaults to subsequent inference requests. An explicit request temperature overrides the profile. A profile change should not require reloading model weights, and admission should be refused while a proxy request is active. Keep one selected inference backend and do not infer global mutual exclusion from the proxy request counter.
+
+Validate normal responses, streaming, tool-call payloads, and effective settings. Use a fixed, authorized backend control route rather than exposing an arbitrary forwarding endpoint to browser requests. Keep existing authentication and origin checks. The local Hermes UI selector was accepted in recorded operation; direct Harness integration and a portable release are pending.
+
+When rebuilding a browser frontend, verify the project's required Node and package-manager versions and use its supported build workspace. A standalone TypeScript check outside the installed dependency workspace can fail with TS2688 (missing Node type definitions); do not treat that as a source defect or silently modify dependencies. In the 6 December case the supported Webapp build succeeded, while a full independent typecheck remained unverified. A build does not replace runtime acceptance.
+
 ## Project status
 
 HAR-05 / Launcher v2.6: **PARTIAL PASS**. Recorded syntax checks passed, the new Harness UI was operational and the legacy guard, owner matcher and shared mutex were added. A complete terminal acceptance receipt was not available. The launcher continues to evolve; this guide intentionally does not freeze its current implementation.
 
-Project-specific notes derive from the internal CROSS_AUDIT_LIVE HAR-05 checkpoint. Generic snippets are newly authored examples, not extracted or tested against the current local launcher. No private paths, credentials or original launcher source are included.
+HAR-05 / Launcher v2.9 (6 December 2026): **PARTIAL PASS**. Seven models registered, local API profile defaults and observed Hermes integration verified. Harness through the proxy, complete lifecycle/concurrency acceptance and rollback remain pending. The local runtime plugin source and launcher distribution are not published here.
+
+Project-specific notes derive from the recorded HAR-05 checkpoints and the 6 December local integration and recovery observations. Generic snippets are newly authored examples, not extracted or tested against the current local launcher. No private paths, credentials or original launcher source are included.
