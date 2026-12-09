@@ -30,4 +30,13 @@ This is a historical research log, not a software release history. Dates refer t
 - Added the Epistemic Awareness benchmark outline, including solvable controls and information-seeking behavior; no results.
 - Recorded planned HAR-03A Tool Governor warning, budget accounting and finalization behavior; code and settings unchanged.
 
-See the [Roadmap](ROADMAP.md), [Failure Atlas](docs/failure-atlas.md) and individual research pages for evidence and limitations.
+## 8–9 December 2026 — Hermes 1.0 and persistent inference state
+
+- Moved the inference lab to PolyStrata poly.12; near-full-context retrieval observed with Ornith and MeroMero. Remaining expert-pack migration and final smoke checks pending.
+- Built an isolated Hermes Agent v1.0.0 lab, retaining the previous environment for rollback. Native agent messaging and Kanban exercised with two model profiles and one sequential inference slot.
+- Tested PIS v0.2 with non-streaming and streaming requests, tool calling, reasoning history and overlapping clients; 23 automated tests passed. Real agent handoffs restored approximately 52K and 68K prompt tokens with over 99.7% reuse.
+- Observed a temporary post-switch slowdown and significant agent-payload context growth. Adaptive persistence, context optimization, restart and endurance remain open. Native memory self-review observed; actual memory changes not yet audited.
+- Added the native-first migration reassessment: evaluate upstream replacements before carrying older custom solutions forward. No historical task is considered closed solely because an upstream feature exists.
+- Added active KV streaming and tiered memory as exploratory research, not a local implementation.
+
+See the [Roadmap](ROADMAP.md), [PIS experiment](benchmarks/engines/persistent-inference-state-dec09.md), [Failure Atlas](docs/failure-atlas.md) and individual research pages for evidence and limitations.

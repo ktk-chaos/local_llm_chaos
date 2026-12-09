@@ -8,6 +8,8 @@
 
 - [Near-full 128K context on 8 GiB VRAM](near-full-context-dec06.md) — 6 December 2026; four-value retrieval across local configurations, including cold decode rates and limits on interpretation. Not a controlled model ranking or a Round 1 rerun.
 
+- [Persistent Inference State and Hermes 1.0](persistent-inference-state-dec09.md) — 8–9 December 2026; PolyStrata poly.12, model switching, HDD/NVMe snapshots, agent-message and Kanban inference restoration. Separate experiment, not a rerun of R1.
+
 ## Test platform
 Windows 11; Ryzen 5 2600X (6C/12T); 32 GB RAM; RTX 3070 8 GiB; PCIe 3.0 x16. Hermes Solo 0.23.3, Qwen3.6-35B-A3B UD-Q4_K_XL, 65,536-token configured context. The workload was a Python disk analyzer with JSON and offline interactive HTML reports.
 

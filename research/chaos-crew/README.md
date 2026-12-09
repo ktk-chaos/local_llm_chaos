@@ -1,6 +1,8 @@
 # Chaos Crew — from a permanent agent team to a single primary agent
 
-Status: **Historical / Discontinued** | November 2026
+Status: **Historical / Discontinued (original architecture)** | November 2026; follow-up 9 December 2026
+
+> **Follow-up:** The original permanent team is not being reinstated. Hermes 1.0 now provides native agent messaging and Kanban, allowing a smaller generalist/coder experiment with sequential inference and persistent KV snapshots. Observed handoffs are more promising than the early team experiments, but neither a controlled comparison nor full autonomous task acceptance has been established. See the [PIS experiment](../../benchmarks/engines/persistent-inference-state-dec09.md).
 
 [Architecture](../../docs/architecture.md) · [Hermes](../../docs/platforms/hermes.md) · [Verifier Core](../verifier-core/README.md)
 

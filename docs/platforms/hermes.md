@@ -1,10 +1,18 @@
 # Hermes — platform architecture
 
-Snapshot: 29 November 2026 | Hermes Agent v0.23.3, local Webapp.
+Historical snapshot: 29 November 2026 | Hermes Agent v0.23.3, local Webapp. Migration note added 9 December 2026.
 
 [Shared architecture](../architecture.md) · [Roadmap](../../ROADMAP.md)
 
 Hermes is the original research environment for Local LLM Chaos. It remains a separate working installation while DeepSeek Harness becomes the current development focus. This document describes the extensions and experiments around Hermes, not a fork specification or an installation guide.
+
+## Hermes Agent 1.0 migration note
+
+**Migration note (9 December 2026):** Hermes Agent v1.0 introduces native capabilities that overlap with earlier local experiments. Revisit those decisions after migration: prefer the upstream implementation where it covers the actual requirements, retain only the missing behavior, and validate before retiring a local adaptation. Historical results remain valid for their original versions; they are not current v1.0 acceptance claims.
+
+The isolated [Hermes v1.0.0](https://github.com/NousResearch/hermes-agent/tree/v1.0.0) lab has passed Webapp build and selected real agent messaging / Kanban inference checks with separate generalist and coder profiles. Both share a single model inference slot through the experimental PIS layer. Native in-place compaction, session retrieval, memory self-review, Curator, approvals and recovery must be evaluated against the earlier local requirements before removing or migrating adaptations. A self-review notification was observed; the actual memory changes have not been independently audited. No full v1.0 acceptance is claimed.
+
+The numbered sections below describe the earlier v0.23.3 installation and its historical results. They are retained for comparison, not as instructions to reinstall every extension. See [migration map](migration.md) and [PIS experiment](../../benchmarks/engines/persistent-inference-state-dec09.md).
 
 ## 1. Runtime and responsibilities
 

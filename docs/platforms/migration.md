@@ -1,6 +1,6 @@
 # Platform migration map
 
-Snapshot: 29–30 November 2026. [Architecture](../architecture.md) · [Hermes](hermes.md) · [Harness](deepseek-harness.md)
+Historical snapshot: 29–30 November 2026; migration update 9 December 2026. [Architecture](../architecture.md) · [Hermes](hermes.md) · [Harness](deepseek-harness.md)
 
 Migration is selective. Hermes remains independently usable; DeepSeek Harness is the current development focus. Preserve validated concepts, prefer native equivalents, and do not equate installation with acceptance.
 
@@ -26,6 +26,14 @@ Migration is selective. Hermes remains independently usable; DeepSeek Harness is
 | Visual theme | Motion Blue / Liquid | Reactive UI via native SDK | Redesign; static partial, scroll FAIL |
 | Mascot | BlackBird | No migration decision | Deferred |
 | Protected verification | Historical Verifier research | No active mandatory gate | Retain research only |
+
+## Hermes 1.0 — selective migration update
+
+**Migration note (9 December 2026):** Hermes Agent v1.0 introduces native capabilities that overlap with earlier local experiments. Revisit those decisions after migration: prefer the upstream implementation where it covers the actual requirements, retain only the missing behavior, and validate before retiring a local adaptation. Historical results remain valid for their original versions; they are not current v1.0 acceptance claims.
+
+The new v1.0 lab is the current migration focus; the table above describes the historical Hermes-to-Harness direction. Native agent messaging and Kanban have been exercised with separate model profiles and a single sequential inference slot. Prefer native task coordination, session continuity, compaction and maintenance interfaces; validate exact permission boundaries, memory changes, restart behavior and rollback before declaring equivalence. Retain independent review, controlled Skill optimization and execution safeguards where the native implementation does not satisfy the requirement. Keep model-level PIS separate from task/session persistence. The previous installations remain rollback references; no automatic removal is planned.
+
+Current sequence: context-payload optimization → adaptive persistence → restart/recovery → endurance → complete runtime migration → selective Hermes migration and launcher integration. See the [current roadmap](../../ROADMAP.md#hermes-10-migration-and-inference-persistence).
 
 ## Shared Skills
 

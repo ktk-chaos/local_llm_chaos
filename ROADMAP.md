@@ -1,6 +1,6 @@
 # Roadmap
 
-Snapshot: 6 December 2026 (includes historical checkpoints). This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
+Snapshot: 9 December 2026 (includes historical checkpoints). This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
 
 ## Status conventions
 
@@ -15,7 +15,9 @@ Partial results are not a mandate to resume every infrastructure experiment. Pra
 
 ## Current priorities
 
-6 December update: use the local agent on everyday tasks and record real blockers. Synthetic screening is paused by the owner; do not treat the historical research queue below as an active execution plan. Final Generalist/Coder selection, real coding acceptance, Harness proxy integration and remaining vision checks are open.
+9 December update: complete the Hermes 1.0 migration lab and PIS acceptance before promoting the new stack. Native agent messaging and Kanban work in the observed scenarios; one inference slot is retained. The immediate sequence is memory-review inspection, context-payload optimization, adaptive persistence, restart/recovery, endurance, then completion of the PolyStrata and Hermes migrations. Final model selection, real coding acceptance, Harness proxy integration and vision checks remain open. Older priorities below are retained as historical backlog, not an instruction to restart every experiment.
+
+> **Migration note (9 December 2026):** Hermes Agent v1.0 introduces native capabilities that overlap with earlier local experiments. Revisit those decisions after migration: prefer the upstream implementation where it covers the actual requirements, retain only the missing behavior, and validate before retiring a local adaptation. Historical results remain valid for their original versions; they are not current v1.0 acceptance claims.
 
 | ID | Task | Status | Issue |
 | --- | --- | --- | --- |
@@ -27,6 +29,38 @@ Partial results are not a mandate to resume every infrastructure experiment. Pra
 | EVO-12 | Local self-audit | Partial | [#5](https://github.com/ktk-chaos/local_llm_chaos/issues/5) |
 
 Model Lab uses isolated workspaces and real development tasks. Repair and from-scratch tracks are scored separately. No model superiority is claimed before testing.
+
+## Hermes 1.0 migration and inference persistence
+
+| ID | Task | Status | Result / next step |
+| --- | --- | --- | --- |
+| POLY-12 | PolyStrata poly.10 → poly.12 | Acceptance | Seven models registered; near-124K retrieval checked with Ornith and MeroMero. Complete remaining expert-pack migration and targeted validation before retiring the old runtime. |
+| HER-MIG-01 | Hermes 1.0 migration | In progress | Separate lab built; native profiles and messaging tested. Selectively migrate memory, Skills, permissions, workspace settings and necessary extensions; validate launcher and rollback. |
+| PIS-01–06 | Native KV mechanisms and storage comparison | Done (test scope) | Save/restore, warm start and same-model conversation cache tested; HDD/NVMe comparison recorded. |
+| PIS-07–11C | Persistent Inference State v0.2 | Done (test scope) | Sequential requests, SSE, tool calls and reasoning tested; temporary post-switch slowdown observed. |
+| PIS-12 | Real Hermes agent integration | Acceptance | Agent-message and Kanban inference restoration: 99.72% / 99.75% prompt reuse. Task quality and permission compliance not fully accepted. |
+| HER-OPT-01 | Agent handoff serialization | Planned | Investigate Unicode escaping overhead; measure token savings on equivalent content. |
+| HER-OPT-02 | Compact tool results and context budgets | Planned | Evaluate native pruning/compaction before custom changes; preserve original evidence. |
+| PIS-13 | Adaptive persistence policy | Planned | Balance avoided prefill, save/restore latency, reuse probability and write cost. |
+| PIS-14 | Restart and recovery | Planned | Verify persistence and safe recovery across a full restart. |
+| PIS-15 | Endurance | Planned | Real workloads, storage limits, cancellations, memory and reliability. |
+| PIS-R&D-01 | Active KV streaming and tiered memory | Idea | Study [MFlashKV](https://github.com/MiniMax-AI/MFlashKV) and related approaches; not an approved implementation or a claim of desktop compatibility. |
+
+See the [recorded PIS results](benchmarks/engines/persistent-inference-state-dec09.md).
+
+### Native-first reassessment
+
+These are migration dispositions, not retroactive changes to historical acceptance or to Harness-specific tasks.
+
+| Existing direction | Hermes v1.0 disposition |
+| --- | --- |
+| INF-06 / task queues and task board | Do not duplicate native Kanban. Validate task recovery and no duplicate execution. |
+| EVO-04 / specialist delegation | Native Bot Chat and Kanban observed working; validate cancellation, permissions and restart. |
+| INF-03 / session continuity | Native session history and in-place compaction first; verify recovery, retrieval and profile transfer. |
+| EVO-03/08/09 / memory, Dreaming, Curator, maintenance UI | Partial native overlap. Inspect memory diffs, approval boundaries, lifecycle controls and rollback; retain only verified gaps. |
+| UI-03 / session-level Skills and read-only | Verify exact enforcement and per-turn behavior; global controls are not necessarily equivalent. |
+| EVO-01 / GEPA, EVO-10 / independent review, HAR-09 / reasoning safeguards | Retain research; upstream recovery or self-review is not equivalent to independent verification or stream-level reasoning safeguards. |
+| Inference profile control and PIS | Retain for the local runtime; agent history is not model KV state. |
 
 ## AOE — Apple of Eden
 

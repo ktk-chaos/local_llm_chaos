@@ -1,6 +1,6 @@
 # Architecture — Local LLM Chaos
 
-Snapshot: 6 December 2026; historical platform observations are retained where indicated. Research architecture, not a production deployment guide.
+Snapshot: 9 December 2026; historical platform observations are retained where indicated. Research architecture, not a production deployment guide.
 
 ## 1. Purpose
 
@@ -9,6 +9,24 @@ Build a useful local personal agent for file organization, software development,
 Hermes and DeepSeek Harness are separate implementations of this concept. Hermes retains its own working environment and research history; both platforms remain in use, with the current local inference-profile integration accepted on Hermes only. Neither requires the other to run. Migration is selective, not a wholesale replacement or a claim of feature parity.
 
 ## 2. Logical architecture
+
+### 9 December update — Hermes 1.0 lab
+
+```mermaid
+flowchart TD
+    U[Operator] --> I[Generalist profile]
+    I -->|Native messaging or Kanban| C[Coder profile]
+    C -->|Result| I
+    I --> P[Profile proxy / PIS]
+    C --> P
+    P --> R[Single sequential inference slot]
+    P <-->|Eligible saved state| D[Disk-backed KV snapshots]
+    R --> M[Selected local model]
+```
+
+The new lab is separate from the historical Hermes and Harness installations. Native agent orchestration does not imply concurrent model execution. PIS uses upstream engine state persistence across model changes; it does not replace durable agent task state or session history. The integration has passed selected inference tests, not full restart, permission or endurance acceptance. See the [PIS experiment](../benchmarks/engines/persistent-inference-state-dec09.md).
+
+### Shared architecture (historical and migration context)
 
 ```mermaid
 flowchart TD
@@ -34,7 +52,7 @@ This diagram represents logical dependencies, not simultaneous inference or an e
 ## 3. Compute and inference
 
 - Windows 11, Ryzen 5 2600X, 32 GB RAM, RTX 3070 8 GiB VRAM; GGUF weights on SSD.
-- PolyStrata CUDA 0.2.20-poly.10 is the active native router; llama.cpp b12973 is retained as a reserve and benchmark control. Round 1 used earlier versions.
+- PolyStrata CUDA 0.2.20-poly.12 is the active migration-lab router (remaining expert-pack migration pending); llama.cpp b12973 is retained as a reserve and benchmark control. Round 1 used earlier versions.
 - Local OpenAI-compatible API separates the agent loop from model execution. Model switching is request-driven; one inference slot, no concurrent model inference or automatic cloud fallback.
 - Quantization, expert placement, KV cache, prompt reuse and disk-backed weight access matter on this hardware. Do not equate total model size with VRAM requirement or token throughput with task success.
 

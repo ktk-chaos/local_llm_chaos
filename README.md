@@ -48,20 +48,26 @@ Conceptual architecture: the two agent environments remain separate. Model infer
 
 ### Current test stack
 
-Snapshot: 6 December 2026.
+Snapshot: 9 December 2026 (migration lab; production cutover pending).
 
 | Layer | Component |
 | --- | --- |
-| Agent harness | DeepSeek Harness 0.2.2-rc.5 |
-| Separate agent environment | Hermes 0.23.3 |
-| Active inference engine | PolyStrata CUDA 0.2.20-poly.10 |
+| Agent harness (separate historical track) | DeepSeek Harness 0.2.2-rc.5 |
+| Active migration lab | Hermes Agent v1.0.0; v0.23.3 retained separately |
+| Active inference engine | PolyStrata CUDA 0.2.20-poly.12 |
 | Reference engine | llama.cpp b12973 |
-| Launcher / inference control | Launcher v2.9; local Profile Proxy; Chaos Inference v0.1.0 (Hermes) |
-| Model selection | Generalist and Coder candidates under daily use; final selection open |
+| Launcher / inference control | Launcher v2.9 lineage; experimental Persistent Inference State (PIS) v0.2 layered over the local inference proxy |
+| Model selection | Ornith generalist and Cyber-Tiel coder in Hermes 1.0 lab; final model selection open |
 | Recent evaluated configurations | Ornith 1.5 35B-A3B, Occamy 1.0, KAT-Coder V2.5 Dev, MeroMero 26B-A4B Heretic2, Qwen4 35B-A3B |
 | Harness context / output budget | 131072 / 16384 tokens |
 
 Tiel Coder was selected on 1 December in the historical coding track; it was not fully accepted as an autonomous coder. Seven models are now registered in the local catalog. Hermes generation through the v2.9 proxy was observed with Occamy and Ornith. The Performance/Quality control is a global sampling-default selector, not a model change or per-chat setting. These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
+
+### Hermes 1.0 migration and persistent inference state
+
+The new lab uses native Bot Chat / agent messaging and Kanban with two independent model profiles sharing one sequential inference slot. The local inference layer can preserve eligible KV state across model switches. In recorded agent-message and Kanban runs, approximately 52K and 68K tokens were restored with 99.72% and 99.75% prompt reuse, respectively. These are inference acceptance results, not proof of autonomous coding reliability or long-run stability. See [PIS experiment](benchmarks/engines/persistent-inference-state-dec09.md) and [migration map](docs/platforms/migration.md).
+
+> **Migration note (9 December 2026):** Hermes Agent v1.0 introduces native capabilities that overlap with earlier local experiments. Revisit those decisions after migration: prefer the upstream implementation where it covers the actual requirements, retain only the missing behavior, and validate before retiring a local adaptation. Historical results remain valid for their original versions; they are not current v1.0 acceptance claims.
 
 ### Target direction — Generalist and Coder
 
@@ -86,6 +92,7 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 - [Inference Engine Benchmark — Round 1](benchmarks/engines/README.md): four runtimes, real agent workload, throughput, memory and failure analysis.
 - [Qwen4 engine report](benchmarks/engines/qwen4-polystrata-poly10.md): separate direct-API experiment.
 - [Near-full 128K on 8 GiB VRAM](benchmarks/engines/near-full-context-dec06.md): cold retrieval and decode observations; not a controlled model ranking.
+- [Persistent Inference State and Hermes 1.0](benchmarks/engines/persistent-inference-state-dec09.md): model switching, disk-backed state reuse, streaming tools and real agent handoffs on consumer hardware.
 
 ## Research tracks
 
@@ -102,6 +109,7 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Poison Level | Deterministic degradation telemetry and manual Emergency Checkpoint | Concept; not implemented |
 | Epistemic Awareness | Evaluate behavior under missing evidence, capabilities and knowledge | Planned benchmark; no scores |
 | Adaptive Inference Performance | Cache redistribution and useful generation throughput | Open research; owner-reported observations |
+| Persistent Inference State | Disk-backed KV state across sequential model switches | Experimental v0.2; synthetic and agent inference checks passed, restart/endurance pending |
 | UI runtime debugging | Evidence-driven DOM and CSS diagnostics | Planned Skill; not implemented |
 
 ### Model Lab — Benchmark 01 (historical planned protocol)
