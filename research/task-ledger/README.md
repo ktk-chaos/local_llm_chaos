@@ -2,6 +2,10 @@
 
 Research snapshot: 30 November 2026. HAR-06, PARTIAL PASS. Native-first design; not a new task scheduler.
 
+## Hermes v1.0 migration note — 11 December 2026
+
+The protocol and Harness-specific observations below are historical. The current migration lab prefers native Hermes Kanban for durable task coordination and native session mechanisms for continuity. Keep the portable evidence and checkpoint principles, but do not introduce a competing task queue or context engine. Native messaging and Kanban were exercised in the public 9 December migration record; recovery, permissions and broader reliability remain subject to acceptance. See the [migration map](../../docs/platforms/migration.md#hermes-10--selective-migration-update) and [current roadmap](../../ROADMAP.md#hermes-10-migration-and-inference-persistence).
+
 ## Motivation
 
 Long UI-development sessions exceeded requested tool budgets and lost their position during compaction. Inkling High intermediate exports recorded 22/25 calls with 11 compactions, then 16 calls against a requested 8 with two compactions and incomplete delivery. A narrow Low task completed in two calls without compaction. These observations do not isolate reasoning effort or establish the cause of compaction. See [Harness architecture](../../docs/platforms/deepseek-harness.md) for the later compaction configuration fix.
@@ -98,9 +102,9 @@ Task Controller v0.2 only if native mechanisms prove insufficient: minimal disab
 
 Task Center v0.3 optional: display existing queue and durable state, evidence, budget, last checkpoint and handoff. No new database, queue, scheduler or parallel inference. Base protocol acceptance does not require this panel.
 
-## Acceptance
+## Acceptance — historical Harness proposal
 
-Use the next real multi-stage task after Reactive UI acceptance, not a replay solely to obtain PASS. Record original goal, native To-dos, verified artifact and checkpoint. Resume after actual compaction or controlled new session; transfer a block to a human or another model. Compare calls, time, compaction, repeated reads, intervention and output quality against comparable work. Require correct next action, preserved scope/permissions, evidence-backed completion and no unauthorized writes. Add a controlled Guard-trigger test for warning delivery, UI visibility, actual enforcement and durable handoff.
+If this track is resumed, use a real multi-stage task after Reactive UI acceptance, not a replay solely to obtain PASS. Record original goal, native To-dos, verified artifact and checkpoint. Resume after actual compaction or controlled new session; transfer a block to a human or another model. Compare calls, time, compaction, repeated reads, intervention and output quality against comparable work. Require correct next action, preserved scope/permissions, evidence-backed completion and no unauthorized writes. Add a controlled Guard-trigger test for warning delivery, UI visibility, actual enforcement and durable handoff.
 
 If v0.1 suffices, close HAR-06 without additional controller/panel. No parallel inference or revival of the rejected Hermes duplicate Task Queue/Context Engine.
 
