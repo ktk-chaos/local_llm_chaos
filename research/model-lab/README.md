@@ -1,6 +1,8 @@
 # Model Lab — Agentic Benchmark 01
 
-Protocol snapshot: 30 November 2026; research scope extended 2 December 2026. ML-01 / HAR-07. Repair track in progress; no comparative scores yet.
+Protocol snapshot: 30 November 2026; research scope extended 2 December 2026. ML-01 / HAR-07. Historical protocol; comparative runs paused. No comparative scores.
+
+**Status (11 December 2026):** Benchmark 01 is retained as a historical protocol, not an active test queue. Synthetic screening has been stopped in favor of daily workloads and documenting actual blockers. The repair-track observations below remain historical; final Generalist/Coder selection and comparative ranking remain open. No new comparative runs are scheduled by this document.
 
 ## Objective
 
@@ -25,6 +27,8 @@ See [Epistemic Awareness Benchmark](../../benchmarks/epistemic-awareness/README.
 
 ## Participants and tracks — historical Benchmark 01
 
+The participant statuses below describe the original checkpoint, not a current download or test plan.
+
 | Candidate | Track | Research question | Status |
 |---|---|---|---|
 | [Tiel Coder](https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP) | Repair / continuation | Complete existing implementation | In progress / assisted partial |
@@ -36,7 +40,7 @@ See [Epistemic Awareness Benchmark](../../benchmarks/epistemic-awareness/README.
 
 Candidate links and research hypotheses are from the internal plan, not independently verified model-card claims. Tiel runs first with a copy of existing work and is excluded from the scratch ranking. REAP is outside the primary comparison. Base Qwen remains the reference model for comparison. On 1 December 2026 the project owner selected Tiel Coder 35B-A3B as the primary working model. The selection does not change benchmark tracks, establish autonomous completion, or imply comparative superiority.
 
-## Controlled conditions
+## Controlled conditions — historical protocol
 
 - Reasoning effort Medium where supported; record actual setting.
 - Context 131072, maxTokens 16384; retain corrected compaction configuration.
@@ -48,13 +52,13 @@ Candidate links and research hypotheses are from the internal plan, not independ
 
 Before starting, verify model/runtime and tool-calling compatibility, freeze the exact task package and references, and record versions and quantizations. Hardware context: RTX 3070 8 GiB, Ryzen 5 2600X, 32 GB RAM, SSD; verify actual runtime memory limits.
 
-## Task and acceptance
+## Task and acceptance — historical protocol
 
 Implement LLM Chaos Reactive UI against the approved HAR-07 visual contract. Freeze its exact text and references before the first comparative run; no differential hints. Static acceptance precedes animation: long-chat scrolling, theme switching, new chat, session switching, clicks and input. Then Ambient Light, Stress, Idle/Working/Error/Virtue, effect cleanup and regression checks. Verify syntax, installation, console and visual fidelity. Model claims are not acceptance evidence.
 
 The task package is not yet published here. See [Harness architecture](../../docs/platforms/deepseek-harness.md) and [Context Management](../context-management/README.md).
 
-## Proposed scoring (owner approval pending)
+## Proposed scoring (historical; not activated)
 
 | Criterion | Weight |
 |---|---:|
@@ -94,7 +98,7 @@ No comparative scratch runs confirmed; no scores or formal ranking. Tiel is a pr
 - Tiel UD-Q3_K_XL loaded; raw API TIEL_OK, MTP drafts 11/15 accepted; real tool calling at Medium. First corrected compaction observed near 105118 tokens. Turn 3 analysis reported 34 calls / 35 steps against configured 30 / 25; cause unresolved (steering, pruning and compaction accounting require controlled tests).
 - Scroll restored; active-chat visibility required a supplied stacking-context hypothesis and live DOM experiment; settings runtime crash later required supplied const-to-let fix. Manual four-state switching demonstrated. SVG v0.3 approved independently by owner, not yet integrated. These are assisted repair outcomes, not autonomous success.
 - Turn 4 stopped by owner after repeated reasoning and todo_write; repeated 12K+ generations inflate TPS. Later Russian checkpoint edit also looped. See Failure Atlas and Funny Things #002/#003. At turn 9 the UI showed ~9.2M cumulative tokens, 93% cache hits and ~54 tok/s; this is not context length, expert hit rate or useful throughput. No controlled causal speedup claim.
-- Qwable Q4_K_M downloaded and registered in router/profile; deliberately not loaded or smoke-tested during Tiel run. Freeze the updated English instructions and exact scratch task/spec before starting scratch comparisons. Do not retroactively compare assisted Tiel with scratch runs.
+- Qwable Q4_K_M downloaded and registered in router/profile; deliberately not loaded or smoke-tested during Tiel run. If the historical protocol is explicitly resumed, freeze the updated English instructions and exact scratch task/spec before starting scratch comparisons. Do not retroactively compare assisted Tiel with scratch runs.
 
 Metrics above are recorded session-analysis/owner observations, not a new inspection of raw logs. Preserve intervention and waiting time separately; missing metrics remain N/A.
 
