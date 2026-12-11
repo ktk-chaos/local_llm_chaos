@@ -8,7 +8,7 @@ Links below are recorded in existing project documentation. Exact imported revis
 
 | Component | Original repository | Project relationship |
 |---|---|---|
-| Hermes Agent | https://github.com/NousResearch/hermes-agent | Runtime, v0.23.3 |
+| Hermes Agent | https://github.com/NousResearch/hermes-agent | Historical runtime v0.23.3; active migration lab v1.0.0 |
 | Hermes official plugins | https://github.com/NousResearch/hermes-official-plugins | Advanced Delegation |
 | llama.cpp | https://github.com/ggml-org/llama.cpp | Reference inference engine |
 | PolyStrata | https://github.com/simplexai-labs/PolyStrata | Active inference engine |
@@ -55,6 +55,10 @@ The private snapshot report records local Git HEAD and origin candidates; the ac
 - The Reactive UI snapshot includes original-project SVG approximations described as inspired by Darkest Dungeon. Their provenance statement is not a legal clearance; keep the symbols and visual references out of a public release until reviewed.
 - Local adapter code, modified upstream files and original contributions must be classified per file. Do not apply the project PolyForm terms to upstream code in a way that removes upstream grants.
 - The snapshot excluded live configurations, credential-field candidates and the private theme specification. No raw snapshot contents have been committed through this provenance update.
+
+## Hermes v1.0 upstream verification — 11 December 2026
+
+The upstream `v1.0.0` tag resolves to [`2e0157dd930767521e3f9ed1a7f61a7b59a0576d`](https://github.com/NousResearch/hermes-agent/commit/2e0157dd930767521e3f9ed1a7f61a7b59a0576d). The [LICENSE at that revision](https://github.com/NousResearch/hermes-agent/blob/2e0157dd930767521e3f9ed1a7f61a7b59a0576d/LICENSE) states MIT, copyright 2025 Nous Research, and includes a third-party credentials/fork notice: redistributions must use their own Google Cloud OAuth client credentials. This is upstream revision and license verification for the version named in the public migration documentation, not a fresh local tree/hash audit or redistribution clearance. The earlier v0.23.3 local revision remains a separate historical record. No upstream source or credentials are redistributed by this documentation update.
 
 ## Provenance pending local inspection
 
