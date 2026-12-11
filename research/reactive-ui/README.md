@@ -1,12 +1,14 @@
 # Reactive UI — native Harness extension
 
-Research track HAR-07 | Snapshot: 1 December 2026 | Status: partial acceptance.
+Research track HAR-07 | Historical snapshot: 1 December 2026 | Status reconciliation: 11 December 2026 | Partial acceptance; separate historical Harness track.
 
 [Harness architecture](../../docs/platforms/deepseek-harness.md) · [Roadmap](../../ROADMAP.md) · [Failure Atlas](../../docs/failure-atlas.md)
 
+**Status reconciliation:** [Issue #1](https://github.com/ktk-chaos/local_llm_chaos/issues/1) records decoration integration, long-history interaction checks and native event-binding implementation as checked items. These are reported checklist milestones, not evidence of full runtime, visual or performance acceptance. The historical design and test evidence below are retained; automatic event routing, cleanup and regression acceptance remain open. No new runtime results are asserted.
+
 ## Objective
 
-Build a removable interface extension that reflects actual agent activity without modifying Harness core, replacing its conversation layout, or adding another inference workload. The current implementation is a custom plugin, dsh-llm-chaos v0.1.0, for DeepSeek Harness Web 0.2.2-rc.5 / Cordis 4.1.0. It is not a Skin Lab preset.
+Build a removable interface extension that reflects actual agent activity without modifying Harness core, replacing its conversation layout, or adding another inference workload. The historical implementation is a custom plugin, dsh-llm-chaos v0.1.0, for DeepSeek Harness Web 0.2.2-rc.5 / Cordis 4.1.0. It is not a Skin Lab preset.
 
 This page deliberately documents mechanics rather than visual identity. Artwork, SVG geometry, game-inspired assets, screenshots and design references are excluded.
 
@@ -71,18 +73,17 @@ Install through the native plugin mechanism, using a local file dependency and o
 | Scroll repair | Owner-reported PASS |
 | Ambient / decoration visibility | Owner-reported PASS |
 | Manual Idle / Working / Error / Virtue switching | Owner-reported PASS |
-| Latest standalone decoration design | Preview PASS; integration pending |
-| Automatic session-event binding | Pending |
+| Latest standalone decoration design | Historical preview PASS; integration reported in issue #1, final acceptance pending |
+| Automatic session-event binding | Implementation reported in issue #1; runtime acceptance pending |
 | Animation, reduced motion and GPU cost | Pending |
 | Full long-history, composer, session-switch and cleanup regression | Pending |
 
 The first implementation required recovery after a fragile text patch damaged JavaScript. Subsequent agent runs encountered context compaction, tool-budget blocking and reasoning loops. These are separate execution limitations, not evidence that the plugin architecture itself is invalid. See [Context Management](../context-management/README.md) and [Model Lab](../model-lab/README.md).
 
-## Next steps
+## Remaining acceptance — if the Harness track resumes
 
-1. Integrate the accepted standalone decoration without changing native layout; repeat manual state checks.
-2. Add bounded animation and verify resize, scrolling, composer interaction, popovers, cleanup and reduced motion.
-3. Validate native session event contracts, then bind real activity and terminal outcomes.
-4. Measure rendering cost and perform full runtime regression before further interface effects.
+1. Verify the reported integration and animation without changing native layout.
+2. Validate native event routing and real terminal outcomes; verify resize, scrolling, composer interaction, popovers, cleanup and reduced motion.
+3. Measure rendering cost and perform full runtime regression before further interface effects.
 
 Source basis: internal CROSS_AUDIT_LIVE checkpoint of 29 November, current Roadmap and the 1 December Harness platform documentation. Historical owner-reported UI observations and prior SDK/source reviews are retained as such; no fresh local runtime test or plugin source inspection was performed for this publication. No visual assets or plugin source are included.
