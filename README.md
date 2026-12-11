@@ -104,7 +104,7 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Context management | Compaction thresholds, reasoning loops and tool budgets | Corrected threshold observed; recovery remains partial |
 | Verifier | Deterministic checks of agent-produced artifacts | Deferred; historical v0.1.3 prototype tested |
 | Self-Audit | Evidence-based diagnosis of completed agent sessions | v0.1.1 installed; partial pass, final routing/budget regression failed |
-| Reactive UI | Custom state-aware theme for DeepSeek Harness | In development; scrolling and manual state switching reported PASS; automatic binding pending |
+| Reactive UI | Custom state-aware theme for DeepSeek Harness | Historical track; scrolling and manual state switching reported PASS; event-binding implementation reported, runtime acceptance pending |
 | Reasoning Loop Guard (HAR-09) | Reasoning and strategy stagnation detection, interruption and recovery | Planned research; architecture undecided |
 | Poison Level | Deterministic degradation telemetry and manual Emergency Checkpoint | Concept; not implemented |
 | Epistemic Awareness | Evaluate behavior under missing evidence, capabilities and knowledge | Planned benchmark; no scores |
@@ -112,9 +112,9 @@ See [Failure Atlas](docs/failure-atlas.md) for observed failures, diagnostic evi
 | Persistent Inference State | Disk-backed KV state across sequential model switches | Experimental v0.2; synthetic and agent inference checks passed, restart/endurance pending |
 | UI runtime debugging | Evidence-driven DOM and CSS diagnostics | Planned Skill; not implemented |
 
-### Model Lab — Benchmark 01 (historical planned protocol)
+### Model Lab — Benchmark 01 (paused historical protocol)
 
-The first model benchmark uses a real plugin development task rather than a synthetic prompt.
+The original protocol uses a real plugin development task rather than a synthetic prompt. Comparative runs are paused; this section is not an active test queue.
 
 - **Tiel Coder:** repair and complete an existing implementation; separate repair track.
 - **Qwable v1, NSC-ACE-SABER, Qwopus v1:** independent implementations from scratch using the same specification and references.
