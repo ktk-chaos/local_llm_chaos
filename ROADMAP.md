@@ -21,14 +21,14 @@ Partial results are not a mandate to resume every infrastructure experiment. Pra
 
 | ID | Task | Status | Issue |
 | --- | --- | --- | --- |
-| HAR-07 | Reactive UI | In progress / Partial | [#1](https://github.com/ktk-chaos/local_llm_chaos/issues/1) |
+| HAR-07 | Reactive UI | Historical Harness track / Partial acceptance | [#1](https://github.com/ktk-chaos/local_llm_chaos/issues/1) |
 | HAR-08 | Generalist / Coder integration (historical Tiel issue) | Partial / real-use acceptance pending | [#2](https://github.com/ktk-chaos/local_llm_chaos/issues/2) |
 | HAR-09 | [Reasoning Loop Guard / Strategy Recovery — AOE-01](research/reasoning-loop-guard/README.md) | Planned / research | — |
 | HAR-06 | Durable task state and graceful stopping | In progress / Partial | [#3](https://github.com/ktk-chaos/local_llm_chaos/issues/3) |
-| ML-01 | Agentic Benchmark 01 (extends INF-04) | Planned | [#4](https://github.com/ktk-chaos/local_llm_chaos/issues/4) |
+| ML-01 | Agentic Benchmark 01 (extends INF-04) | Paused / historical protocol | [#4](https://github.com/ktk-chaos/local_llm_chaos/issues/4) |
 | EVO-12 | Local self-audit | Partial | [#5](https://github.com/ktk-chaos/local_llm_chaos/issues/5) |
 
-Model Lab uses isolated workspaces and real development tasks. Repair and from-scratch tracks are scored separately. No model superiority is claimed before testing.
+Model Lab Benchmark 01 retains its historical protocol for isolated workspaces and real development tasks. Comparative runs are paused; daily workloads and actual blockers take priority. Repair and from-scratch tracks remain separate; no comparative ranking is claimed.
 
 ## Hermes 1.0 migration and inference persistence
 
@@ -83,7 +83,7 @@ Cross-track moonshot classification; existing task IDs and implementation status
 | HAR-04 | Shared skills | Done (discovery) | Eight shared skills and six built-ins discovered; individual execution not fully tested. |
 | HAR-05 | Launcher v2.9 | Partial | Seven models registered; local sampling-profile proxy and Hermes API generation verified. Harness proxy integration and complete rollback acceptance pending. |
 | HAR-06 | Native To-dos and Task Ledger | In progress / Partial | Native To-dos and English internal Markdown policy in place; bounded editing recovery and proportional effort added to global instructions. Validate recovery and graceful stopping; avoid duplicate queues. |
-| HAR-07 | Reactive UI | In progress / Partial | Scroll repair and Ambient/Stress visibility reported PASS; manual Idle/Working/Error/Virtue switching PASS. Standalone decoration preview accepted, integration pending. Next: integrate decoration, animate and bind actual events; full regressions pending. |
+| HAR-07 | Reactive UI | Historical Harness track / Partial acceptance | Scroll repair, Ambient/Stress visibility and manual state switching reported PASS. Issue #1 records integration and event-binding implementation; runtime, visual and performance acceptance remain pending. |
 | HAR-08 | Generalist / Coder selection | Partial / real-use acceptance pending | Tiel was the historical 1 December primary selection. Recent configuration screening completed; [near-full-context results](benchmarks/engines/near-full-context-dec06.md) published separately. Final model selection and real autonomous coding acceptance open. |
 | HAR-09 | [Reasoning Loop Guard / Strategy Recovery — AOE-01](research/reasoning-loop-guard/README.md) | Planned | RLG-01 Observer; RLG-02 Interceptor; RLG-03 Recovery; RLG-04 Adaptive Guard. Add Strategy Guard for measurable stagnation and bounded Recovery Engine; [Poison Level and Emergency Checkpoint](research/poison-level/README.md) are related concepts. Independent design first; native recovery and KeepRoLLMing are references. Architecture and cancellation contract undecided. |
 
@@ -144,7 +144,7 @@ Cross-track moonshot classification; existing task IDs and implementation status
 
 ## ML — Model Lab
 
-ML-01 is a new tracking ID for the benchmark agreed on 30 November 2026, derived from INF-04 rather than replacing it.
+ML-01 is the tracking ID for the historical benchmark agreed on 30 November 2026, derived from INF-04 rather than replacing it. Comparative runs are paused; the original participant checkpoint below is not an active test queue.
 
 - Tiel Coder: repair track in progress; assisted results kept separate from scratch ranking.
 - Qwable v1 Q4_K_M registered in router and profile; no load or generation test yet. NSC-ACE-SABER and Qwopus v1 remain planned scratch participants.
