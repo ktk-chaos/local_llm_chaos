@@ -2,7 +2,9 @@
 
 Historical snapshot: 29–30 November 2026; migration update 9 December 2026. [Architecture](../architecture.md) · [Hermes](hermes.md) · [Harness](deepseek-harness.md)
 
-Migration is selective. Hermes remains independently usable; DeepSeek Harness is the current development focus. Preserve validated concepts, prefer native equivalents, and do not equate installation with acceptance.
+Migration is selective. The Hermes Agent v1.0 lab is the current migration focus as of the 9 December snapshot. DeepSeek Harness remains a separate historical development track. Preserve validated concepts, prefer native equivalents, and do not equate installation with acceptance.
+
+## Historical Hermes-to-Harness capability map (29–30 November 2026)
 
 | Capability | Hermes | Harness direction | Decision / acceptance |
 |---|---|---|---|
@@ -23,7 +25,7 @@ Migration is selective. Hermes remains independently usable; DeepSeek Harness is
 | Code navigation | Graphify | Shared adapter | Discovery; fixed model binding |
 | Architecture visualization | Archify | Shared adapter | Depends on existing local files; partial |
 | Maintenance UI | Evolution Center | No accepted equivalent | Retain in Hermes |
-| Visual theme | Motion Blue / Liquid | Reactive UI via native SDK | Redesign; static partial, scroll FAIL |
+| Visual theme | Motion Blue / Liquid | Reactive UI via native SDK | Redesign; static partial, initial scroll FAIL (historical; later repair reported PASS in [Reactive UI](../../research/reactive-ui/README.md)) |
 | Mascot | BlackBird | No migration decision | Deferred |
 | Protected verification | Historical Verifier research | No active mandatory gate | Retain research only |
 
@@ -50,8 +52,8 @@ dependency-doctor, scope-creep-detector, caveman, ui-ux-pro-max, ponytail, grill
 
 Do not copy hooks, event names, memory layouts or permission assumptions between frameworks. A fresh context is not independent model judgment; a prompt is not a sandbox. Keep one inference slot and avoid automatic cloud fallback or competing schedulers.
 
-## Current sequence
+## Historical Harness sequence (superseded as current priority)
 
-Complete Harness Reactive UI static acceptance before reactive effects; integrate Tiel only after file/backend verification; develop Task Ledger and graceful stopping around demonstrated blockers. Model Lab is planned, not a result. Deferred Hermes capabilities are not an approved installation queue.
+The earlier sequence prioritized Harness Reactive UI static acceptance, Tiel integration, Task Ledger and graceful stopping. Those tasks retain their own historical acceptance records; they are not the current Hermes migration queue. Model Lab Benchmark 01 is paused, with no comparative ranking. Deferred capabilities are not an approved installation queue.
 
 Sources: recorded 29 November architecture and checkpoint, 30 November Model Lab. This map is a synthesis of recorded decisions, not a fresh local inspection or approval of new migrations.
