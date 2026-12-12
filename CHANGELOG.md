@@ -39,4 +39,14 @@ This is a historical research log, not a software release history. Dates refer t
 - Added the native-first migration reassessment: evaluate upstream replacements before carrying older custom solutions forward. No historical task is considered closed solely because an upstream feature exists.
 - Added active KV streaming and tiered memory as exploratory research, not a local implementation.
 
+## 12–13 December 2026 — Independent runtime lifecycle
+
+- Updated the local engine to PolyStrata poly.13; seven short text-generation smoke checks passed.
+- Exercised independent agent and inference service startup/shutdown, windowless background operation and normal cleanup.
+- Observed model sleep/wake releasing 6.37 GiB of GPU memory and 13.24 GiB of system RAM; next-request prompt reuse reached 99.899% in one recorded scenario.
+- Local runtime status/log interface accepted in part; complete UI control workflow pending.
+- Manually triggered Windows scheduled startup passed with both an existing agent service and a cold start. Actual reboot/sign-in and unexpected-shutdown recovery remain open.
+- Reduced observed handoff character counts by 75.3% for direct messaging and 60.5% for Kanban; token and latency savings not yet measured.
+- Published a [sanitized runtime lifecycle report](benchmarks/engines/runtime-lifecycle-dec13.md), not implementation source.
+
 See the [Roadmap](ROADMAP.md), [PIS experiment](benchmarks/engines/persistent-inference-state-dec09.md), [Failure Atlas](docs/failure-atlas.md) and individual research pages for evidence and limitations.
