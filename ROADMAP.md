@@ -1,6 +1,6 @@
 # Roadmap
 
-Snapshot: 9 December 2026 (includes historical checkpoints). This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
+Snapshot: 13 December 2026 (includes historical checkpoints). This community-facing roadmap summarizes the internal engineering backlog. It preserves original task IDs and acceptance limits without exposing private machine paths, session logs or credentials.
 
 ## Status conventions
 
@@ -15,7 +15,7 @@ Partial results are not a mandate to resume every infrastructure experiment. Pra
 
 ## Current priorities
 
-9 December update: complete the Hermes 1.0 migration lab and PIS acceptance before promoting the new stack. Native agent messaging and Kanban work in the observed scenarios; one inference slot is retained. The immediate sequence is memory-review inspection, context-payload optimization, adaptive persistence, restart/recovery, endurance, then completion of the PolyStrata and Hermes migrations. Final model selection, real coding acceptance, Harness proxy integration and vision checks remain open. Older priorities below are retained as historical backlog, not an instruction to restart every experiment.
+13 December update: the local runtime now supports independent agent and inference lifecycles and timed model unloading. Recorded service lifecycle, one sleep/wake cycle and manually triggered scheduled cold startup passed. The immediate public acceptance gaps are actual Windows reboot/sign-in, unexpected-shutdown recovery, remaining UI controls, endurance and practical agent workloads. Final model selection, real coding acceptance, Harness proxy integration and vision checks remain open. Older priorities below are historical backlog, not an instruction to restart every experiment.
 
 > **Migration note (9 December 2026):** Hermes Agent v1.0 introduces native capabilities that overlap with earlier local experiments. Revisit those decisions after migration: prefer the upstream implementation where it covers the actual requirements, retain only the missing behavior, and validate before retiring a local adaptation. Historical results remain valid for their original versions; they are not current v1.0 acceptance claims.
 
@@ -34,19 +34,33 @@ Model Lab Benchmark 01 retains its historical protocol for isolated workspaces a
 
 | ID | Task | Status | Result / next step |
 | --- | --- | --- | --- |
-| POLY-12 | PolyStrata poly.10 → poly.12 | Acceptance | Seven models registered; near-124K retrieval checked with Ornith and MeroMero. Complete remaining expert-pack migration and targeted validation before retiring the old runtime. |
+| POLY-12 | PolyStrata poly.10 → poly.12 | Historical smoke PASS | Earlier migration completed for the observed scope; near-124K retrieval checked with Ornith and MeroMero. |
+| POLY-13 | PolyStrata poly.13 | Done (smoke scope) | Seven short text-generation checks passed. Full context stress and all-model tools/vision not accepted. |
 | HER-MIG-01 | Hermes 1.0 migration | In progress | Separate lab built; native profiles and messaging tested. Selectively migrate memory, Skills, permissions, workspace settings and necessary extensions; validate launcher and rollback. |
 | PIS-01–06 | Native KV mechanisms and storage comparison | Done (test scope) | Save/restore, warm start and same-model conversation cache tested; HDD/NVMe comparison recorded. |
 | PIS-07–11C | Persistent Inference State v0.2 | Done (test scope) | Sequential requests, SSE, tool calls and reasoning tested; temporary post-switch slowdown observed. |
 | PIS-12 | Real Hermes agent integration | Acceptance | Agent-message and Kanban inference restoration: 99.72% / 99.75% prompt reuse. Task quality and permission compliance not fully accepted. |
-| HER-OPT-01 | Agent handoff serialization | Planned | Investigate Unicode escaping overhead; measure token savings on equivalent content. |
+| HER-OPT-01 | Agent handoff serialization | Done (delivery scope) | Two runtime delivery checks passed; observed character counts reduced by 75.3% (DM) and 60.5% (Kanban). Equivalent-content token measurements pending. |
 | HER-OPT-02 | Compact tool results and context budgets | Planned | Evaluate native pruning/compaction before custom changes; preserve original evidence. |
 | PIS-13 | Adaptive persistence policy | Planned | Balance avoided prefill, save/restore latency, reuse probability and write cost. |
-| PIS-14 | Restart and recovery | Planned | Verify persistence and safe recovery across a full restart. |
+| PIS-14 | Restart and recovery | Partial | Observed model sleep/wake restoration passed; unexpected-shutdown recovery and all-model restart acceptance remain open. |
 | PIS-15 | Endurance | Planned | Real workloads, storage limits, cancellations, memory and reliability. |
 | PIS-R&D-01 | Active KV streaming and tiered memory | Idea | Study [MFlashKV](https://github.com/MiniMax-AI/MFlashKV) and related approaches; not an approved implementation or a claim of desktop compatibility. |
 
 See the [recorded PIS results](benchmarks/engines/persistent-inference-state-dec09.md).
+
+### Independent runtime lifecycle
+
+| Task | Status | Result / next step |
+| --- | --- | --- |
+| Independent service startup/shutdown | Done (observed scope) | Agent service remained available during inference stop/start. |
+| Model sleep/wake | Done (observed scope) | One real wake restored 99.899% of prompt tokens; timed unload observed. |
+| Background process operation | Done (observed scope) | Windowless operation, normal shutdown and log rotation checked. |
+| Runtime status panel | Partial | Status, logs and selection accepted; complete control workflow pending. |
+| Windows scheduled startup | Acceptance | Existing-service and cold-start manual task runs passed; actual sign-in after reboot pending. |
+| Unexpected-shutdown recovery | Planned | Validate safe recovery before claiming crash resilience. |
+
+See the [runtime lifecycle report](benchmarks/engines/runtime-lifecycle-dec13.md).
 
 ### Native-first reassessment
 
