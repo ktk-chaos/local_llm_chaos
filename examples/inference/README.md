@@ -7,6 +7,8 @@ Snapshot exported on 30 November 2026 from the local Windows research environmen
 - [Historical engine benchmark](../../benchmarks/engines/README.md)
 - [Upstream provenance and notices](../../THIRD_PARTY_NOTICES.md)
 
+**18 December 2026 note:** The examples below preserve the original 30 November export, including 131,072-token context settings. They are not updated deployment configurations. The newer Inkling 2 Mini Generalist profile has 262,144 tokens configured; no full-window result or compatibility with these historical examples is implied.
+
 ## Local environment
 
 Windows 11; Ryzen 5 2600X; RTX 3070 (8 GiB VRAM); 32 GB RAM; SSD. PolyStrata CUDA 0.2.20-poly.5, directory revision identifier d62dfac; llama.cpp b12535. The PolyStrata checkout was an extracted archive without Git metadata.

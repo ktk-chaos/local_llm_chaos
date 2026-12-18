@@ -1,12 +1,12 @@
 # Architecture — Local LLM Chaos
 
-Snapshot: 9 December 2026; historical platform observations are retained where indicated. Research architecture, not a production deployment guide.
+Snapshot: 17 December 2026; documentation refreshed 18 December. Historical platform observations are retained where indicated. Research architecture, not a production deployment guide.
 
 ## 1. Purpose
 
 Build a useful local personal agent for file organization, software development, PC maintenance and automation on consumer hardware. The local model is the executor; the operator owns scope, permissions and acceptance. External AI consultants can help with difficult blockers but are not a required inference dependency or automatic fallback.
 
-Hermes and DeepSeek Harness are separate implementations of this concept. Hermes retains its own working environment and research history; both platforms remain in use, with the current local inference-profile integration accepted on Hermes only. Neither requires the other to run. Migration is selective, not a wholesale replacement or a claim of feature parity.
+Hermes and DeepSeek Harness are separate implementations of this concept. Hermes is the active agent environment; DeepSeek Harness is a separate historical research track. The local inference-profile integration has been observed on Hermes only. Neither requires the other to run. Migration is selective, not a wholesale replacement or a claim of feature parity.
 
 ## 2. Logical architecture
 
@@ -52,11 +52,17 @@ This diagram represents logical dependencies, not simultaneous inference or an e
 ## 3. Compute and inference
 
 - Windows 11, Ryzen 5 2600X, 32 GB RAM, RTX 3070 8 GiB VRAM; GGUF weights on SSD.
-- PolyStrata CUDA 0.2.20-poly.12 is the active migration-lab router (remaining expert-pack migration pending); llama.cpp b12973 is retained as a reserve and benchmark control. Round 1 used earlier versions.
+- The last confirmed active stack uses Hermes Agent v1.0.4 and PolyStrata poly.14 (engine 0.1.66); llama.cpp b12973 is retained as a reference runtime. Round 1 and earlier smoke tests used earlier versions.
 - Local OpenAI-compatible API separates the agent loop from model execution. Model switching is request-driven; one inference slot, no concurrent model inference or automatic cloud fallback.
 - Quantization, expert placement, KV cache, prompt reuse and disk-backed weight access matter on this hardware. Do not equate total model size with VRAM requirement or token throughput with task success.
 
 See [Engine Benchmark R1](../benchmarks/engines/README.md) for measured trade-offs and limitations.
+
+### Current model configuration (17 December 2026)
+
+- Generalist default: Inkling 2 Mini, configured context 262,144 tokens (256K).
+- Coder: Qwen4 35B-A3B was previously confirmed for the profile; final selection remains open.
+- Eight registered models share one sequential inference slot. Configuration is not proof of current model loading, full-window retrieval, all-model compatibility or autonomous task quality.
 
 ### Historical model registry and primary selection (29 November–1 December)
 
@@ -77,7 +83,7 @@ Two global modes select sampling defaults for subsequent requests: Performance (
 
 Hermes uses a local runtime plugin, Chaos Inference v0.1.0, to expose the selector. The control route is mediated by the backend rather than permitting arbitrary browser-origin requests to the proxy; existing authentication and origin restrictions should remain intact. API streaming, basic generation, and observed Hermes integration passed in recorded local scenarios. Harness through the proxy, standalone portability and complete rollback acceptance remain pending. Source redistribution is not part of this update.
 
-The current candidate configurations include Ornith, Occamy, KAT-Coder, MeroMero and Qwen4; see [near-full context observations](../benchmarks/engines/near-full-context-dec06.md). The historical registry above is not a current catalog export. Final Generalist/Coder selection is open.
+Earlier evaluated configurations included Ornith, Occamy, KAT-Coder, MeroMero and Qwen4; see [near-full context observations](../benchmarks/engines/near-full-context-dec06.md). The historical registry above is not a current catalog export. Final Generalist/Coder selection is open.
 
 ## 4. Capability architecture: native first
 
@@ -161,7 +167,7 @@ Separate current and legacy installations, preserve backups, avoid simultaneous 
 
 | Area | Status |
 |---|---|
-| Local router and seven registered catalog entries | Operational in observed scenarios; individual full acceptance varies |
+| Local router and eight registered catalog entries | Operational in observed scenarios; individual full acceptance varies |
 | v2.9 local profile proxy / Hermes selector | Observed integration PASS; Harness route pending |
 | Separate Hermes and Harness Web environments | Operational |
 | Shared Skills | Discovery PASS; execution incomplete |
@@ -177,4 +183,4 @@ Avoid parallel inference, duplicate schedulers, speculative infrastructure and a
 
 This document describes shared architecture and the recorded implementation snapshot. The [Hermes platform architecture](platforms/hermes.md) documents native, third-party and custom mechanisms and their observed acceptance. The [DeepSeek Harness architecture](platforms/deepseek-harness.md) covers native extensions, the early compaction workaround and current development. See the [migration map](platforms/migration.md) for capability-level decisions and acceptance boundaries. See [Roadmap](../ROADMAP.md) for work IDs and current priorities.
 
-Source: internal Cross Audit Live checkpoint and Roadmap & Ideas dated 29 November 2026, plus the historical Harness work plan where explicitly identified. Sanitized synthesis, including the 6 December recorded launcher, inference and UI recovery checkpoints; not a new local inspection. No private source links or credentials included.
+Source: recorded project checkpoints dated 29 November through 17 December 2026, plus the historical Harness work plan where explicitly identified. Sanitized synthesis, not a new local inspection. No private source links or credentials included.

@@ -1,8 +1,8 @@
 # Platform migration map
 
-Historical snapshot: 29–30 November 2026; migration update 9 December 2026. [Architecture](../architecture.md) · [Hermes](hermes.md) · [Harness](deepseek-harness.md)
+Historical snapshot: 29–30 November 2026; migration update 9 December 2026; configuration note 18 December. [Architecture](../architecture.md) · [Hermes](hermes.md) · [Harness](deepseek-harness.md)
 
-Migration is selective. The Hermes Agent v1.0 lab is the current migration focus as of the 9 December snapshot. DeepSeek Harness remains a separate historical development track. Preserve validated concepts, prefer native equivalents, and do not equate installation with acceptance.
+Migration is selective. Hermes Agent is the active environment; the last confirmed local version is v1.0.4 (17 December 2026). The migration observations below retain their original scope. DeepSeek Harness remains a separate historical development track. Preserve validated concepts, prefer native equivalents, and do not equate installation with acceptance.
 
 ## Historical Hermes-to-Harness capability map (29–30 November 2026)
 
@@ -35,7 +35,7 @@ Migration is selective. The Hermes Agent v1.0 lab is the current migration focus
 
 The new v1.0 lab is the current migration focus; the table above describes the historical Hermes-to-Harness direction. Native agent messaging and Kanban have been exercised with separate model profiles and a single sequential inference slot. Prefer native task coordination, session continuity, compaction and maintenance interfaces; validate exact permission boundaries, memory changes, restart behavior and rollback before declaring equivalence. Retain independent review, controlled Skill optimization and execution safeguards where the native implementation does not satisfy the requirement. Keep model-level PIS separate from task/session persistence. The previous installations remain rollback references; no automatic removal is planned.
 
-Current sequence: context-payload optimization → adaptive persistence → restart/recovery → endurance → complete runtime migration → selective Hermes migration and launcher integration. See the [current roadmap](../../ROADMAP.md#hermes-10-migration-and-inference-persistence).
+Historical migration sequence (9 December): context-payload optimization → adaptive persistence → restart/recovery → endurance → selective Hermes migration. For the latest public status, consult the Roadmap; this sequence is not an active implementation queue. See the [current roadmap](../../ROADMAP.md#hermes-10-migration-and-inference-persistence).
 
 ## Shared Skills
 
