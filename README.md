@@ -4,7 +4,7 @@
 
 Real workloads. Limited VRAM. Documented experiments and failures.
 
-> **Status:** Active research and development. Not a production-ready agent distribution. This repository is being assembled from an existing local project; documentation and code will be imported incrementally.
+> **Status:** Active research and development. Not a production-ready agent distribution. This repository contains selected, reviewed research material from ongoing local experiments. It is not a complete distribution or a release schedule.
 
 ## What is this?
 
@@ -48,20 +48,21 @@ Conceptual architecture: the two agent environments remain separate. Model infer
 
 ### Current test stack
 
-Snapshot: 13 December 2026 (local migration and runtime acceptance in progress).
+Snapshot: 17 December 2026 (last confirmed local configuration; documentation refreshed 18 December).
 
 | Layer | Component |
 | --- | --- |
-| Agent harness (separate historical track) | DeepSeek Harness 0.2.2-rc.5 |
-| Active migration lab | Hermes Agent v1.0.0; v0.23.3 retained separately |
-| Active inference engine | PolyStrata CUDA 0.2.20-poly.13; seven short text smoke checks passed |
+| Agent harness (historical track) | DeepSeek Harness 0.2.2-rc.5 |
+| Active agent environment | Hermes Agent v1.0.4; earlier installations retained separately |
+| Active inference engine | PolyStrata poly.14 (engine 0.1.66); earlier benchmark results remain version-specific |
 | Reference engine | llama.cpp b12973 |
-| Launcher / inference control | Independent agent and inference lifecycles; experimental Persistent Inference State (PIS). Published v0.2 results are historical; newer implementation source is not published. |
-| Model selection | Generalist and coder evaluation continues; final model selection open |
-| Recent evaluated configurations | Ornith 1.5 35B-A3B, Occamy 1.0, KAT-Coder V2.5 Dev, MeroMero 26B-A4B Heretic2, Qwen4 35B-A3B |
-| Harness context / output budget | 131072 / 16384 tokens |
+| Inference state | Independent agent and inference lifecycles; experimental Persistent Inference State (PIS). Published v0.2 results are historical; implementation source is not included. |
+| Generalist (last confirmed default) | Inkling 2 Mini — 262,144 tokens configured (256K) |
+| Coder (previously confirmed profile) | Qwen4 35B-A3B; final model selection remains open |
+| Model catalog | Eight registered models; model-dependent context settings; one sequential inference slot |
+| Historical Harness context / output budget | 131,072 / 16,384 tokens (separate older configuration) |
 
-Tiel Coder was selected on 1 December in the historical coding track; it was not fully accepted as an autonomous coder. Seven models are now registered in the local catalog. Hermes generation through the v2.9 proxy was observed with Occamy and Ornith. The Performance/Quality control is a global sampling-default selector, not a model change or per-chat setting. These are recorded local configurations, not universal hardware requirements or compatibility guarantees.
+The configured 256K window is not a measured full-window retrieval or endurance result. The currently loaded model is not established by this snapshot. Earlier Ornith, Occamy, MeroMero and Tiel Coder observations remain historical; they are not current default assignments. The Performance/Quality control is a global sampling-default selector, not a model change or per-chat setting. Recorded configurations are not universal hardware requirements or compatibility guarantees.
 
 ### Hermes 1.0 migration and persistent inference state
 
@@ -168,7 +169,7 @@ Directories listed above are planned, not a claim that their contents are alread
 
 ## Installation and reproducibility
 
-A complete installation guide is not available yet. The first [configuration examples](examples/README.md) are now available: four PolyStrata router configurations, the llama.cpp reserve configuration and a version-specific Harness compaction fragment with rollback instructions. They are derived from reviewed local artifacts; sanitized examples have not been independently executed. Launcher source, remaining dependency details and benchmark fixtures are pending.
+A complete installation guide is not available yet. The first [configuration examples](examples/README.md) are now available: four PolyStrata router configurations, the llama.cpp reserve configuration and a version-specific Harness compaction fragment with rollback instructions. They are derived from reviewed local artifacts; sanitized examples have not been independently executed. These examples are historical snapshots, not the current model catalog. Remaining reproducibility details and benchmark fixtures are incomplete.
 
 ## Upstream projects
 

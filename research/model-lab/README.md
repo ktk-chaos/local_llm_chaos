@@ -4,6 +4,8 @@ Protocol snapshot: 30 November 2026; research scope extended 2 December 2026. ML
 
 **Status (11 December 2026):** Benchmark 01 is retained as a historical protocol, not an active test queue. Synthetic screening has been stopped in favor of daily workloads and documenting actual blockers. The repair-track observations below remain historical; final Generalist/Coder selection and comparative ranking remain open. No new comparative runs are scheduled by this document.
 
+**Configuration note (17 December 2026):** Inkling 2 Mini is the last confirmed Generalist default (262,144 tokens configured); Qwen4 35B-A3B was previously confirmed for the Coder profile. These are provisional operating choices, not Benchmark 01 rankings or proof of full-window retrieval. The original protocol and resource targets below remain historical.
+
 ## Objective
 
 Evaluate practical local-model agency on a real DeepSeek Harness plugin development task. Primary outcome: verified task completion without user intervention. Generation throughput is secondary to successful delivery. This is not a general model leaderboard.

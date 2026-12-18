@@ -19,7 +19,7 @@ See the [parent instructions](../README.md) for path escaping. Replace every occ
 
 ## Runtime boundaries
 
-The four configurations share loopback address 127.0.0.1, port 8082, 131072 maximum context, GPU index 0 and switch_on_request=true. They are intended for the project's native router with a single active inference slot, not four concurrently launched independent servers. The router launch command and launcher source are not included yet.
+These historical 30 November examples do not describe the current model catalog. The four configurations share loopback address 127.0.0.1, port 8082, 131072 maximum context, GPU index 0 and switch_on_request=true. They are intended for the project's native router with a single active inference slot, not four concurrently launched independent servers. The router launch command and implementation source are not included.
 
 Qwen retains the original explicit sampling, tail-skip, VRAM reserve and conversation-cache settings and reasoning recovery flags. These settings differ from some historical benchmark runs. Gemma and Inkling explicitly set mtp=false. Qwen and Tiel do not explicitly set an mtp field in these files; the Tiel filename alone does not demonstrate active MTP. The presence of the Tiel configuration does not establish successful model loading, tool calling or benchmark acceptance.
 

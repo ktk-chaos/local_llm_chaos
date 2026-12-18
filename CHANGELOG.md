@@ -49,4 +49,11 @@ This is a historical research log, not a software release history. Dates refer t
 - Reduced observed handoff character counts by 75.3% for direct messaging and 60.5% for Kanban; token and latency savings not yet measured.
 - Published a [sanitized runtime lifecycle report](benchmarks/engines/runtime-lifecycle-dec13.md), not implementation source.
 
+## 17–18 December 2026 — Current configuration refresh
+
+- Updated the public documentation to the last confirmed local configuration: Hermes Agent v1.0.4, PolyStrata poly.14 (engine 0.1.66), eight registered models and one sequential inference slot.
+- Recorded Inkling 2 Mini as the Generalist default with 262,144 tokens configured. Qwen4 35B-A3B was previously confirmed for the Coder profile; final model selection remains open.
+- Distinguished configured context from demonstrated usable context. Earlier 128K experiments, model selections and published configuration examples remain historical and unchanged. No new full-window benchmark result is claimed.
+- Documentation-only refresh; no new implementation source or installation package is published.
+
 See the [Roadmap](ROADMAP.md), [PIS experiment](benchmarks/engines/persistent-inference-state-dec09.md), [Failure Atlas](docs/failure-atlas.md) and individual research pages for evidence and limitations.
